@@ -141,6 +141,63 @@ nav button.active,nav button:hover{background:#294767}
   th{background:#edf2f8}
 }
 
+
+/* Desktop redesign: stronger typography, balanced density and clearer navigation */
+@media(min-width:901px){
+  .shell{grid-template-columns:260px minmax(0,1fr)}
+  aside{padding:28px 17px}
+  main{padding:25px clamp(28px,2.25vw,42px) 34px}
+  .top{margin-bottom:16px}
+  h1{font-size:29px}
+  .sub{font-size:14px}
+  .budget-hero{padding:18px 25px;margin:13px 0 14px;border-radius:16px}
+  .budget-value{font-size:36px;margin:5px 0}
+  .budget-label{font-size:12px}
+  .budget-note{font-size:12px}
+  .cards{gap:13px;margin-bottom:16px}
+  .card{padding:16px 17px;border-radius:14px}
+  .card .label{font-size:14px}
+  .card strong{font-size:29px;margin:6px 0 3px}
+  .card small{font-size:12px}
+  .share-note{padding:12px 16px;margin-bottom:14px;font-size:13px}
+  .exec-grid{gap:14px;margin-bottom:14px}
+  .exec-panel{padding:17px;border-radius:14px}
+  .exec-panel h2{font-size:17px}
+  .exec-sub{font-size:13px;margin-bottom:12px}
+  .exec-row{grid-template-columns:minmax(105px,1fr) 1.2fr auto;gap:10px;padding:9px 0;font-size:13px}
+  .exec-row b{font-size:13px}
+  .exec-kpi{font-size:13px;padding:9px 0}
+  .vendor-mini{gap:11px}
+  .vendor-line{font-size:13px;gap:4px 10px}
+  .vendor-line small{font-size:12px}
+  .overview-bottom{gap:14px;margin-bottom:14px}
+  .panel{padding:17px;margin-bottom:14px;border-radius:14px}
+  .panel h2{font-size:17px}
+  .hint{font-size:13px;margin-bottom:11px}
+  .family-mini th,.family-mini td{padding:9px 10px;font-size:13px}
+  .donut-wrap{min-height:165px;gap:18px}
+  .donut{width:145px;height:145px;flex-basis:145px}
+  .donut:after{inset:28px}
+  .donut-center{font-size:20px}
+  .legend{gap:9px}
+  .legend div{font-size:13px}
+  .foot{font-size:12px;padding:14px}
+}
+@media(min-width:1400px){
+  .exec-grid{grid-template-columns:1.12fr 1fr 1fr}
+  .overview-bottom{grid-template-columns:.95fr 1.05fr}
+}
+/* Dashboard cards and overview panels are navigation targets */
+.overview-clickable{cursor:pointer;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+@media(hover:hover){
+  .overview-clickable:hover{transform:translateY(-2px);box-shadow:0 9px 22px #17345118;border-color:#efb47f}
+}
+.overview-clickable:focus-visible{outline:3px solid #e98228;outline-offset:3px}
+.overview-clickable .click-cue{font-size:11px;color:var(--orange);font-weight:750;margin-top:7px}
+@media(max-width:900px){
+  .overview-clickable:active{transform:scale(.995)}
+}
+
 </style></head><body><div class="shell">
 <aside><div class="brand"><div class="logo">⌁</div><div><b>FAMILY GATHERING MALANG 2027</b><small>Dashboard Transaksi Keuangan</small></div></div>
 <nav>
@@ -266,6 +323,41 @@ document.getElementById('rundownTable').innerHTML=table(['Tanggal','Waktu','Kegi
 window.toggleDetail=function(id){document.getElementById(id).classList.toggle('open')};
 const titles={overview:'Ringkasan Keuangan',needs:'Kebutuhan Acara',groceries:'Rincian Groceries',families:'Rincian Per Keluarga',transactions:'Riwayat Transaksi',advances:'Talangan Keluarga',rundown:'Rundown Kegiatan'};
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.page).classList.add('active');document.getElementById('pageTitle').textContent=titles[b.dataset.page];window.scrollTo({top:0,behavior:'smooth'})}));
+const overviewTargets=[
+ ['.budget-hero','needs'],
+ ['.cards .income-card','transactions'],
+ ['.cards .expense-card','transactions'],
+ ['.cards .balance-card','transactions'],
+ ['.cards .shortfall-card','families'],
+ ['.exec-grid .exec-panel:nth-child(1)','needs'],
+ ['.exec-grid .exec-panel:nth-child(2)','needs'],
+ ['.exec-grid .exec-panel:nth-child(3)','transactions'],
+ ['.overview-bottom:nth-of-type(1) .exec-panel:nth-child(1)','transactions'],
+ ['.overview-bottom:nth-of-type(1) .exec-panel:nth-child(2)','needs'],
+ ['.overview-bottom:nth-of-type(2) .exec-panel:nth-child(1)','advances'],
+ ['.overview-bottom:nth-of-type(2) .exec-panel:nth-child(2)','rundown'],
+ ['#overview > .panel','families']
+];
+function openDashboardPage(page){
+ const button=document.querySelector('nav button[data-page="'+page+'"]');
+ if(button) button.click();
+}
+overviewTargets.forEach(([selector,page])=>{
+ const el=document.querySelector('#overview '+selector);
+ if(!el)return;
+ el.classList.add('overview-clickable');
+ el.setAttribute('role','link');
+ el.setAttribute('tabindex','0');
+ el.setAttribute('aria-label','Buka '+titles[page]);
+ el.addEventListener('click',event=>{
+  if(event.target.closest('a,button'))return;
+  openDashboardPage(page);
+ });
+ el.addEventListener('keydown',event=>{
+  if(event.key==='Enter'||event.key===' '){event.preventDefault();openDashboardPage(page)}
+ });
+});
+
 
 }
 fetch('data.json?v='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('data.json unavailable');return r.json()}).then(data=>{D=data;renderDashboard()}).catch(err=>{console.error(err);renderDashboard()});
