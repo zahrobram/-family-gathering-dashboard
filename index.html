@@ -112,6 +112,35 @@ table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;colo
   #groceryTable th:first-child,#groceryTable td:first-child{white-space:normal;min-width:112px}
   #groceryTable th:last-child,#groceryTable td:last-child{white-space:normal;min-width:66px}
 }
+
+/* Final refinement: compact page rhythm, comfortable charts, elegant neutral surfaces */
+:root{--bg:#eef2f7;--line:#dfe6ee}
+.panel,.exec-panel,.chart-panel{border-color:#dfe6ee}
+.exec-panel{background:#fbfcfe}
+.chart-panel{background:#fff}
+th{background:#edf2f8;color:#52677f}
+nav button.active,nav button:hover{background:#294767}
+@media(min-width:901px){
+  main{padding:14px 24px 22px}
+  .top{margin-bottom:9px}
+  .budget-hero{margin:8px 0 10px}
+  .cards{margin-bottom:11px}
+  .exec-grid,.overview-bottom{gap:12px;margin-bottom:11px}
+  .exec-panel{padding:13px}
+  .panel{padding:14px;margin-bottom:11px}
+  .foot{padding:9px}
+  /* Keep charts readable while tightening the surrounding dashboard */
+  .donut-wrap{min-height:150px;gap:18px}
+  .donut{width:136px;height:136px;flex-basis:136px}
+  .donut:after{inset:26px}
+  .legend{gap:8px}
+}
+@media(max-width:520px){
+  .exec-panel,.chart-panel{border-radius:12px}
+  .chart-panel{padding:15px}
+  th{background:#edf2f8}
+}
+
 </style></head><body><div class="shell">
 <aside><div class="brand"><div class="logo">⌁</div><div><b>FAMILY GATHERING MALANG 2027</b><small>Dashboard Transaksi Keuangan</small></div></div>
 <nav>
