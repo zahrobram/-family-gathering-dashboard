@@ -250,7 +250,7 @@ nav button.active,nav button:hover{background:#294767}
  <div class="exec-panel"><h2>Arus kas saat ini</h2><div class="exec-sub">Pemasukan dan pembayaran aktual</div><div id="cashFlow"></div></div>
 </div>
 <div class="overview-bottom">
- <div class="exec-panel"><h2>Kebutuhan Dana Berikutnya</h2><div class="exec-sub">Kewajiban vendor dan rencana belanja tetap terpisah dari saldo escrow</div><div class="exec-kpi"><span>Tagihan vendor belum dibayar</span><b id="vendorDue"></b></div><div class="exec-kpi"><span>Rencana belanja belum terealisasi</span><b id="plannedUnspent"></b></div><div class="exec-kpi"><span>Estimasi kekurangan dana*</span><b id="shortfall2"></b></div><p class="hint">*Proyeksi jika seluruh rencana belanja digunakan; bukan tagihan aktual.</p></div>
+ <div class="exec-panel" id="nextFundingPanel"><h2>Kebutuhan Dana Berikutnya</h2><div class="exec-sub">Kewajiban vendor dan rencana belanja tetap terpisah dari saldo escrow</div><div class="exec-kpi"><span>Tagihan vendor belum dibayar</span><b id="vendorDue"></b></div><div class="exec-kpi"><span>Rencana belanja belum terealisasi</span><b id="plannedUnspent"></b></div><div class="exec-kpi"><span>Estimasi kekurangan dana*</span><b id="shortfall2"></b></div><p class="hint">*Proyeksi jika seluruh rencana belanja digunakan; bukan tagihan aktual.</p></div>
  <div class="exec-panel"><h2>Status tagihan vendor</h2><div class="exec-sub">Progress pembayaran invoice yang sudah diketahui</div><div id="vendorTracker" class="vendor-mini"></div></div>
 </div>
 <div class="overview-bottom">
@@ -386,7 +386,7 @@ const overviewTargets=[
  ['.budget-hero','needs'],
  ['.cards .income-card','transactions'],['.cards .expense-card','transactions'],['.cards .balance-card','transactions'],['.cards .shortfall-card','families'],
  ['#overview .exec-grid .exec-panel:nth-child(1)','needs'],['#overview .exec-grid .exec-panel:nth-child(2)','needs'],['#overview .exec-grid .exec-panel:nth-child(3)','transactions'],
- ['#overview .overview-bottom:nth-of-type(3) .exec-panel:nth-child(1)','transactions'],['#overview .overview-bottom:nth-of-type(3) .exec-panel:nth-child(2)','needs'],
+ ['#nextFundingPanel','needs'],['#overview .overview-bottom:nth-of-type(1) .exec-panel:nth-child(2)','needs'],
  ['#overview .overview-bottom:nth-of-type(4) .exec-panel:nth-child(1)','advances'],['#overview .overview-bottom:nth-of-type(4) .exec-panel:nth-child(2)','rundown'],
  ['#overview > .panel','families']
 ];
