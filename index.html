@@ -43,6 +43,32 @@ table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;colo
 .table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
 @media(max-width:900px){.chart-grid{grid-template-columns:1fr}.donut-wrap{justify-content:flex-start}}
 @media(max-width:520px){main{padding:16px 12px 34px}.chart-panel{padding:14px}.donut-wrap{gap:14px}.donut{width:122px;height:122px;flex-basis:122px}.donut:after{inset:24px}.donut-center{font-size:15px}.chart-row{grid-template-columns:78px 1fr;gap:7px}.chart-value{grid-column:2;text-align:right;margin-top:-7px}.share-note{align-items:flex-start;flex-direction:column}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.card strong{font-size:clamp(16px,4.6vw,20px)}}
+
+/* Dense executive dashboard */
+.exec-grid{display:grid;grid-template-columns:1.15fr 1fr .95fr;gap:14px;margin:0 0 14px}
+.exec-panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:16px;min-width:0;box-shadow:0 3px 14px #1b35500a}
+.exec-panel h2{font-size:15px;color:var(--navy);margin:0 0 4px}
+.exec-sub{font-size:11px;color:var(--muted);margin-bottom:12px}
+.exec-row{display:grid;grid-template-columns:minmax(90px,1fr) 1.2fr auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #f0f2f5;font-size:11px}
+.exec-row:last-child{border:0}
+.exec-track{height:9px;border-radius:20px;background:#edf1f5;overflow:hidden}
+.exec-track span{height:100%;display:block;background:var(--orange);border-radius:20px}
+.exec-row b{font-size:11px;color:var(--navy);white-space:nowrap}
+.exec-kpi{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #f0f2f5;font-size:12px}
+.exec-kpi:last-child{border:0}
+.vendor-mini{display:grid;gap:10px}
+.vendor-line{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:12px}
+.vendor-line strong{color:var(--navy)}
+.vendor-line small{color:var(--muted)}
+.vendor-line .exec-track{grid-column:1/-1}
+.status-note{padding:10px 12px;border-radius:10px;background:#f4f8f5;color:#315d48;font-size:11px}
+.family-mini{overflow-x:auto}
+.family-mini table{min-width:650px}
+.family-mini th,.family-mini td{padding:8px 9px;font-size:11px}
+.family-mini td:last-child{color:#b65d17;font-weight:800}
+.overview-bottom{display:grid;grid-template-columns:.9fr 1.1fr;gap:14px;margin-bottom:14px}
+@media(max-width:1050px){.exec-grid{grid-template-columns:1fr 1fr}.exec-grid .exec-panel:last-child{grid-column:1/-1}}
+@media(max-width:700px){.exec-grid,.overview-bottom{grid-template-columns:1fr}.exec-grid .exec-panel:last-child{grid-column:auto}.exec-panel{padding:14px}.exec-row{grid-template-columns:90px 1fr auto}}
 </style></head><body><div class="shell">
 <aside><div class="brand"><div class="logo">⌁</div><div><b>FAMILY GATHERING</b><small>Financial Control</small></div></div>
 <nav>
@@ -64,24 +90,20 @@ table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;colo
 </div>
 <section class="section active" id="overview">
 <div class="share-note"><span><b>Dashboard keluarga</b><br>Dioptimalkan untuk HP · Data posisi 29 Desember 2026</span><span>Mode baca · Tanpa login</span></div>
-<div class="chart-grid">
- <div class="chart-panel"><h2>Komposisi kebutuhan dana</h2><div class="chart-sub">Total rencana anggaran Rp26,289 juta</div>
-  <div class="donut-wrap"><div class="donut"><div class="donut-center">26,29 jt<small>Total rencana</small></div></div>
-   <div class="legend"><div><span class="swatch" style="background:#e98228"></span>Villa · Rp10,60 jt</div><div><span class="swatch" style="background:#294767"></span>Bromo · Rp9,95 jt</div><div><span class="swatch" style="background:#e8edf3"></span>Kebutuhan lain · Rp5,74 jt</div></div>
-  </div>
- </div>
- <div class="chart-panel"><h2>Arus kas saat ini</h2><div class="chart-sub">Pemasukan dan pembayaran kas aktual</div>
-  <div class="chart-bars">
-   <div class="chart-row"><span>Pemasukan</span><div class="track navy"><span style="width:100%"></span></div><span class="chart-value">Rp12 jt</span></div>
-   <div class="chart-row"><span>Pengeluaran</span><div class="track"><span style="width:58.75%"></span></div><span class="chart-value">Rp7,05 jt</span></div>
-   <div class="chart-row"><span>Saldo escrow</span><div class="track navy"><span style="width:41.25%"></span></div><span class="chart-value">Rp4,95 jt</span></div>
-  </div>
- </div>
+<div class="exec-grid">
+ <div class="exec-panel"><h2>Rencana vs realisasi anggaran</h2><div class="exec-sub">Anggaran total dibanding pembayaran kas aktual</div><div id="planActual"></div></div>
+ <div class="exec-panel"><h2>Komposisi kebutuhan dana</h2><div class="exec-sub">Komponen dari total rencana anggaran</div><div class="donut-wrap"><div class="donut" id="budgetDonut"><div class="donut-center" id="donutCenter">26,29 jt<small>Total rencana</small></div></div><div class="legend" id="budgetLegend"></div></div></div>
+ <div class="exec-panel"><h2>Arus kas saat ini</h2><div class="exec-sub">Pemasukan dan pembayaran aktual</div><div id="cashFlow"></div></div>
 </div>
-<div class="grid2"><div class="panel"><h2>Posisi kebutuhan dana</h2><div class="hint">Saldo kas dibandingkan dengan kebutuhan dana ke depan.</div><div class="kv"><span>Kebutuhan dana ke depan</span><b id="future"></b></div><div class="bar"><span id="coverage"></span></div><div class="kv"><span>Terpenuhi oleh saldo escrow</span><b id="coverageText"></b></div><div class="kv"><span>Estimasi kekurangan kas</span><b id="shortfall2"></b></div></div>
-<div class="panel"><h2>Komposisi anggaran</h2><div class="hint">Anggaran rencana dan tagihan yang sudah diketahui.</div><div id="budgetBars"></div></div></div>
-<div class="panel"><h2>Ringkasan kebutuhan acara</h2><div class="hint">Pilih baris untuk membuka keterangan kebutuhan.</div><div id="overviewNeeds"></div></div>
-<div class="panel"><h2>Ringkasan per keluarga</h2><div class="hint">Estimasi kebutuhan berdasarkan biaya bersama 6 keluarga dan Bromo untuk 4 peserta.</div><div id="overviewFamilies"></div></div>
+<div class="overview-bottom">
+ <div class="exec-panel"><h2>Posisi kebutuhan dana</h2><div class="exec-sub">Kecukupan kas untuk kebutuhan yang masih akan dibayar</div><div class="exec-kpi"><span>Kebutuhan dana ke depan</span><b id="future"></b></div><div class="bar"><span id="coverage"></span></div><div class="exec-kpi"><span>Terpenuhi oleh escrow</span><b id="coverageText"></b></div><div class="exec-kpi"><span>Estimasi kekurangan kas</span><b id="shortfall2"></b></div></div>
+ <div class="exec-panel"><h2>Status tagihan vendor</h2><div class="exec-sub">Progress pembayaran invoice yang sudah diketahui</div><div id="vendorTracker" class="vendor-mini"></div></div>
+</div>
+<div class="overview-bottom">
+ <div class="exec-panel"><h2>Talangan keluarga</h2><div class="exec-sub">Pembelian pribadi yang menunggu penggantian</div><div id="overviewAdvances"></div></div>
+ <div class="exec-panel"><h2>Rundown terdekat</h2><div class="exec-sub">Agenda utama 3–5 Januari 2027</div><div id="overviewRundown"></div></div>
+</div>
+<div class="panel"><h2>Saldo dan proyeksi per keluarga</h2><div class="hint">Proyeksi sementara berdasarkan anggaran saat ini; bukan beban akhir keluarga.</div><div id="overviewFamilies" class="family-mini"></div></div>
 </section>
 <section class="section" id="needs"><div class="panel"><h2>Kebutuhan acara</h2><div class="hint">Villa dan kebutuhan bersama dibagi 6 keluarga; dua komponen Bromo dibagi 4 peserta.</div><div id="needsTable"></div><p class="hint">Paket Trip Bromo mencakup Jeep, dokumentasi, dan 2 kamar homestay melalui Lintangan Grup.</p></div></section>
 <section class="section" id="groceries"><div class="panel"><h2>Rincian groceries</h2><div class="hint">26 item dalam satu kelompok belanja. Belum ada realisasi pembelian yang dilaporkan.</div><div id="groceryTable"></div></div></section>
@@ -102,6 +124,27 @@ document.getElementById('income').textContent=short(D.income);document.getElemen
 document.getElementById('future').textContent=rupiah(D.futureNeed);document.getElementById('shortfall2').textContent=rupiah(D.shortfall);
 let pct=D.escrow/D.futureNeed*100;document.getElementById('coverage').style.width=pct+'%';document.getElementById('coverageText').textContent=pct.toFixed(1)+'%';
 document.getElementById('budgetBars').innerHTML=D.expenses.map(x=>`<div class="kv"><span>${x.name}</span><b>${short(x.budget)}</b></div>`).join('');
+const vendorItems=D.expenses.filter(x=>x.bill>0);
+const pctPaid=x=>x.bill?Math.min(100,x.paid/x.bill*100):0;
+document.getElementById('planActual').innerHTML=`
+ <div class="exec-kpi"><span>Rencana anggaran</span><b>${rupiah(D.budget)}</b></div>
+ <div class="exec-row"><span>Realisasi kas</span><div class="exec-track"><span style="width:${Math.min(100,D.cashOut/D.budget*100)}%"></span></div><b>${(D.cashOut/D.budget*100).toFixed(1)}%</b></div>
+ <div class="exec-kpi"><span>Pembayaran aktual</span><b>${rupiah(D.cashOut)}</b></div>
+ <div class="exec-kpi"><span>Belum dibayar / dibelanjakan</span><b>${rupiah(D.futureNeed)}</b></div>`;
+const villa=D.expenses.find(x=>x.name==='Villa Royal Pinus')?.budget||0;
+const bromo=D.expenses.filter(x=>x.scope==='4 keluarga Bromo').reduce((s,x)=>s+x.budget,0);
+const other=D.budget-villa-bromo;
+document.getElementById('donutCenter').innerHTML=${short(D.budget).replace('Rp','')}<small>Total rencana</small>;
+document.getElementById('budgetDonut').style.background=`conic-gradient(var(--orange) 0 ${villa/D.budget*100}%,#294767 ${villa/D.budget*100}% ${(villa+bromo)/D.budget*100}%,#e8edf3 ${(villa+bromo)/D.budget*100}% 100%)`;
+document.getElementById('budgetLegend').innerHTML=[['Villa',villa,'#e98228'],['Bromo',bromo,'#294767'],['Kebutuhan lain',other,'#e8edf3']].map(x=>`<div><span class="swatch" style="background:${x[2]}"></span>${x[0]} · ${short(x[1])}</div>`).join('');
+document.getElementById('cashFlow').innerHTML=[
+ ['Pemasukan',D.income,'navy'],['Pengeluaran kas',D.cashOut,''],['Saldo escrow',D.escrow,'navy']
+].map(x=>`<div class="exec-row"><span>${x[0]}</span><div class="exec-track ${x[2]}"><span style="width:${D.income?x[1]/D.income*100:0}%"></span></div><b>${short(x[1])}</b></div>`).join('');
+document.getElementById('vendorTracker').innerHTML=vendorItems.map(x=>`<div class="vendor-line"><strong>${x.name}</strong><span>${rupiah(x.paid)} / ${rupiah(x.bill)}</span><small>${pctPaid(x).toFixed(1)}% dibayar · sisa ${rupiah(x.remaining)}</small><div class="exec-track"><span style="width:${pctPaid(x)}%"></span></div></div>`).join('');
+const advancesNow=D.advances||[], pendingNow=advancesNow.filter(a=>a.status!=='Sudah diganti');
+document.getElementById('overviewAdvances').innerHTML=`<div class="exec-kpi"><span>Total talangan</span><b>${rupiah(sum(advancesNow,'amount'))}</b></div><div class="exec-kpi"><span>Belum diganti</span><b>${rupiah(sum(pendingNow,'amount'))}</b></div><div class="status-note">${pendingNow.length?pendingNow.length+' talangan menunggu penggantian.':'Belum ada talangan aktual yang dicatat.'} Simulasi tidak masuk perhitungan.</div>`;
+document.getElementById('overviewRundown').innerHTML=(D.rundown||[]).filter((x,i)=>[0,1,4,5,8].includes(i)).map(x=>`<div class="exec-kpi"><span><b>${x[0].replace(/^[^,]+, /,'')} · ${x[1]}</b><br>${x[2]}</span></div>`).join('');
+
 function expenseRows(){return D.expenses.map((x,i)=>`<tr class="linkrow" onclick="toggleDetail('exp${i}')"><td>${x.name} <span class="muted">＋</span></td><td class="num">${rupiah(x.budget)}</td><td class="num">${rupiah(x.bill)}</td><td class="num">${rupiah(x.paid)}</td><td class="num">${rupiah(x.remaining)}</td></tr><tr id="exp${i}" class="detail"><td colspan="5">${x.scope} · ${x.detail}</td></tr>`)}
 const expenseTotal=['TOTAL',rupiah(sum(D.expenses,'budget')),rupiah(sum(D.expenses,'bill')),rupiah(sum(D.expenses,'paid')),rupiah(sum(D.expenses,'remaining'))];
 let expenseHTML=table(['Kebutuhan','Anggaran','Tagihan / realisasi','Dibayar','Belum dibayar / dibelanjakan'],expenseRows(),expenseTotal);
