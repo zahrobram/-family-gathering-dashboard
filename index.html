@@ -70,6 +70,48 @@ table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;colo
 .overview-bottom{display:grid;grid-template-columns:.9fr 1.1fr;gap:14px;margin-bottom:14px}
 @media(max-width:1050px){.exec-grid{grid-template-columns:1fr 1fr}.exec-grid .exec-panel:last-child{grid-column:1/-1}}
 @media(max-width:700px){.exec-grid,.overview-bottom{grid-template-columns:1fr}.exec-grid .exec-panel:last-child{grid-column:auto}.exec-panel{padding:14px}.exec-row{grid-template-columns:90px 1fr auto}}
+
+/* Compact elegant desktop + restrained mobile table fit */
+@media(min-width:901px){
+  main{padding:18px clamp(22px,2vw,38px) 28px}
+  .top{margin-bottom:12px;gap:10px}
+  h1{font-size:24px}
+  .budget-hero{padding:13px 20px;margin:10px 0 9px;border-radius:14px}
+  .budget-value{font-size:clamp(25px,2.5vw,32px);margin:3px 0}
+  .budget-label{font-size:11px}
+  .budget-note{font-size:11px}
+  .budget-tag{padding:7px 11px}
+  .cards{gap:10px;margin-bottom:12px}
+  .card{padding:11px 13px;border-radius:12px}
+  .card .label{font-size:12px}
+  .card strong{font-size:23px;margin:4px 0 1px}
+  .card small{font-size:11px}
+  .share-note{padding:8px 12px;margin-bottom:10px}
+  .exec-grid{gap:10px;margin-bottom:10px}
+  .exec-panel{padding:12px;border-radius:12px}
+  .exec-panel h2{font-size:14px}
+  .exec-sub{margin-bottom:7px}
+  .exec-row{padding:5px 0;gap:6px}
+  .exec-kpi{padding:5px 0;font-size:11px}
+  .overview-bottom{gap:10px;margin-bottom:10px}
+  .vendor-mini{gap:7px}
+  .vendor-line{font-size:11px;gap:2px 8px}
+  .panel{padding:13px;margin-bottom:10px;border-radius:12px}
+  .panel h2{font-size:15px}
+  .hint{margin-bottom:8px}
+  .family-mini th,.family-mini td{padding:6px 8px}
+  .foot{padding:10px}
+  .donut-wrap{min-height:130px;gap:12px}
+  .donut{width:116px;height:116px;flex-basis:116px}
+  .donut:after{inset:23px}
+  .legend{gap:6px}
+}
+@media(max-width:520px){
+  #groceryTable table{min-width:550px;font-size:11.5px}
+  #groceryTable th,#groceryTable td{padding:8px 7px}
+  #groceryTable th:first-child,#groceryTable td:first-child{white-space:normal;min-width:112px}
+  #groceryTable th:last-child,#groceryTable td:last-child{white-space:normal;min-width:66px}
+}
 </style></head><body><div class="shell">
 <aside><div class="brand"><div class="logo">⌁</div><div><b>FAMILY GATHERING MALANG 2027</b><small>Dashboard Transaksi Keuangan</small></div></div>
 <nav>
@@ -175,7 +217,7 @@ document.getElementById('familyCostBasis').innerHTML=`
  <p class="hint" style="margin:8px 2px 0">Rumus: keluarga peserta Bromo = biaya bersama ÷ 6 + biaya Bromo ÷ 4. Keluarga nonpeserta = biaya bersama ÷ 6. Groceries tetap satu kelompok belanja, tidak dipecah berdasarkan jadwal makan.</p>`;
 document.getElementById('familyCards').innerHTML=D.families.map(f=>{const shared=f.need?Math.round(sharedPer):0;const bromo=f.bromo?Math.round(bromoPer):0;return `<div class="family"><h3>${f.name}</h3><small>Bagian biaya bersama (÷ 6)</small><div><b>${rupiah(shared)}</b></div>${f.bromo?`<small>Tambahan Bromo (÷ 4)</small><div><b>${rupiah(bromo)}</b></div>`:`<small>Biaya Bromo</small><div><b>Rp0</b></div>`}<small>Total kebutuhan sementara</small><div><b>${rupiah(f.need)}</b></div><small>Kontribusi masuk</small><div><b>${rupiah(f.income)}</b></div><small>Estimasi top-up</small><div class="big">${rupiah(f.topup)}</div><small>${f.bromo?'Peserta Bromo':'Tidak ikut Bromo'}</small></div>`}).join('');
 let gRows=D.groceries.map(x=>{const a=+x.actual||0,p=+x.paid||0;return `<tr><td>${x.name}</td><td class="num">${x.qty}</td><td class="num">${rupiah(x.budget)}</td><td class="num">${a?rupiah(a):'–'}</td><td class="num">${a?rupiah(p):'–'}</td><td class="num">${a?rupiah(Math.max(0,a-p)):'–'}</td><td class="num">${rupiah(Math.max(0,x.budget-a))}</td><td>${x.pic}</td></tr>`});
-document.getElementById('groceryTable').innerHTML=table(['Barang','Qty rencana','Anggaran','Biaya aktual','Dibayar','Belum dibayar','Sisa anggaran','PIC'],gRows,['TOTAL','',rupiah(sum(D.groceries,'budget')),rupiah(sum(D.groceries,'actual')),rupiah(sum(D.groceries,'paid')),rupiah(Math.max(0,groceryActual-groceryPaid)),rupiah(sum(D.groceries,'budget')-groceryActual),'']);
+document.getElementById('groceryTable').innerHTML=table(['Barang','Qty rencana','Anggaran','Harga aktual','Dibayar','Belum dibayar','Sisa anggaran','PIC'],gRows,['TOTAL','',rupiah(sum(D.groceries,'budget')),rupiah(sum(D.groceries,'actual')),rupiah(sum(D.groceries,'paid')),rupiah(Math.max(0,groceryActual-groceryPaid)),rupiah(sum(D.groceries,'budget')-groceryActual),'']);
 let runningBalance=0;
 const chronologicalTransactions=[...D.transactions].sort((a,b)=>{
  const parseDate=v=>{const p=v.split(' ');return new Date(p[1]+' '+p[0]+' '+p[2]).getTime()};
