@@ -123,7 +123,6 @@ const table=(heads,rows,total=null)=>`<div class='table-wrap'><table><thead><tr>
 document.getElementById('income').textContent=short(D.income);document.getElementById('out').textContent=short(D.cashOut);document.getElementById('escrow').textContent=short(D.escrow);document.getElementById('shortfall').textContent=short(D.shortfall);
 document.getElementById('future').textContent=rupiah(D.futureNeed);document.getElementById('shortfall2').textContent=rupiah(D.shortfall);
 let pct=D.escrow/D.futureNeed*100;document.getElementById('coverage').style.width=pct+'%';document.getElementById('coverageText').textContent=pct.toFixed(1)+'%';
-document.getElementById('budgetBars').innerHTML=D.expenses.map(x=>`<div class="kv"><span>${x.name}</span><b>${short(x.budget)}</b></div>`).join('');
 const vendorItems=D.expenses.filter(x=>x.bill>0);
 const pctPaid=x=>x.bill?Math.min(100,x.paid/x.bill*100):0;
 document.getElementById('planActual').innerHTML=`
@@ -148,7 +147,7 @@ document.getElementById('overviewRundown').innerHTML=(D.rundown||[]).filter((x,i
 function expenseRows(){return D.expenses.map((x,i)=>`<tr class="linkrow" onclick="toggleDetail('exp${i}')"><td>${x.name} <span class="muted">＋</span></td><td class="num">${rupiah(x.budget)}</td><td class="num">${rupiah(x.bill)}</td><td class="num">${rupiah(x.paid)}</td><td class="num">${rupiah(x.remaining)}</td></tr><tr id="exp${i}" class="detail"><td colspan="5">${x.scope} · ${x.detail}</td></tr>`)}
 const expenseTotal=['TOTAL',rupiah(sum(D.expenses,'budget')),rupiah(sum(D.expenses,'bill')),rupiah(sum(D.expenses,'paid')),rupiah(sum(D.expenses,'remaining'))];
 let expenseHTML=table(['Kebutuhan','Anggaran','Tagihan / realisasi','Dibayar','Belum dibayar / dibelanjakan'],expenseRows(),expenseTotal);
-document.getElementById('overviewNeeds').innerHTML=expenseHTML;document.getElementById('needsTable').innerHTML=expenseHTML;
+document.getElementById('needsTable').innerHTML=expenseHTML;
 function famRows(){return D.families.map(f=>`<tr><td>${f.name}</td><td class="num">${rupiah(f.income)}</td><td class="num">${rupiah(f.need)}</td><td class="num">${rupiah(f.topup)}</td></tr>`)}
 let famTotal=['TOTAL',rupiah(sum(D.families,'income')),rupiah(sum(D.families,'need')),rupiah(sum(D.families,'topup'))];
 let famHTML=table(['Keluarga','Pemasukan','Kebutuhan','Estimasi top-up'],famRows(),famTotal);
