@@ -51,6 +51,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;colo
 <button data-page="groceries"><span class="ico">🛒</span>Groceries</button>
 <button data-page="families"><span class="ico">♧</span>Per Keluarga</button>
 <button data-page="transactions"><span class="ico">↕</span>Transaksi</button>
+<button data-page="advances"><span class="ico">↗</span>Talangan</button>
 <button data-page="rundown"><span class="ico">▣</span>Rundown</button>
 </nav><div class="side-note">MASTER LEDGER<br>Data posisi terakhir: 29 Desember 2026</div></aside>
 <main>
@@ -86,6 +87,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;colo
 <section class="section" id="groceries"><div class="panel"><h2>Rincian groceries</h2><div class="hint">26 item dalam satu kelompok belanja. Belum ada realisasi pembelian yang dilaporkan.</div><div id="groceryTable"></div></div></section>
 <section class="section" id="families"><div class="panel"><h2>Estimasi per keluarga</h2><div class="hint">Bukan beban final. Akan berubah mengikuti realisasi biaya.</div><div id="familyCards" class="familygrid"></div><div style="margin-top:16px" id="familyTable"></div></div></section>
 <section class="section" id="transactions"><div class="panel"><h2>Riwayat transaksi kas</h2><div class="hint">Hanya pemasukan dan pengeluaran kas aktual; anggaran dan invoice bukan arus kas.</div><div id="transactionTable"></div></div></section>
+<section class="section" id="advances"><div class="panel"><h2>Talangan keluarga</h2><div class="hint">Pembelian yang dibayar pribadi dan belum diganti. Talangan tidak mengurangi saldo escrow.</div><div id="advanceSummary"></div><div id="advanceTable"></div></div><div class="panel"><h2>Contoh alur (SIMULASI)</h2><div class="hint">Contoh untuk mengetes aturan; bukan transaksi aktual dan tidak masuk ke saldo.</div><div class="kv"><span>Rei membeli daging dengan uang pribadi</span><b>Rp300.000</b></div><div class="kv"><span>Status</span><b>Talangan · Belum diganti</b></div><div class="kv"><span>Dampak ke saldo escrow saat pembelian</span><b>Rp0</b></div><div class="kv"><span>Saat escrow mengganti Rei</span><b>Kas keluar Rp300.000</b></div><p class="hint">Biaya belanja dicatat satu kali sebagai realisasi; pembayaran penggantian hanya mengurangi kas escrow, bukan mencatat biaya kedua kali.</p></div></section>
 <section class="section" id="rundown"><div class="panel"><h2>Rundown kegiatan</h2><div class="hint">Agenda kegiatan 3–5 Januari 2027.</div><div id="rundownTable"></div></div></section>
 <div class="foot">Family Gathering · Financial Control · Master Ledger sebagai sumber data resmi.<br>Estimasi alokasi keluarga bukan perhitungan beban akhir.<br>Untuk dibagikan melalui satu URL, file ini perlu dipublikasikan ke hosting statis.</div>
 </main></div>
@@ -113,10 +115,14 @@ let gRows=D.groceries.map(x=>`<tr><td>${x.name}</td><td class="num">${x.qty}</td
 document.getElementById('groceryTable').innerHTML=table(['Barang','Qty rencana','Anggaran','Realisasi','Sisa anggaran','PIC'],gRows,['TOTAL','',rupiah(sum(D.groceries,'budget')),rupiah(sum(D.groceries,'actual')),rupiah(sum(D.groceries,'budget')-sum(D.groceries,'actual')),'']);
 let tRows=D.transactions.map(t=>`<tr><td>${t.date}</td><td>${t.type}</td><td>${t.description}</td><td>${t.allocation}</td><td class="num">${t['in']?rupiah(t['in']):'–'}</td><td class="num">${t.out?rupiah(t.out):'–'}</td></tr>`);
 document.getElementById('transactionTable').innerHTML=table(['Tanggal','Jenis','Uraian','Alokasi','Masuk','Keluar'],tRows,['TOTAL','','','',rupiah(sum(D.transactions,'in')),rupiah(sum(D.transactions,'out'))]);
+const advances=D.advances||[];const pending=advances.filter(a=>a.status!=='Sudah diganti');
+document.getElementById('advanceSummary').innerHTML=`<div class='kv'><span>Total talangan tercatat</span><b>${rupiah(sum(advances,'amount'))}</b></div><div class='kv'><span>Belum diganti</span><b>${rupiah(sum(pending,'amount'))}</b></div><div class='kv'><span>Jumlah talangan</span><b>${advances.length}</b></div>`;
+let aRows=advances.map(a=>`<tr><td>${a.date||'–'}</td><td>${a.person}</td><td>${a.description}</td><td class='num'>${rupiah(a.amount)}</td><td>${a.status}</td></tr>`);
+document.getElementById('advanceTable').innerHTML=advances.length?table(['Tanggal','Keluarga','Keterangan','Nilai','Status'],aRows):`<p class='muted' style='padding:14px 0'>Belum ada talangan aktual yang dicatat.</p>`;
 let rRows=D.rundown.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td><td>${x[3]||'–'}</td></tr>`);
 document.getElementById('rundownTable').innerHTML=table(['Tanggal','Waktu','Kegiatan','Catatan'],rRows);
 window.toggleDetail=function(id){document.getElementById(id).classList.toggle('open')};
-const titles={overview:'Ringkasan Keuangan',needs:'Kebutuhan Acara',groceries:'Rincian Groceries',families:'Rincian Per Keluarga',transactions:'Riwayat Transaksi',rundown:'Rundown Kegiatan'};
+const titles={overview:'Ringkasan Keuangan',needs:'Kebutuhan Acara',groceries:'Rincian Groceries',families:'Rincian Per Keluarga',transactions:'Riwayat Transaksi',advances:'Talangan Keluarga',rundown:'Rundown Kegiatan'};
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.page).classList.add('active');document.getElementById('pageTitle').textContent=titles[b.dataset.page];window.scrollTo({top:0,behavior:'smooth'})}));
 
 }
