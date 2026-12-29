@@ -567,7 +567,7 @@ document.getElementById('familyCards').innerHTML=D.families.map((f,i)=>{const sh
    <div class="family-detail-total"><span>Total estimasi kebutuhan</span><b>${rupiah(f.need)}</b></div>
   </div>
  </article>`}).join('');
-document.querySelectorAll('.family-toggle').forEach(btn=>btn.addEventListener('click',()=>{const card=btn.closest('.family-card');const detail=card.querySelector('.family-detail');const open=btn.getAttribute('aria-expanded')==='true';btn.setAttribute('aria-expanded',String(!open));detail.hidden=open;card.classList.toggle('expanded',!open);const hint=btn.querySelector('.family-tap-hint');hint.innerHTML=open?'Lihat rincian alokasi <span>＋</span>':'Tutup rincian <span>−</span>';}));
+// Family detail handled by document-level delegate.
 let gRows=D.groceries.map(x=>{const a=+x.actual||0,p=+x.paid||0;return `<tr><td>${x.name}</td><td class="num">${x.qty}</td><td class="num">${rupiah(x.budget)}</td><td class="num">${a?rupiah(a):'–'}</td><td class="num">${a?rupiah(p):'–'}</td><td class="num">${a?rupiah(Math.max(0,a-p)):'–'}</td><td class="num">${rupiah(Math.max(0,x.budget-a))}</td><td>${x.pic}</td></tr>`});
 document.getElementById('groceryTable').innerHTML=table(['Barang','Qty rencana','Anggaran','Harga aktual','Dibayar','Belum dibayar','Sisa anggaran','PIC'],gRows,['TOTAL','',rupiah(sum(D.groceries,'budget')),rupiah(sum(D.groceries,'actual')),rupiah(sum(D.groceries,'paid')),rupiah(Math.max(0,groceryActual-groceryPaid)),rupiah(sum(D.groceries,'budget')-groceryActual),''],['left','right','right','right','right','right','right','left']);
 let runningBalance=0;
@@ -593,7 +593,7 @@ const rundownGroups=[
 document.getElementById('rundownTable').innerHTML=rundownGroups.map(g=>`<section class="rundown-group"><div class="rundown-group-head"><div><div class="rundown-kicker">${g.date}</div><h3>${g.title}</h3><p>${g.subtitle}</p></div><span class="rundown-count">${g.rows.length} agenda</span></div>${table(['Waktu','Kegiatan','Lokasi','Keterangan'],g.rows.map(x=>`<tr><td>${x[1]}</td><td>${x[2]}</td><td>${x[3]||'–'}</td><td>${x[4]||'–'}</td></tr>`),null,['left','left','left','left'])}</section>`).join('');
 window.toggleDetail=function(id){document.getElementById(id).classList.toggle('open')};
 const titles={overview:'Ringkasan Keuangan',needs:'Kebutuhan Acara',groceries:'Rincian Groceries',families:'Rincian Per Keluarga',transactions:'Riwayat Transaksi',advances:'Talangan Keluarga',rundown:'Rundown Kegiatan'};
-document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.page).classList.add('active');document.getElementById('pageTitle').textContent=titles[b.dataset.page];window.scrollTo({top:0,behavior:'smooth'})}));
+// Navigation handled by document-level delegate.
 const overviewTargets=[
  ['.budget-hero','needs'],
  ['.cards .income-card','transactions'],['.cards .expense-card','transactions'],['.cards .balance-card','transactions'],['.cards .shortfall-card','families'],
@@ -612,5 +612,29 @@ overviewTargets.forEach(([selector,page])=>{
 
 
 }
+
+const dashboardTitles={overview:'Ringkasan Keuangan',needs:'Kebutuhan Acara',groceries:'Rincian Groceries',families:'Rincian Per Keluarga',transactions:'Riwayat Transaksi',advances:'Talangan Keluarga',rundown:'Rundown Kegiatan'};
+document.addEventListener('click',event=>{
+ const navButton=event.target.closest('nav button[data-page]');
+ if(navButton){
+  const page=navButton.dataset.page,target=document.getElementById(page);
+  if(!target)return;
+  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===navButton));
+  document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x===target));
+  const heading=document.getElementById('pageTitle');
+  if(heading)heading.textContent=dashboardTitles[page]||'Family Gathering';
+  window.scrollTo({top:0,behavior:'auto'});
+  return;
+ }
+ const toggle=event.target.closest('.family-toggle');
+ if(toggle){
+  const card=toggle.closest('.family-card'),detail=card&&card.querySelector('.family-detail');
+  if(!detail)return;
+  const opening=toggle.getAttribute('aria-expanded')!=='true';
+  toggle.setAttribute('aria-expanded',String(opening));detail.hidden=!opening;card.classList.toggle('expanded',opening);
+  const hint=toggle.querySelector('.family-tap-hint');
+  if(hint)hint.innerHTML=opening?'Tutup rincian <span>−</span>':'Lihat rincian alokasi <span>＋</span>';
+ }
+});
 fetch('data.json?v='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('data.json unavailable');return r.json()}).then(data=>{D=data;renderDashboard()}).catch(err=>{console.error(err);renderDashboard()});
 </script></body></html>
