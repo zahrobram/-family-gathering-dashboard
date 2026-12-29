@@ -247,6 +247,22 @@ nav button.active,nav button:hover{background:#294767}
 #rundownTable th:nth-child(5),#rundownTable td:nth-child(5){width:30%}
 #rundownTable th{line-height:1.35}
 @media(max-width:520px){#rundownTable table{min-width:760px}#rundownTable th,#rundownTable td{padding:9px 8px;font-size:11.5px}}
+
+/* Rundown grouped by major activity and day */
+.rundown-group{margin:18px 0 24px;border:1px solid #dfe6ee;border-radius:14px;overflow:hidden;background:#fff}
+.rundown-group-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;background:linear-gradient(110deg,#142b49,#294767);color:#fff}
+.rundown-kicker{font-size:11px;font-weight:750;color:#f5bd83;letter-spacing:.3px;margin-bottom:4px}
+.rundown-group-head h3{font-size:18px;line-height:1.25;margin:0;color:#fff}
+.rundown-group-head p{font-size:11px;color:#dce6f0;margin:5px 0 0}
+.rundown-count{white-space:nowrap;border-radius:20px;padding:5px 9px;background:#fff1e4;color:#a95712;font-size:10px;font-weight:800}
+.rundown-group .table-wrap{padding:0 10px 10px}
+.rundown-group table{table-layout:fixed;min-width:700px}
+.rundown-group th,.rundown-group td{text-align:left;vertical-align:top;white-space:normal;overflow-wrap:anywhere}
+.rundown-group th:nth-child(1),.rundown-group td:nth-child(1){width:15%;font-variant-numeric:tabular-nums}
+.rundown-group th:nth-child(2),.rundown-group td:nth-child(2){width:24%}
+.rundown-group th:nth-child(3),.rundown-group td:nth-child(3){width:19%}
+.rundown-group th:nth-child(4),.rundown-group td:nth-child(4){width:42%}
+@media(max-width:520px){.rundown-group-head{padding:13px}.rundown-group-head h3{font-size:16px}.rundown-group table{min-width:700px}.rundown-group th,.rundown-group td{font-size:11.5px;padding:9px 8px}}
 </style></head><body><div class="shell">
 <aside><div class="brand"><div class="logo">⌁</div><div><b>FAMILY GATHERING MALANG 2027</b><small>Dashboard Transaksi Keuangan</small></div></div>
 <nav>
@@ -404,8 +420,13 @@ const advances=D.advances||[];const pending=advances.filter(a=>a.status!=='Sudah
 document.getElementById('advanceSummary').innerHTML=`<div class='kv'><span>Total talangan tercatat</span><b>${rupiah(sum(advances,'amount'))}</b></div><div class='kv'><span>Belum diganti</span><b>${rupiah(sum(pending,'amount'))}</b></div><div class='kv'><span>Jumlah talangan</span><b>${advances.length}</b></div>`;
 let aRows=advances.map(a=>`<tr><td>${a.date||'–'}</td><td>${a.person}</td><td>${a.description}</td><td class='num'>${rupiah(a.amount)}</td><td>${a.status}</td></tr>`);
 document.getElementById('advanceTable').innerHTML=advances.length?table(['Tanggal','Keluarga','Keterangan','Nilai','Status'],aRows):`<p class='muted' style='padding:14px 0'>Belum ada talangan aktual yang dicatat.</p>`;
-let rRows=D.rundown.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td><td>${x[3]||'–'}</td><td>${x[4]||'–'}</td></tr>`);
-document.getElementById('rundownTable').innerHTML=table(['Tanggal','Waktu','Kegiatan','Lokasi','Keterangan'],rRows);
+const rundownGroups=[
+ {title:'Tour Bromo',date:'Minggu, 3 Januari 2027',subtitle:'Agenda opsional · dini hari hingga siang',rows:D.rundown.slice(0,6)},
+ {title:'Hari Pertama · Kedatangan & Kebersamaan',date:'Minggu, 3 Januari 2027',subtitle:'Check-in, makan malam, dan games keluarga',rows:D.rundown.slice(6,12)},
+ {title:'Hari Kedua · Fun Family Trip',date:'Senin, 4 Januari 2027',subtitle:'Wisata keluarga, BBQ, suki, dan tukar kado',rows:D.rundown.slice(12,20)},
+ {title:'Hari Ketiga · Penutupan & Checkout',date:'Selasa, 5 Januari 2027',subtitle:'Pagi santai dan persiapan pulang',rows:D.rundown.slice(20)}
+];
+document.getElementById('rundownTable').innerHTML=rundownGroups.map(g=>`<section class="rundown-group"><div class="rundown-group-head"><div><div class="rundown-kicker">${g.date}</div><h3>${g.title}</h3><p>${g.subtitle}</p></div><span class="rundown-count">${g.rows.length} agenda</span></div>${table(['Waktu','Kegiatan','Lokasi','Keterangan'],g.rows.map(x=>`<tr><td>${x[1]}</td><td>${x[2]}</td><td>${x[3]||'–'}</td><td>${x[4]||'–'}</td></tr>`))}</section>`).join('');
 window.toggleDetail=function(id){document.getElementById(id).classList.toggle('open')};
 const titles={overview:'Ringkasan Keuangan',needs:'Kebutuhan Acara',groceries:'Rincian Groceries',families:'Rincian Per Keluarga',transactions:'Riwayat Transaksi',advances:'Talangan Keluarga',rundown:'Rundown Kegiatan'};
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.page).classList.add('active');document.getElementById('pageTitle').textContent=titles[b.dataset.page];window.scrollTo({top:0,behavior:'smooth'})}));
