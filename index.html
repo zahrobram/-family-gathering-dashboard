@@ -210,6 +210,18 @@ nav button.active,nav button:hover{background:#294767}
 .nearest-hint{font-size:10px;font-weight:750;color:#c96b1d;text-align:right;margin-top:14px}
 .nearest-empty{padding:22px 12px;text-align:center;color:#536579;font-weight:700}
 
+
+/* Infographic summary: budget certainty donut and escrow waterfall */
+.certainty-donut:after{inset:27px}
+.chart-explain{display:grid;gap:5px;margin-top:8px;padding:11px 12px;border-radius:10px;background:linear-gradient(110deg,#eef7f1,#fff4e8);font-size:11px;color:#526477}
+.chart-explain b{font-size:12px;color:#183653}
+.cash-position-panel{background:linear-gradient(145deg,#fff 0%,#f7faff 100%)}
+.waterfall-svg{display:block;width:100%;height:auto;max-height:190px;overflow:visible}
+.cash-position-note{display:grid;gap:4px;margin-top:2px;padding:11px 12px;border-radius:10px;background:#eaf1f8;color:#526477;font-size:11px}
+.cash-position-note b{font-size:13px;color:#244d75}
+#budgetLegend .swatch{margin-top:3px}
+#budgetLegend div{align-items:flex-start;line-height:1.45}
+@media(max-width:520px){.certainty-donut:after{inset:24px}.chart-explain,.cash-position-note{font-size:10.5px}}
 </style></head><body><div class="shell">
 <aside><div class="brand"><div class="logo">⌁</div><div><b>FAMILY GATHERING MALANG 2027</b><small>Dashboard Transaksi Keuangan</small></div></div>
 <nav>
@@ -233,12 +245,12 @@ nav button.active,nav button:hover{background:#294767}
 <section class="section active" id="overview">
 <div class="share-note"><span><b>Dashboard keluarga</b><br>Data posisi 29 Desember 2026</span><span>Mode baca · Tanpa login</span></div>
 <div class="exec-grid">
- <div class="exec-panel"><h2>Anggaran vs biaya aktual</h2><div class="exec-sub">Biaya yang sudah terjadi, bukan sekadar kas yang dibayar</div><div id="planActual"></div></div>
- <div class="exec-panel"><h2>Komposisi kebutuhan dana</h2><div class="exec-sub">Komponen dari total rencana anggaran</div><div class="donut-wrap"><div class="donut" id="budgetDonut"><div class="donut-center" id="donutCenter">26,29 jt<small>Total rencana</small></div></div><div class="legend" id="budgetLegend"></div></div></div>
+ <div class="exec-panel"><h2>Komposisi Anggaran</h2><div class="exec-sub">Pemisahan nominal yang sudah diketahui dan estimasi kebutuhan lainnya</div><div class="donut-wrap"><div class="donut certainty-donut" id="budgetDonut"><div class="donut-center" id="donutCenter">26,29 jt<small>Total anggaran</small></div></div><div class="legend" id="budgetLegend"></div></div><div class="chart-explain" id="budgetExplain"></div></div>
+ <div class="exec-panel cash-position-panel"><h2>Posisi Kas Escrow</h2><div class="exec-sub">Mutasi kas: pemasukan dikurangi pengeluaran aktual</div><div id="cashWaterfall"></div><div class="cash-position-note" id="cashPositionNote"></div></div>
  <div class="exec-panel"><h2>Arus kas saat ini</h2><div class="exec-sub">Pemasukan dan pembayaran aktual</div><div id="cashFlow"></div></div>
 </div>
 <div class="overview-bottom">
- <div class="exec-panel"><h2>Posisi kas vs kebutuhan berikutnya</h2><div class="exec-sub">Pisahkan kewajiban vendor dari rencana belanja yang belum terjadi</div><div class="exec-kpi"><span>Saldo escrow tersedia</span><b id="cashAvailable"></b></div><div class="exec-kpi"><span>Tagihan vendor belum dibayar</span><b id="vendorDue"></b></div><div class="exec-kpi"><span>Rencana belanja belum terealisasi</span><b id="plannedUnspent"></b></div><div class="exec-kpi"><span>Estimasi kekurangan dana*</span><b id="shortfall2"></b></div><p class="hint">*Jika seluruh rencana belanja digunakan. Ini proyeksi, bukan utang aktual.</p></div>
+ <div class="exec-panel"><h2>Kebutuhan Dana Berikutnya</h2><div class="exec-sub">Kewajiban vendor dan rencana belanja tetap terpisah dari saldo escrow</div><div class="exec-kpi"><span>Tagihan vendor belum dibayar</span><b id="vendorDue"></b></div><div class="exec-kpi"><span>Rencana belanja belum terealisasi</span><b id="plannedUnspent"></b></div><div class="exec-kpi"><span>Estimasi kekurangan dana*</span><b id="shortfall2"></b></div><p class="hint">*Proyeksi jika seluruh rencana belanja digunakan; bukan tagihan aktual.</p></div>
  <div class="exec-panel"><h2>Status tagihan vendor</h2><div class="exec-sub">Progress pembayaran invoice yang sudah diketahui</div><div id="vendorTracker" class="vendor-mini"></div></div>
 </div>
 <div class="overview-bottom">
@@ -266,19 +278,35 @@ const vendorItems=D.expenses.filter(x=>x.bill>0); const groceryActual=(D.groceri
 document.getElementById('totalBudget').textContent=rupiah(D.budget);document.getElementById('income').textContent=short(D.income);document.getElementById('out').textContent=short(D.cashOut);document.getElementById('escrow').textContent=short(D.escrow);document.getElementById('shortfall').textContent=short(D.shortfall);
 document.getElementById('shortfall2').textContent=rupiah(D.shortfall);document.getElementById('cashAvailable').textContent=rupiah(D.escrow);document.getElementById('vendorDue').textContent=rupiah(vendorDue);document.getElementById('plannedUnspent').textContent=rupiah(Math.max(0,plannedUnspent));
 const pctPaid=x=>x.bill?Math.min(100,x.paid/x.bill*100):0;
-document.getElementById('planActual').innerHTML=`
- <div class="exec-kpi"><span>Total anggaran</span><b>${rupiah(D.budget)}</b></div>
- <div class="exec-kpi"><span>Biaya aktual / invoice</span><b>${rupiah(vendorItems.reduce((a,x)=>a+(+x.bill||0),0)+groceryActual)}</b></div>
- <div class="exec-kpi"><span>Kas sudah dibayar</span><b>${rupiah(D.cashOut+groceryPaid)}</b></div>
- <div class="exec-kpi"><span>Belum dibayar (aktual)</span><b>${rupiah(vendorDue+Math.max(0,groceryActual-groceryPaid))}</b></div>
- <div class="exec-kpi"><span>Sisa anggaran belum terealisasi</span><b>${rupiah(Math.max(0,D.budget-(vendorItems.reduce((a,x)=>a+(+x.bill||0),0)+groceryActual)))}</b></div>`;
-const villa=D.expenses.find(x=>x.name==='Villa Royal Pinus')?.budget||0;
-const bromo=D.expenses.filter(x=>x.scope==='4 keluarga Bromo').reduce((s,x)=>s+x.budget,0);
-const other=D.budget-villa-bromo;
-document.getElementById('donutCenter').innerHTML=`${short(D.budget).replace('Rp','')}<small>Total rencana</small>`;
-document.getElementById('budgetDonut').style.background=`conic-gradient(var(--orange) 0 ${villa/D.budget*100}%,#294767 ${villa/D.budget*100}% ${(villa+bromo)/D.budget*100}%,#e8edf3 ${(villa+bromo)/D.budget*100}% 100%)`;
-document.getElementById('budgetLegend').innerHTML=[['Villa',villa,'#e98228'],['Bromo',bromo,'#294767'],['Kebutuhan lain',other,'#e8edf3']].map(x=>`<div><span class="swatch" style="background:${x[2]}"></span>${x[0]} · ${short(x[1])}</div>`).join('');
-document.getElementById('cashFlow').innerHTML=[
+const knownCost=vendorItems.reduce((a,x)=>a+(+x.bill||0),0)+groceryActual;
+ const estimatedCost=Math.max(0,D.budget-knownCost);
+ const knownPct=D.budget?Math.min(100,knownCost/D.budget*100):0;
+ document.getElementById('donutCenter').innerHTML=`${short(D.budget).replace('Rp','')}<small>Total anggaran</small>`;
+ document.getElementById('budgetDonut').style.background=`conic-gradient(#55a77b 0 ${knownPct}%,#ed9b50 ${knownPct}% 100%)`;
+ document.getElementById('budgetLegend').innerHTML=[
+  ['Nominal sudah diketahui',knownCost,'#55a77b'],
+  ['Estimasi kebutuhan lainnya',estimatedCost,'#ed9b50']
+ ].map(x=>`<div><span class="swatch" style="background:${x[2]}"></span><span><b>${x[0]}</b><br>${short(x[1])}</span></div>`).join('');
+ document.getElementById('budgetExplain').innerHTML=`<b>${knownPct.toFixed(1).replace('.',',')}% nominal sudah diketahui</b><span>Total anggaran terdiri dari biaya dengan nominal yang sudah memiliki dasar dan estimasi kebutuhan yang masih dapat berubah. Diketahui bukan berarti sudah dibayar.</span>`;
+ const maxCash=Math.max(D.income,D.cashOut,D.escrow,1), base=132, chartH=106, scale=v=>v/maxCash*chartH;
+ const inH=scale(D.income), outH=scale(D.cashOut), balH=scale(D.escrow);
+ const inY=base-inH, outY=inY, balY=base-balH, outBottom=outY+outH;
+ document.getElementById('cashWaterfall').innerHTML=`<svg class="waterfall-svg" viewBox="0 0 330 166" role="img" aria-label="Pemasukan dikurangi pengeluaran kas menghasilkan saldo escrow">
+  <line x1="10" y1="${base}" x2="320" y2="${base}" stroke="#dce4ed" stroke-width="1"/>
+  <rect x="20" y="${inY}" width="66" height="${inH}" rx="5" fill="#65b78b"/>
+  <line x1="86" y1="${inY}" x2="130" y2="${inY}" stroke="#91a2b5" stroke-dasharray="3 3"/>
+  <rect x="130" y="${outY}" width="66" height="${outH}" rx="5" fill="#e99a9a"/>
+  <line x1="196" y1="${outBottom}" x2="240" y2="${outBottom}" stroke="#91a2b5" stroke-dasharray="3 3"/>
+  <rect x="240" y="${balY}" width="66" height="${balH}" rx="5" fill="#8eadd4"/>
+  <g font-size="10" font-weight="700" text-anchor="middle">
+   <text x="53" y="${Math.max(11,inY-6)}" fill="#28724d">+${short(D.income)}</text>
+   <text x="163" y="${Math.max(11,outY-6)}" fill="#a34f50">−${short(D.cashOut)}</text>
+   <text x="273" y="${Math.max(11,balY-6)}" fill="#3f6087">${short(D.escrow)}</text>
+  </g>
+  <g font-size="10" fill="#526477" text-anchor="middle"><text x="53" y="151">Pemasukan</text><text x="163" y="151">Kas keluar</text><text x="273" y="151">Saldo akhir</text></g>
+ </svg>`;
+ document.getElementById('cashPositionNote').innerHTML=`<b>Saldo escrow: ${rupiah(D.escrow)}</b><span>${rupiah(D.income)} pemasukan − ${rupiah(D.cashOut)} pengeluaran kas aktual. Tagihan yang belum dibayar tidak mengurangi saldo ini.</span>`;
+ document.getElementById('cashFlow').innerHTML=[
  ['Pemasukan',D.income,'#9bcfb0'],['Pengeluaran kas',D.cashOut,'#efb2b0'],['Saldo escrow',D.escrow,'#aec5df']
 ].map(x=>`<div class="exec-row"><span style="font-weight:800">${x[0]}</span><div class="exec-track"><span style="width:${D.income?x[1]/D.income*100:0}%;background:${x[2]}"></span></div><b>${short(x[1])}</b></div>`).join('');
 document.getElementById('vendorTracker').innerHTML=vendorItems.map(x=>`<div class="vendor-line"><strong>${x.name}</strong><span>${rupiah(x.paid)} / ${rupiah(x.bill)}</span><small>${pctPaid(x).toFixed(1)}% dibayar · sisa ${rupiah(x.remaining)}</small><div class="exec-track"><span style="width:${pctPaid(x)}%"></span></div></div>`).join('');
