@@ -359,7 +359,7 @@ function renderNearestRundown(){
  const now=Date.now();
  const next=(D.rundown||[]).map(x=>{
   const m=(x[0]||'').match(/(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})/);
-  const t=(x[1]||'').match(/(\d{1,2}):(\d{2})\s*[–-]\s*(\d{1,2}):(\d{2})/);
+  const t=(x[1]||'').match(/(\d{1,2})[.:](\d{2})\s*[–-]\s*(\d{1,2})[.:](\d{2})/);
   if(!m||!t)return null;
   const month=months[m[2]];if(month===undefined)return null;
   const start=Date.UTC(+m[3],month,+m[1],+t[1]-7,+t[2]);
