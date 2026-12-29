@@ -174,8 +174,16 @@ document.getElementById('familyCostBasis').innerHTML=`
 document.getElementById('familyCards').innerHTML=D.families.map(f=>{const shared=f.need?Math.round(sharedPer):0;const bromo=f.bromo?Math.round(bromoPer):0;return `<div class="family"><h3>${f.name}</h3><small>Bagian biaya bersama (÷ 6)</small><div><b>${rupiah(shared)}</b></div>${f.bromo?`<small>Tambahan Bromo (÷ 4)</small><div><b>${rupiah(bromo)}</b></div>`:`<small>Biaya Bromo</small><div><b>Rp0</b></div>`}<small>Total kebutuhan sementara</small><div><b>${rupiah(f.need)}</b></div><small>Kontribusi masuk</small><div><b>${rupiah(f.income)}</b></div><small>Estimasi top-up</small><div class="big">${rupiah(f.topup)}</div><small>${f.bromo?'Peserta Bromo':'Tidak ikut Bromo'}</small></div>`}).join('');
 let gRows=D.groceries.map(x=>{const a=+x.actual||0,p=+x.paid||0;return `<tr><td>${x.name}</td><td class="num">${x.qty}</td><td class="num">${rupiah(x.budget)}</td><td class="num">${a?rupiah(a):'–'}</td><td class="num">${a?rupiah(p):'–'}</td><td class="num">${a?rupiah(Math.max(0,a-p)):'–'}</td><td class="num">${rupiah(Math.max(0,x.budget-a))}</td><td>${x.pic}</td></tr>`});
 document.getElementById('groceryTable').innerHTML=table(['Barang','Qty rencana','Anggaran','Biaya aktual','Dibayar','Belum dibayar','Sisa anggaran','PIC'],gRows,['TOTAL','',rupiah(sum(D.groceries,'budget')),rupiah(sum(D.groceries,'actual')),rupiah(sum(D.groceries,'paid')),rupiah(Math.max(0,groceryActual-groceryPaid)),rupiah(sum(D.groceries,'budget')-groceryActual),'']);
-let tRows=D.transactions.map(t=>`<tr><td>${t.date}</td><td>${t.type}</td><td>${t.description}</td><td>${t.allocation}</td><td class="num">${t['in']?rupiah(t['in']):'–'}</td><td class="num">${t.out?rupiah(t.out):'–'}</td></tr>`);
-document.getElementById('transactionTable').innerHTML=table(['Tanggal','Jenis','Uraian','Alokasi','Masuk','Keluar'],tRows,['TOTAL','','','',rupiah(sum(D.transactions,'in')),rupiah(sum(D.transactions,'out'))]);
+let runningBalance=0;
+const chronologicalTransactions=[...D.transactions].sort((a,b)=>{
+ const parseDate=v=>{const p=v.split(' ');return new Date(p[1]+' '+p[0]+' '+p[2]).getTime()};
+ return parseDate(a.date)-parseDate(b.date);
+});
+let tRows=chronologicalTransactions.map(t=>{
+ runningBalance+=(+t['in']||0)-(+t.out||0);
+ return `<tr><td>${t.date}</td><td>${t.type}</td><td>${t.description}</td><td>${t.allocation}</td><td class="num">${t['in']?rupiah(t['in']):'–'}</td><td class="num">${t.out?rupiah(t.out):'–'}</td><td class="num"><b>${rupiah(runningBalance)}</b></td></tr>`;
+});
+document.getElementById('transactionTable').innerHTML=table(['Tanggal','Jenis','Uraian','Alokasi','Masuk','Keluar','SALDO'],tRows,['TOTAL','','','',rupiah(sum(D.transactions,'in')),rupiah(sum(D.transactions,'out')),rupiah(runningBalance)]);
 const advances=D.advances||[];const pending=advances.filter(a=>a.status!=='Sudah diganti');
 document.getElementById('advanceSummary').innerHTML=`<div class='kv'><span>Total talangan tercatat</span><b>${rupiah(sum(advances,'amount'))}</b></div><div class='kv'><span>Belum diganti</span><b>${rupiah(sum(pending,'amount'))}</b></div><div class='kv'><span>Jumlah talangan</span><b>${advances.length}</b></div>`;
 let aRows=advances.map(a=>`<tr><td>${a.date||'–'}</td><td>${a.person}</td><td>${a.description}</td><td class='num'>${rupiah(a.amount)}</td><td>${a.status}</td></tr>`);
