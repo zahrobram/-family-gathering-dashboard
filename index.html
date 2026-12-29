@@ -535,7 +535,7 @@ document.getElementById('needsFundingSummary').innerHTML=`<div class="needs-fund
 function famRows(){return D.families.map(f=>`<tr><td>${f.name}</td><td class="num">${rupiah(f.income)}</td><td class="num">${rupiah(f.need)}</td><td class="num">${rupiah(f.topup)}</td></tr>`)}
 let famTotal=['TOTAL',rupiah(sum(D.families,'income')),rupiah(sum(D.families,'need')),rupiah(sum(D.families,'topup'))];
 let famHTML=table(['Keluarga','Pemasukan','Kebutuhan','Estimasi top-up'],famRows(),famTotal,['left','right','right','right']);
-document.getElementById('overviewFamilies').innerHTML=famHTML;document.getElementById('familyTable').innerHTML=famHTML;
+document.getElementById('overviewFamilies').innerHTML=famHTML;const familyTableHost=document.getElementById('familyTable');if(familyTableHost)familyTableHost.innerHTML=famHTML;
 const sharedItems=D.expenses.filter(x=>x.scope==='6 keluarga');
 const bromoItems=D.expenses.filter(x=>x.scope==='4 keluarga Bromo');
 const sharedBudget=sum(sharedItems,'budget'), bromoBudget=sum(bromoItems,'budget');
