@@ -541,6 +541,7 @@ const bromoItems=D.expenses.filter(x=>x.scope==='4 keluarga Bromo');
 const sharedBudget=sum(sharedItems,'budget'), bromoBudget=sum(bromoItems,'budget');
 const sharedPer=sharedBudget/6, bromoPer=bromoBudget/4;
 const totalFamilyIncome=sum(D.families,'income'), totalFamilyNeed=sum(D.families,'need'), totalFamilyTopup=sum(D.families,'topup');
+const familyCompareRows=D.families.map(f=>{const sharedAlloc=Math.round(sharedPer),bromoAlloc=f.bromo?Math.round(bromoPer):0;return `<tr><td><b>${f.name}</b></td><td>${f.bromo?'Peserta Bromo':'Tidak ikut'}</td><td class="num">${rupiah(f.income)}</td><td class="num">${rupiah(sharedAlloc)}</td><td class="num">${rupiah(bromoAlloc)}</td><td class="num"><b>${rupiah(f.need)}</b></td><td class="num">${rupiah(Math.max(0,f.topup))}</td></tr>`});document.getElementById('familyComparisonTable').innerHTML=table(['Keluarga','Bromo','Kontribusi masuk','Biaya bersama','Alokasi Bromo','Estimasi kebutuhan','Estimasi top-up'],familyCompareRows,['TOTAL','',rupiah(totalFamilyIncome),rupiah(Math.round(sharedPer*6)),rupiah(Math.round(bromoPer*4)),rupiah(totalFamilyNeed),rupiah(totalFamilyTopup)],['left','left','right','right','right','right','right']);
 document.getElementById('familyOverview').innerHTML=`
  <div class="family-stat"><span>Jumlah keluarga</span><b>6</b><small>Seluruh peserta gathering</small></div>
  <div class="family-stat"><span>Total kontribusi</span><b>${short(totalFamilyIncome)}</b><small>Sudah masuk ke escrow</small></div>
