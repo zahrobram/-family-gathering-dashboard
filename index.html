@@ -219,7 +219,7 @@ nav button.active,nav button:hover{background:#294767}
 <div class="card shortfall-card"><div class="label">Estimasi kekurangan dana</div><strong id="shortfall"></strong><small>Proyeksi, bukan tagihan aktual</small></div>
 </div>
 <section class="section active" id="overview">
-<div class="share-note"><span><b>Dashboard keluarga</b><br>Dioptimalkan untuk HP · Data posisi 29 Desember 2026</span><span>Mode baca · Tanpa login</span></div>
+<div class="share-note"><span><b>Dashboard keluarga</b><br>Data posisi 29 Desember 2026</span><span>Mode baca · Tanpa login</span></div>
 <div class="exec-grid">
  <div class="exec-panel"><h2>Anggaran vs biaya aktual</h2><div class="exec-sub">Biaya yang sudah terjadi, bukan sekadar kas yang dibayar</div><div id="planActual"></div></div>
  <div class="exec-panel"><h2>Komposisi kebutuhan dana</h2><div class="exec-sub">Komponen dari total rencana anggaran</div><div class="donut-wrap"><div class="donut" id="budgetDonut"><div class="donut-center" id="donutCenter">26,29 jt<small>Total rencana</small></div></div><div class="legend" id="budgetLegend"></div></div></div>
@@ -329,21 +329,21 @@ const overviewTargets=[
  ['.cards .expense-card','transactions'],
  ['.cards .balance-card','transactions'],
  ['.cards .shortfall-card','families'],
- ['.exec-grid .exec-panel:nth-child(1)','needs'],
- ['.exec-grid .exec-panel:nth-child(2)','needs'],
- ['.exec-grid .exec-panel:nth-child(3)','transactions'],
- ['#overview .overview-bottom:nth-of-type(3) .exec-panel:nth-child(1)','transactions'],
- ['#overview .overview-bottom:nth-of-type(3) .exec-panel:nth-child(2)','needs'],
- ['#overview .overview-bottom:nth-of-type(4) .exec-panel:nth-child(1)','advances'],
- ['#overview .overview-bottom:nth-of-type(4) .exec-panel:nth-child(2)','rundown'],
+ ['#overview .exec-grid .exec-panel:nth-child(1)','needs'],
+ ['#overview .exec-grid .exec-panel:nth-child(2)','needs'],
+ ['#overview .exec-grid .exec-panel:nth-child(3)','transactions'],
+ ['#overview .overview-bottom:nth-child(1) .exec-panel:nth-child(1)','transactions'],
+ ['#overview .overview-bottom:nth-child(1) .exec-panel:nth-child(2)','needs'],
+ ['#overview .overview-bottom:nth-child(2) .exec-panel:nth-child(1)','advances'],
+ ['#overview .overview-bottom:nth-child(2) .exec-panel:nth-child(2)','rundown'],
  ['#overview > .panel','families']
 ];
 function openDashboardPage(page){
- const button=document.querySelector('nav button[data-page="'+page+'"]');
+ const button=document.querySelector(`nav button[data-page="${page}"]`);
  if(button) button.click();
 }
 overviewTargets.forEach(([selector,page])=>{
- const el=document.querySelector('#overview '+selector);
+ const el=document.querySelector(selector);
  if(!el)return;
  el.classList.add('overview-clickable');
  el.setAttribute('role','link');
