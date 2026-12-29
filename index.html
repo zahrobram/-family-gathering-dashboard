@@ -120,15 +120,16 @@ const rupiah=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',m
 const short=n=>{if(n>=1e6)return 'Rp'+(n/1e6).toLocaleString('id-ID',{maximumFractionDigits:2})+' jt';return rupiah(n)};
 const sum=(arr,k)=>arr.reduce((s,x)=>s+(+x[k]||0),0);
 const table=(heads,rows,total=null)=>`<div class='table-wrap'><table><thead><tr>${heads.map((h,i)=>`<th class="${i?'num':''}">${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}${total?`<tr class="total">${total.map((v,i)=>`<td class="${i?'num':''}">${v}</td>`).join('')}</tr>`:''}</tbody></table></div>`;
+const vendorItems=D.expenses.filter(x=>x.bill>0); const groceryActual=(D.groceries||[]).reduce((s,x)=>s+(+x.actual||0),0); const groceryPaid=(D.groceries||[]).reduce((s,x)=>s+(+x.paid||0),0); const vendorDue=vendorItems.reduce((s,x)=>s+Math.max(0,(+x.bill||0)-(+x.paid||0)),0); const plannedUnspent=D.expenses.filter(x=>x.bill===0).reduce((s,x)=>s+(+x.budget||0),0)-groceryActual;
 document.getElementById('income').textContent=short(D.income);document.getElementById('out').textContent=short(D.cashOut);document.getElementById('escrow').textContent=short(D.escrow);document.getElementById('shortfall').textContent=short(D.shortfall);
 document.getElementById('shortfall2').textContent=rupiah(D.shortfall);document.getElementById('cashAvailable').textContent=rupiah(D.escrow);document.getElementById('vendorDue').textContent=rupiah(vendorDue);document.getElementById('plannedUnspent').textContent=rupiah(Math.max(0,plannedUnspent));
-const vendorItems=D.expenses.filter(x=>x.bill>0); const groceryActual=(D.groceries||[]).reduce((s,x)=>s+(+x.actual||0),0); const groceryPaid=(D.groceries||[]).reduce((s,x)=>s+(+x.paid||0),0); const vendorDue=vendorItems.reduce((s,x)=>s+Math.max(0,(+x.bill||0)-(+x.paid||0)),0); const plannedUnspent=D.expenses.filter(x=>x.bill===0).reduce((s,x)=>s+(+x.budget||0),0)-groceryActual;
 const pctPaid=x=>x.bill?Math.min(100,x.paid/x.bill*100):0;
 document.getElementById('planActual').innerHTML=`
- <div class="exec-kpi"><span>Rencana anggaran</span><b>${rupiah(D.budget)}</b></div>
- <div class="exec-row"><span>Realisasi kas</span><div class="exec-track"><span style="width:${Math.min(100,D.cashOut/D.budget*100)}%"></span></div><b>${(D.cashOut/D.budget*100).toFixed(1)}%</b></div>
- <div class="exec-kpi"><span>Pembayaran aktual</span><b>${rupiah(D.cashOut)}</b></div>
- <div class="exec-kpi"><span>Belum dibayar / dibelanjakan</span><b>${rupiah(D.futureNeed)}</b></div>`;
+ <div class="exec-kpi"><span>Total anggaran</span><b>${rupiah(D.budget)}</b></div>
+ <div class="exec-kpi"><span>Biaya aktual / invoice</span><b>${rupiah(vendorItems.reduce((a,x)=>a+(+x.bill||0),0)+groceryActual)}</b></div>
+ <div class="exec-kpi"><span>Kas sudah dibayar</span><b>${rupiah(D.cashOut+groceryPaid)}</b></div>
+ <div class="exec-kpi"><span>Belum dibayar (aktual)</span><b>${rupiah(vendorDue+Math.max(0,groceryActual-groceryPaid))}</b></div>
+ <div class="exec-kpi"><span>Sisa anggaran belum terealisasi</span><b>${rupiah(Math.max(0,D.budget-(vendorItems.reduce((a,x)=>a+(+x.bill||0),0)+groceryActual)))}</b></div>`;
 const villa=D.expenses.find(x=>x.name==='Villa Royal Pinus')?.budget||0;
 const bromo=D.expenses.filter(x=>x.scope==='4 keluarga Bromo').reduce((s,x)=>s+x.budget,0);
 const other=D.budget-villa-bromo;
