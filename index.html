@@ -593,7 +593,7 @@ const rundownGroups=[
 document.getElementById('rundownTable').innerHTML=rundownGroups.map(g=>`<section class="rundown-group"><div class="rundown-group-head"><div><div class="rundown-kicker">${g.date}</div><h3>${g.title}</h3><p>${g.subtitle}</p></div><span class="rundown-count">${g.rows.length} agenda</span></div>${table(['Waktu','Kegiatan','Lokasi','Keterangan'],g.rows.map(x=>`<tr><td>${x[1]}</td><td>${x[2]}</td><td>${x[3]||'–'}</td><td>${x[4]||'–'}</td></tr>`),null,['left','left','left','left'])}</section>`).join('');
 window.toggleDetail=function(id){document.getElementById(id).classList.toggle('open')};
 const titles={overview:'Ringkasan Keuangan',needs:'Kebutuhan Acara',groceries:'Rincian Groceries',families:'Rincian Per Keluarga',transactions:'Riwayat Transaksi',advances:'Talangan Keluarga',rundown:'Rundown Kegiatan'};
-document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.page).classList.add('active');document.getElementById('pageTitle').textContent=titles[b.dataset.page];window.scrollTo({top:0,behavior:'smooth'})}));
+
 const overviewTargets=[
  ['.budget-hero','needs'],
  ['.cards .income-card','transactions'],['.cards .expense-card','transactions'],['.cards .balance-card','transactions'],['.cards .shortfall-card','families'],
@@ -612,5 +612,20 @@ overviewTargets.forEach(([selector,page])=>{
 
 
 }
+/* Navigation is initialized outside renderDashboard so a data/rendering error cannot disable the tabs. */
+document.addEventListener('click',event=>{
+ const b=event.target.closest('nav button[data-page]');
+ if(!b)return;
+ const page=b.dataset.page;
+ const titles={overview:'Ringkasan Keuangan',needs:'Kebutuhan Acara',groceries:'Rincian Groceries',families:'Rincian Per Keluarga',transactions:'Riwayat Transaksi',advances:'Talangan Keluarga',rundown:'Rundown Kegiatan'};
+ const target=document.getElementById(page);
+ if(!target)return;
+ document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));
+ document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x===target));
+ const heading=document.getElementById('pageTitle');
+ if(heading)heading.textContent=titles[page]||'Family Gathering';
+ window.scrollTo({top:0,behavior:'smooth'});
+});
+
 fetch('data.json?v='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('data.json unavailable');return r.json()}).then(data=>{D=data;renderDashboard()}).catch(err=>{console.error(err);renderDashboard()});
 </script></body></html>
