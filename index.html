@@ -348,6 +348,63 @@ h1{letter-spacing:-.55px}
  .card{border-radius:12px}
 }
 
+
+/* Family tab: semi-dark executive cards with compact expandable allocation details */
+.family-page{background:#fff}
+.family-overview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+.family-stat{background:#f2f5f9;border:1px solid #e1e7ef;border-radius:12px;padding:13px;min-width:0}
+.family-stat span,.family-stat small{display:block;color:#66788d;font-size:11px}
+.family-stat b{display:block;color:#172f4e;font-size:clamp(17px,1.8vw,23px);margin:5px 0;font-variant-numeric:tabular-nums}
+.family-stat-accent{background:#fff3e8;border-color:#f1d0b0}
+.family-stat-accent b{color:#b85d16}
+.family-cost-strip{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 19px}
+.family-cost-item{padding:12px 14px;border-radius:11px;background:#edf3f8;border-left:4px solid #53789e}
+.family-cost-item.bromo{background:#fff4e9;border-left-color:#e98228}
+.family-cost-item span,.family-cost-item small{display:block;color:#5d7188;font-size:11px}
+.family-cost-item b{display:block;color:#172f4e;font-size:18px;margin:3px 0}
+.family-cost-item small{font-size:10px}
+.family-section-label{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 11px}
+.family-section-label b{display:block;color:#172f4e;font-size:15px}
+.family-section-label small{display:block;color:#718096;font-size:11px;margin-top:2px}
+.family-section-label>span{font-size:10px;font-weight:850;letter-spacing:.7px;color:#a85a1b;background:#fff1e4;border-radius:30px;padding:6px 9px}
+.familygrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.family-card{border:1px solid #dce4ed;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 4px 15px #152f4b0b;transition:box-shadow .18s,border-color .18s}
+.family-card.expanded{border-color:#e8a66d;box-shadow:0 7px 20px #18365316}
+.family-toggle{display:block;width:100%;border:0;text-align:left;padding:0;background:#fff;color:inherit;font:inherit;cursor:pointer}
+.family-card-top{display:flex;align-items:center;gap:10px;padding:12px 14px;background:linear-gradient(110deg,#142b49,#244767);color:#fff;border-bottom:3px solid #e98228}
+.family-avatar{display:grid;place-items:center;width:35px;height:35px;flex:0 0 35px;border-radius:10px;background:#ffffff20;border:1px solid #ffffff42;color:#fff;font-weight:850;font-size:12px}
+.family-identity{display:block;min-width:0;flex:1}
+.family-identity b{display:block;font-size:14px;color:#fff}
+.family-identity small{display:block;color:#c5d2df;font-size:10px;margin-top:1px}
+.family-badge{font-size:9px;font-weight:850;letter-spacing:.45px;padding:5px 7px;border-radius:20px;white-space:nowrap}
+.bromo-badge{background:#fff0df;color:#9b5015}
+.shared-badge{background:#dce9f5;color:#244f77}
+.family-chevron{font-size:20px;color:#fff;line-height:1;transition:transform .18s}
+.family-card.expanded .family-chevron{transform:rotate(180deg)}
+.family-card-metrics{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:13px 13px 9px}
+.family-card-metrics>span{min-width:0}
+.family-card-metrics small{display:block;color:#77869a;font-size:10px;line-height:1.3;min-height:26px}
+.family-card-metrics b{display:block;color:#1a3554;font-size:clamp(12px,1.2vw,15px);font-weight:850;line-height:1.35;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.family-card-metrics .family-income{color:#25805a}
+.family-card-metrics .family-topup b{color:#c56a1c}
+.family-progress{display:flex;align-items:center;gap:9px;padding:2px 13px 10px}
+.family-progress>span{display:block;height:6px;flex:1;background:#e8edf3;border-radius:10px;overflow:hidden}
+.family-progress i{display:block;height:100%;background:linear-gradient(90deg,#e98228,#f3b36f);border-radius:10px}
+.family-progress small{font-size:9px;color:#77869a;white-space:nowrap}
+.family-tap-hint{display:flex;justify-content:space-between;align-items:center;padding:8px 13px;background:#f7f9fc;border-top:1px solid #edf1f5;color:#6c7e91;font-size:10px}
+.family-tap-hint span{font-size:15px;color:#c56a1c;font-weight:800}
+.family-detail{padding:10px 14px 12px;background:#f8fafc}
+.family-detail[hidden]{display:none}
+.family-detail>div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #e8edf2;font-size:11px}
+.family-detail>div:last-child{border:0}
+.family-detail span{color:#64768a}
+.family-detail b{color:#1a3554;font-variant-numeric:tabular-nums;text-align:right}
+.family-detail .family-detail-total b{color:#bd641b}
+.family-footnote{margin-top:14px;padding:10px 12px;border-radius:10px;background:#f4f7fa;color:#64768a;font-size:10px;line-height:1.5}
+.family-toggle:focus-visible{outline:3px solid #e98228;outline-offset:-3px}
+@media(max-width:900px){.family-overview{grid-template-columns:repeat(2,minmax(0,1fr))}.familygrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.familygrid{grid-template-columns:1fr}.family-cost-strip{grid-template-columns:1fr}.family-card-metrics{gap:5px;padding:11px 10px 8px}.family-card-metrics b{font-size:12px}.family-card-metrics small{font-size:9px}.family-card-top{padding:11px 12px}.family-progress{padding-left:10px;padding-right:10px}.family-section-label b{font-size:14px}}
+
 </style></head><body><div class="shell">
 <aside><div class="brand"><div class="logo">⌁</div><div><b>FAMILY GATHERING MALANG 2027</b><small>Dashboard Transaksi Keuangan</small></div></div>
 <nav>
@@ -387,7 +444,7 @@ h1{letter-spacing:-.55px}
 </section>
 <section class="section" id="needs"><div class="panel"><h2>Kebutuhan acara</h2><div class="hint">Anggaran = rencana. Biaya aktual = invoice vendor atau belanja yang benar-benar terjadi. Dibayar = kas yang sudah keluar. <b>Tagihan belum dibayar</b> = biaya aktual yang masih menjadi kewajiban pembayaran. <b>Rencana belanja tersisa</b> = anggaran yang belum terealisasi; ini belum merupakan utang atau tagihan vendor.</div><div id="needsTable"></div><div id="needsFundingSummary" class="needs-funding-summary"></div><p class="hint">Villa dan kebutuhan bersama dibagi 6 keluarga; komponen Bromo dibagi 4 peserta. Paket Trip Bromo mencakup Jeep, dokumentasi, dan 2 kamar homestay melalui Lintangan Grup.</p></div></section>
 <section class="section" id="groceries"><div class="panel"><h2>Rincian groceries</h2><div class="hint">26 item dalam satu kelompok belanja. Belum ada realisasi pembelian yang dilaporkan.</div><div id="groceryTable"></div></div></section>
-<section class="section" id="families"><div class="panel"><h2>Estimasi per keluarga</h2><div class="hint">Proyeksi sementara dari anggaran yang sudah diketahui. Rincian di bawah menunjukkan asal angka kebutuhan setiap keluarga; belum merupakan beban final.</div><div id="familyCostBasis"></div><h3 style="margin:18px 0 8px;color:var(--navy)">Rincian per keluarga</h3><div id="familyCards" class="familygrid"></div><div style="margin-top:16px" id="familyTable"></div></div></section>
+<section class="section" id="families"><div class="panel family-page"><h2>Posisi Keuangan Keluarga</h2><div class="hint">Ringkasan enam keluarga. Semua kartu tampil bersamaan; tekan kartu untuk membuka rincian alokasinya tanpa berpindah halaman. Angka masih berupa estimasi, bukan beban final.</div><div id="familyOverview" class="family-overview"></div><div id="familyCostBasis" class="family-cost-strip"></div><div class="family-section-label"><div><b>Kartu keuangan keluarga</b><small>Kontribusi · estimasi kebutuhan · proyeksi top-up</small></div><span>6 KELUARGA</span></div><div id="familyCards" class="familygrid"></div><div class="family-footnote">Top-up adalah selisih estimasi kebutuhan dengan kontribusi yang sudah masuk. Perhitungan akan mengikuti perubahan biaya aktual dan anggaran di Master Ledger.</div></div></section>
 <section class="section" id="transactions"><div class="panel"><h2>Riwayat transaksi kas</h2><div class="hint">Hanya pemasukan dan pengeluaran kas aktual; anggaran dan invoice bukan arus kas.</div><div id="transactionTable"></div></div></section>
 <section class="section" id="advances"><div class="panel"><h2>Talangan keluarga</h2><div class="hint">Pembelian yang dibayar pribadi dan belum diganti. Talangan tidak mengurangi saldo escrow.</div><div id="advanceSummary"></div><div id="advanceTable"></div></div><div class="panel"><h2>Contoh alur (SIMULASI)</h2><div class="hint">Contoh untuk mengetes aturan; bukan transaksi aktual dan tidak masuk ke saldo.</div><div class="kv"><span>Rei membeli daging dengan uang pribadi</span><b>Rp300.000</b></div><div class="kv"><span>Status</span><b>Talangan · Belum diganti</b></div><div class="kv"><span>Dampak ke saldo escrow saat pembelian</span><b>Rp0</b></div><div class="kv"><span>Saat escrow mengganti Rei</span><b>Kas keluar Rp300.000</b></div><p class="hint">Biaya belanja dicatat satu kali sebagai realisasi; pembayaran penggantian hanya mengurangi kas escrow, bukan mencatat biaya kedua kali.</p></div></section>
 <section class="section" id="rundown"><div class="panel"><h2>Rundown kegiatan</h2><div class="hint">Agenda kegiatan 3–5 Januari 2027.</div><div id="rundownTable"></div></div></section>
@@ -483,21 +540,34 @@ const sharedItems=D.expenses.filter(x=>x.scope==='6 keluarga');
 const bromoItems=D.expenses.filter(x=>x.scope==='4 keluarga Bromo');
 const sharedBudget=sum(sharedItems,'budget'), bromoBudget=sum(bromoItems,'budget');
 const sharedPer=sharedBudget/6, bromoPer=bromoBudget/4;
+const totalFamilyIncome=sum(D.families,'income'), totalFamilyNeed=sum(D.families,'need'), totalFamilyTopup=sum(D.families,'topup');
+document.getElementById('familyOverview').innerHTML=`
+ <div class="family-stat"><span>Jumlah keluarga</span><b>6</b><small>Seluruh peserta gathering</small></div>
+ <div class="family-stat"><span>Total kontribusi</span><b>${short(totalFamilyIncome)}</b><small>Sudah masuk ke escrow</small></div>
+ <div class="family-stat"><span>Estimasi kebutuhan</span><b>${short(totalFamilyNeed)}</b><small>Proyeksi saat ini</small></div>
+ <div class="family-stat family-stat-accent"><span>Total estimasi top-up</span><b>${short(totalFamilyTopup)}</b><small>Belum merupakan tagihan final</small></div>`;
 document.getElementById('familyCostBasis').innerHTML=`
- <div class="exec-grid" style="grid-template-columns:1fr 1fr;margin-top:12px">
-  <div class="exec-panel"><h2>Biaya bersama · 6 keluarga</h2><div class="exec-sub">Dibagi rata kepada seluruh keluarga</div>
-   ${sharedItems.map(x=>`<div class="exec-kpi"><span>${x.name}</span><b>${rupiah(x.budget)}</b></div>`).join('')}
-   <div class="exec-kpi"><b>Total biaya bersama</b><b>${rupiah(sharedBudget)}</b></div>
-   <div class="exec-kpi"><b>Bagian per keluarga</b><b>${rupiah(sharedPer)}</b></div>
+ <div class="family-cost-item"><span>Biaya bersama · dibagi 6 keluarga</span><b>${rupiah(sharedBudget)}</b><small>Bagian per keluarga: ${rupiah(sharedPer)}</small></div>
+ <div class="family-cost-item bromo"><span>Biaya Bromo · dibagi 4 peserta</span><b>${rupiah(bromoBudget)}</b><small>Bagian per peserta: ${rupiah(bromoPer)}</small></div>`;
+document.getElementById('familyCards').innerHTML=D.families.map((f,i)=>{const shared=Math.round(sharedPer), bromo=f.bromo?Math.round(bromoPer):0;const pct=f.need>0?Math.min(100,Math.round(f.income/f.need*100)):0;const topup=Math.max(0,f.topup);return `
+ <article class="family-card">
+  <button class="family-toggle" type="button" aria-expanded="false" aria-controls="family-detail-${i}">
+   <span class="family-card-top"><span class="family-avatar">${f.name.split(' ').map(x=>x[0]).join('').slice(0,2)}</span><span class="family-identity"><b>${f.name}</b><small>${f.bromo?'Peserta Bromo':'Tidak ikut Bromo'}</small></span><span class="family-badge ${f.bromo?'bromo-badge':'shared-badge'}">${f.bromo?'BROMO':'BERSAMA'}</span><span class="family-chevron">⌄</span></span>
+   <span class="family-card-metrics">
+    <span><small>Kontribusi masuk</small><b class="family-income">${rupiah(f.income)}</b></span>
+    <span><small>Estimasi kebutuhan</small><b>${rupiah(f.need)}</b></span>
+    <span class="family-topup"><small>Estimasi top-up</small><b>${rupiah(topup)}</b></span>
+   </span>
+   <span class="family-progress"><span><i style="width:${pct}%"></i></span><small>${pct}% kebutuhan tertutup</small></span>
+   <span class="family-tap-hint">Lihat rincian alokasi <span>＋</span></span>
+  </button>
+  <div class="family-detail" id="family-detail-${i}" hidden>
+   <div><span>Biaya bersama (÷ 6)</span><b>${rupiah(shared)}</b></div>
+   <div><span>Alokasi Bromo (÷ 4)</span><b>${rupiah(bromo)}</b></div>
+   <div class="family-detail-total"><span>Total estimasi kebutuhan</span><b>${rupiah(f.need)}</b></div>
   </div>
-  <div class="exec-panel"><h2>Biaya Bromo · 4 peserta</h2><div class="exec-sub">Hanya Rei, Koh Way, Rendra, dan Bram</div>
-   ${bromoItems.map(x=>`<div class="exec-kpi"><span>${x.name}</span><b>${rupiah(x.budget)}</b></div>`).join('')}
-   <div class="exec-kpi"><b>Total biaya Bromo</b><b>${rupiah(bromoBudget)}</b></div>
-   <div class="exec-kpi"><b>Bagian per peserta</b><b>${rupiah(bromoPer)}</b></div>
-  </div>
- </div>
- <p class="hint" style="margin:8px 2px 0">Rumus: keluarga peserta Bromo = biaya bersama ÷ 6 + biaya Bromo ÷ 4. Keluarga nonpeserta = biaya bersama ÷ 6. Groceries tetap satu kelompok belanja, tidak dipecah berdasarkan jadwal makan.</p>`;
-document.getElementById('familyCards').innerHTML=D.families.map(f=>{const shared=f.need?Math.round(sharedPer):0;const bromo=f.bromo?Math.round(bromoPer):0;return `<div class="family"><h3>${f.name}</h3><small>Bagian biaya bersama (÷ 6)</small><div><b>${rupiah(shared)}</b></div>${f.bromo?`<small>Tambahan Bromo (÷ 4)</small><div><b>${rupiah(bromo)}</b></div>`:`<small>Biaya Bromo</small><div><b>Rp0</b></div>`}<small>Total kebutuhan sementara</small><div><b>${rupiah(f.need)}</b></div><small>Kontribusi masuk</small><div><b>${rupiah(f.income)}</b></div><small>Estimasi top-up</small><div class="big">${rupiah(f.topup)}</div><small>${f.bromo?'Peserta Bromo':'Tidak ikut Bromo'}</small></div>`}).join('');
+ </article>`}).join('');
+document.querySelectorAll('.family-toggle').forEach(btn=>btn.addEventListener('click',()=>{const card=btn.closest('.family-card');const detail=card.querySelector('.family-detail');const open=btn.getAttribute('aria-expanded')==='true';btn.setAttribute('aria-expanded',String(!open));detail.hidden=open;card.classList.toggle('expanded',!open);const hint=btn.querySelector('.family-tap-hint');hint.innerHTML=open?'Lihat rincian alokasi <span>＋</span>':'Tutup rincian <span>−</span>';}));
 let gRows=D.groceries.map(x=>{const a=+x.actual||0,p=+x.paid||0;return `<tr><td>${x.name}</td><td class="num">${x.qty}</td><td class="num">${rupiah(x.budget)}</td><td class="num">${a?rupiah(a):'–'}</td><td class="num">${a?rupiah(p):'–'}</td><td class="num">${a?rupiah(Math.max(0,a-p)):'–'}</td><td class="num">${rupiah(Math.max(0,x.budget-a))}</td><td>${x.pic}</td></tr>`});
 document.getElementById('groceryTable').innerHTML=table(['Barang','Qty rencana','Anggaran','Harga aktual','Dibayar','Belum dibayar','Sisa anggaran','PIC'],gRows,['TOTAL','',rupiah(sum(D.groceries,'budget')),rupiah(sum(D.groceries,'actual')),rupiah(sum(D.groceries,'paid')),rupiah(Math.max(0,groceryActual-groceryPaid)),rupiah(sum(D.groceries,'budget')-groceryActual),''],['left','right','right','right','right','right','right','left']);
 let runningBalance=0;
