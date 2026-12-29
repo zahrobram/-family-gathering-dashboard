@@ -113,6 +113,26 @@ table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;colo
   #groceryTable th:last-child,#groceryTable td:last-child{white-space:normal;min-width:66px}
 }
 
+
+/* Section title bands: consistent navy header treatment across dashboard panels */
+.exec-panel,.panel,.chart-panel{overflow:hidden}
+.exec-panel h2,.panel h2,.chart-panel h2{
+  display:block;
+  margin:-12px -12px 10px;
+  padding:11px 14px;
+  background:linear-gradient(105deg,#142b49 0%,#244667 100%);
+  color:#fff;
+  border-left:4px solid #e98228;
+  border-radius:11px 11px 0 0;
+  line-height:1.35;
+}
+.exec-panel h2{font-size:14px}
+.panel h2,.chart-panel h2{font-size:15px}
+.exec-sub,.chart-sub{margin-top:0;color:#65758a}
+@media(max-width:700px){
+ .exec-panel h2,.panel h2,.chart-panel h2{padding:10px 12px;margin:-12px -12px 9px}
+}
+
 /* Final refinement: compact page rhythm, comfortable charts, elegant neutral surfaces */
 :root{--bg:#eef2f7;--line:#dfe6ee}
 .panel,.exec-panel,.chart-panel{border-color:#dfe6ee}
