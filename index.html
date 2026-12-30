@@ -423,6 +423,8 @@ h1{letter-spacing:-.55px}
 .receipt-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#183653}.receipt-card table{min-width:500px;margin-top:8px;font-size:11px}
 .receipt-card th,.receipt-card td{padding:7px 8px}
 @media(max-width:650px){.advance-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.advance-stat{padding:11px}.advance-person>button{padding:12px}.advance-note,.receipt-card{padding:9px}}
+/* Compact two-panel finance summary; keep cash movement detail in Transactions */
+@media(min-width:701px){.overview-finance-grid{grid-template-columns:1fr 1fr}}
 </style></head><body><div class="shell">
 <aside><div class="brand"><div class="logo">⌁</div><div><b>FAMILY GATHERING MALANG 2027</b><small>Dashboard Transaksi Keuangan</small></div></div>
 <nav>
@@ -445,10 +447,9 @@ h1{letter-spacing:-.55px}
 </div>
 <section class="section active" id="overview">
 <div class="share-note"><span><b>Dashboard keluarga</b><br>Data posisi 29 Desember 2026</span><span>Mode baca · Tanpa login</span></div>
-<div class="exec-grid">
+<div class="exec-grid overview-finance-grid">
  <div class="exec-panel"><h2>Komposisi Anggaran</h2><div class="exec-sub">Pemisahan nominal yang sudah diketahui dan estimasi kebutuhan lainnya</div><div class="donut-wrap"><div class="donut certainty-donut" id="budgetDonut"><div class="donut-center" id="donutCenter">26,29 jt<small>Total anggaran</small></div></div><div class="legend" id="budgetLegend"></div></div><div class="chart-explain" id="budgetExplain"></div></div>
- <div class="exec-panel cash-position-panel"><h2>Posisi Kas Escrow</h2><div class="exec-sub">Mutasi kas: pemasukan dikurangi pengeluaran aktual</div><div id="cashWaterfall"></div><div class="cash-position-note" id="cashPositionNote"></div></div>
- <div class="exec-panel"><h2>Arus kas saat ini</h2><div class="exec-sub">Pemasukan dan pembayaran aktual</div><div id="cashFlow"></div></div>
+ <div class="exec-panel cash-position-panel"><h2>Posisi Kas Escrow</h2><div class="exec-sub">Saldo kas saat ini · klik untuk melihat rincian mutasi</div><div id="cashWaterfall"></div><div class="cash-position-note" id="cashPositionNote"></div></div>
 </div>
 <div class="overview-bottom">
  <div class="exec-panel" id="nextFundingPanel"><h2>Kebutuhan Dana Berikutnya</h2><div class="exec-sub">Perhitungan kebutuhan yang belum tertutup oleh kas escrow saat ini</div><div class="exec-kpi"><span>Tagihan vendor belum dibayar</span><b id="vendorDue"></b></div><div class="exec-kpi"><span>Rencana belanja belum terealisasi</span><b id="plannedUnspent"></b></div><div class="exec-kpi"><b>Total kebutuhan dana berikutnya</b><b id="futureNeedDisplay"></b></div><div class="exec-kpi"><span>Dikurangi saldo escrow</span><b id="escrowDeduction"></b></div><div class="exec-kpi"><b>Estimasi kekurangan dana</b><b id="shortfall2"></b></div><p class="hint">Rumus: tagihan vendor belum dibayar + rencana belanja belum terealisasi − saldo escrow. Rencana belanja masih berupa anggaran, bukan tagihan aktual.</p></div>
@@ -508,10 +509,7 @@ const knownCost=vendorItems.reduce((a,x)=>a+(+x.bill||0),0)+groceryActual;
   <g font-size="10" fill="#526477" text-anchor="middle"><text x="53" y="151">Pemasukan</text><text x="163" y="151">Kas keluar</text><text x="273" y="151">Saldo akhir</text></g>
  </svg>`;
  document.getElementById('cashPositionNote').innerHTML=`<b>Saldo escrow: ${rupiah(D.escrow)}</b><span>${rupiah(D.income)} pemasukan − ${rupiah(D.cashOut)} pengeluaran kas aktual. Tagihan yang belum dibayar tidak mengurangi saldo ini.</span>`;
- document.getElementById('cashFlow').innerHTML=[
- ['Pemasukan',D.income,'#9bcfb0'],['Pengeluaran kas',D.cashOut,'#efb2b0'],['Saldo escrow',D.escrow,'#aec5df']
-].map(x=>`<div class="exec-row"><span style="font-weight:800">${x[0]}</span><div class="exec-track"><span style="width:${D.income?x[1]/D.income*100:0}%;background:${x[2]}"></span></div><b>${short(x[1])}</b></div>`).join('');
-document.getElementById('vendorTracker').innerHTML=vendorItems.map(x=>`<div class="vendor-line"><strong>${x.name}</strong><span>${rupiah(x.paid)} / ${rupiah(x.bill)}</span><small>${pctPaid(x).toFixed(1)}% dibayar · sisa ${rupiah(x.remaining)}</small><div class="exec-track"><span style="width:${pctPaid(x)}%"></span></div></div>`).join('');
+ document.getElementById('vendorTracker').innerHTML=vendorItems.map(x=>`<div class="vendor-line"><strong>${x.name}</strong><span>${rupiah(x.paid)} / ${rupiah(x.bill)}</span><small>${pctPaid(x).toFixed(1)}% dibayar · sisa ${rupiah(x.remaining)}</small><div class="exec-track"><span style="width:${pctPaid(x)}%"></span></div></div>`).join('');
 const advancesNow=D.advances||[], pendingNow=advancesNow.filter(a=>a.status!=='Sudah diganti');
 document.getElementById('overviewAdvances').innerHTML=`<div class="exec-kpi"><span>Total talangan</span><b>${rupiah(sum(advancesNow,'amount'))}</b></div><div class="exec-kpi"><span>Belum diganti</span><b>${rupiah(sum(pendingNow,'amount'))}</b></div><div class="status-note">${pendingNow.length?pendingNow.length+' talangan menunggu penggantian.':'Belum ada talangan aktual yang dicatat.'} Simulasi tidak masuk perhitungan.</div>`;
 function renderNearestRundown(){
@@ -632,7 +630,7 @@ const titles={overview:'Ringkasan Keuangan',needs:'Kebutuhan Acara',groceries:'B
 const overviewTargets=[
  ['.budget-hero','needs'],
  ['.cards .income-card','transactions'],['.cards .expense-card','transactions'],['.cards .balance-card','transactions'],['.cards .shortfall-card','families'],
- ['#overview .exec-grid .exec-panel:nth-child(1)','needs'],['#overview .exec-grid .exec-panel:nth-child(2)','needs'],['#overview .exec-grid .exec-panel:nth-child(3)','transactions'],
+ ['#overview .exec-grid .exec-panel:nth-child(1)','needs'],['#overview .exec-grid .cash-position-panel','transactions'],
  ['#nextFundingPanel','needs'],['#overview .overview-bottom:nth-of-type(1) .exec-panel:nth-child(2)','needs'],
  ['#overview .overview-bottom:nth-of-type(4) .exec-panel:nth-child(1)','advances'],['#overview .overview-bottom:nth-of-type(4) .exec-panel:nth-child(2)','rundown'],
  ['#overview > .panel','families']
