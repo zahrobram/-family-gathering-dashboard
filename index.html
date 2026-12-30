@@ -1030,3 +1030,71 @@ document.addEventListener('click',event=>{
 
 fetch('data.json?v='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('data.json unavailable');return r.json()}).then(data=>{D=data;renderDashboard()}).catch(err=>{console.error(err);renderDashboard()});
 </script></body></html>
+
+/* Distinct tab identities: broader surface, card and table palette treatment */
+#needs>.panel{background:#f7f9fc;border-color:#cbd8e6}
+#needs>.panel h2{background:linear-gradient(105deg,#142b49,#315b80);border-left-color:#e98228}
+#needs .needs-funding-summary{background:#edf3f9;border-color:#c7d6e6}
+#needs .needs-funding-parts>div:first-child{background:#fff3f2;border-color:#f0d0cd}
+#needs .needs-funding-parts>div:last-child{background:#fff7ec;border-color:#f0d9b8}
+#needs table tbody tr:nth-child(even) td{background:#f3f6fa}
+#needs table tbody tr:hover td{background:#e8f0f8}
+
+#groceries>.panel:nth-of-type(1){background:#f4f8fc;border-color:#cbdbea}
+#groceries>.panel:nth-of-type(1) h2{background:linear-gradient(105deg,#254d70,#47779c);border-left-color:#91b9d7}
+#groceries>.panel:nth-of-type(2){background:#f7f8fa;border-color:#d6dde5}
+#groceries>.panel:nth-of-type(2) h2{background:linear-gradient(105deg,#4c5e70,#78899a);border-left-color:#b9c6d1}
+#groceries>.panel:nth-of-type(3){background:#f5f7fa;border-color:#cbd4df}
+#groceries>.panel:nth-of-type(3) h2{background:linear-gradient(105deg,#142b49,#344e6b);border-left-color:#e98228}
+#groceries table th{background:#e6edf5;color:#34516d}
+#groceries table tbody tr:nth-child(even) td{background:#f0f4f8}
+#groceries .receipt-card{background:#fff;border:1px solid #d8e1eb;border-radius:11px;margin:9px 0}
+#groceries .receipt-summary{background:#edf3f9}
+#groceries .receipt-card[open] .receipt-summary{background:#dfeaf5}
+
+#families>.panel.family-page{background:#edf2f8;border-color:#bdcddd}
+#families .family-overview{background:#dfe9f3;border:1px solid #c6d5e4;border-radius:13px;padding:13px}
+#families .family-stat{background:#fff;border:1px solid #cbd8e5;border-radius:11px}
+#families .family-stat-accent{background:#fff3e7;border-color:#edc99f}
+#families .family-cost-strip{background:#d7e3ef;border:1px solid #c0d0df;border-radius:12px;padding:12px}
+#families .family-cost-item{background:#fff;border:1px solid #c9d7e5;border-radius:10px;padding:12px}
+#families .family-cost-item.bromo{background:#fff5e9;border-color:#edc99f}
+#families .family-section-label{color:#365777}
+#families .family-card{box-shadow:0 5px 16px #17345112}
+#families .family-card:nth-child(3n+2){background:#203d60}
+#families .family-card:nth-child(3n){background:#26394f}
+#families .family-card:nth-child(3n+1){background:#142b49}
+
+#transactions>.panel{background:#f7f8fa;border-color:#d2dae3}
+#transactions>.panel h2{background:linear-gradient(105deg,#3d5065,#697d91);border-left-color:#a9bacb}
+#transactions table th{background:#e7edf3;color:#43596f}
+#transactions table tbody tr:nth-child(even) td{background:#f1f4f7}
+#transactions table tbody tr:hover td{background:#e5edf5}
+#transactions .total td{background:#263d56}
+
+#advances>.panel:nth-of-type(1){background:#f0f6f3;border-color:#c9dfd2}
+#advances>.panel:nth-of-type(1) h2{background:linear-gradient(105deg,#244d43,#397461);border-left-color:#e98228}
+#advances>.panel:nth-of-type(2){background:#f3f6fa;border-color:#ced9e5}
+#advances>.panel:nth-of-type(2) h2{background:linear-gradient(105deg,#254d70,#4b7395);border-left-color:#9ec0d9}
+#advances>.panel:nth-of-type(3){background:#f7f7f8;border-color:#d9dce1}
+#advances>.panel:nth-of-type(3) h2{background:linear-gradient(105deg,#4b5868,#748293);border-left-color:#c1cbd5}
+#advances .advance-stat{background:#fff;border:1px solid #d5e1da;border-radius:11px;padding:12px}
+#advances .advance-person{background:#fff;border:1px solid #d4dfe9;border-radius:11px;margin:8px 0;overflow:hidden}
+#advances .advance-person>button{background:#eaf1f7}
+#advances .advance-person-detail{background:#f8fafc}
+#advances .advance-note{background:#fff;border:1px solid #dce4ec;border-radius:10px;padding:12px;margin:9px 0}
+
+#rundown>.panel{background:#f5f7fa;border-color:#cbd6e2}
+#rundown>.panel h2{background:linear-gradient(105deg,#334e68,#607d98);border-left-color:#e98228}
+#rundown .rundown-group{background:#fff;border:1px solid #d5dfe9;border-radius:12px;padding:13px;margin:12px 0}
+#rundown .rundown-group:nth-of-type(even){background:#f1f5f9}
+#rundown .rundown-group-head{background:#e5edf5;border-radius:9px;padding:11px}
+#rundown .rundown-count{background:#d2dfeb;color:#294767}
+#rundown table th{background:#dce7f1;color:#34516d}
+#rundown table tbody tr:nth-child(even) td{background:#f4f7fa}
+
+@media(max-width:700px){
+ #needs>.panel,#groceries>.panel,#families>.panel,#transactions>.panel,#advances>.panel,#rundown>.panel{border-radius:13px}
+ #families .family-overview,#families .family-cost-strip{padding:10px}
+ #rundown .rundown-group{padding:10px}
+}
