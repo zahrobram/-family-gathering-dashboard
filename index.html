@@ -712,6 +712,52 @@ h1{letter-spacing:-.55px}
  .family-tap-hint{padding:9px 10px}
  .family-detail{padding:11px 12px 13px}
 }
+
+/* Cross-tab color rhythm: navy, varied blues and cool greys; orange is a rare highlight */
+#needs>.panel:nth-of-type(odd)>h2,
+#transactions>.panel:nth-of-type(odd)>h2{
+ background:linear-gradient(105deg,#eaf0f6,#f5f8fb);color:#294767;border-left:4px solid #6d89a5
+}
+#needs>.panel:nth-of-type(even)>h2,
+#transactions>.panel:nth-of-type(even)>h2{
+ background:linear-gradient(105deg,#e4ebf2,#f1f5f8);color:#203d60;border-left:4px solid #91a3b6
+}
+#groceries>.panel:nth-of-type(odd)>h2{
+ background:linear-gradient(105deg,#e8eff6,#f4f7fa);color:#244667;border-left:4px solid #53799d
+}
+#groceries>.panel:nth-of-type(even)>h2{
+ background:linear-gradient(105deg,#edf1f5,#f7f9fb);color:#3d536b;border-left:4px solid #9aaaba
+}
+#families>.panel>h2{
+ background:linear-gradient(105deg,#dfe9f3,#eef3f8);color:#203d60;border-left:4px solid #52799e
+}
+#advances>.panel:nth-of-type(odd)>h2{
+ background:linear-gradient(105deg,#e7edf4,#f3f6f9);color:#294767;border-left:4px solid #6685a5
+}
+#advances>.panel:nth-of-type(even)>h2{
+ background:linear-gradient(105deg,#edf0f4,#f7f8fa);color:#465b70;border-left:4px solid #9aa8b6
+}
+#rundown>.panel>h2{
+ background:linear-gradient(105deg,#dce7f1,#edf3f8);color:#203d60;border-left:4px solid #52799e
+}
+#needs th{background:#e8eef5;color:#294767}
+#groceries th{background:#e9eff5;color:#315773}
+#families th{background:#e3ebf3;color:#244667}
+#transactions th{background:#edf1f5;color:#40566e}
+#advances th{background:#e9eef3;color:#40566e}
+#rundown th{background:#e5edf4;color:#294767}
+#needs .pill,#groceries .pill,#advances .pill{background:#fff1e4;color:#a95712}
+#groceries .receipt-card[open] .receipt-summary{background:#edf3f8}
+#advances .advance-person>button{background:#eaf0f5;color:#244667}
+#advances .advance-person-detail{background:#f7f9fb}
+#rundown .rundown-group-head{background:linear-gradient(110deg,#203d60,#3b5f7d)}
+#rundown .rundown-kicker{color:#d5e2ee}
+#rundown .rundown-count{background:#e5edf4;color:#315773}
+@media(max-width:700px){
+ #needs>.panel>h2,#groceries>.panel>h2,#families>.panel>h2,
+ #transactions>.panel>h2,#advances>.panel>h2,#rundown>.panel>h2{border-radius:8px}
+}
+
 </style></head><body><div class="shell">
 <aside><div class="brand"><div class="logo">⌁</div><div><b>FAMILY GATHERING MALANG 2027</b><small>Dashboard Transaksi Keuangan</small></div></div>
 <nav>
