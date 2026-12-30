@@ -503,6 +503,64 @@ h1{letter-spacing:-.55px}
  .overview-budget .donut-wrap{flex-direction:column;min-height:0;align-items:center}
  .overview-budget .legend{width:100%;max-width:none;grid-template-columns:1fr 1fr}
 }
+
+/* Highlight Komposisi Anggaran sebagai hero visual Ringkasan */
+.overview-budget{
+ position:relative;overflow:hidden;
+ background:radial-gradient(ellipse at 48% 42%,#f2f6fb 0%,#fff 57%);
+ border:1px solid #d6e0eb;
+ box-shadow:0 8px 26px rgba(20,43,73,.07);
+}
+.overview-budget:before{
+ content:"";position:absolute;top:0;left:0;right:0;height:4px;
+ background:linear-gradient(90deg,#142b49 0%,#203d60 58%,#e98228 100%);
+}
+.overview-budget .donut-wrap{
+ min-height:clamp(330px,32vw,405px);padding:14px 8px 18px;
+ display:flex;flex-direction:column;justify-content:center;gap:18px;
+}
+.budget-donut-stage{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%}
+.budget-donut-kicker{font-size:10px;font-weight:850;letter-spacing:1.7px;color:#73849a}
+.overview-budget .donut{
+ width:clamp(238px,19vw,278px);height:clamp(238px,19vw,278px);
+ flex:0 0 clamp(238px,19vw,278px);border:8px solid #fff;
+ box-shadow:0 12px 30px rgba(20,43,73,.13),0 0 0 1px #e5ebf2;
+ cursor:pointer;transition:transform .25s ease,filter .25s ease;
+}
+.overview-budget .donut:hover{transform:translateY(-3px) scale(1.015);filter:saturate(1.08)}
+.overview-budget .donut:after{inset:42px;box-shadow:inset 0 2px 8px rgba(20,43,73,.06)}
+.overview-budget .donut-center{font-size:clamp(25px,2vw,31px);line-height:1.1;gap:5px;pointer-events:none}
+.overview-budget .donut-center small{font-size:11px;max-width:130px;line-height:1.35}
+.overview-budget .donut-focus-value{font-size:clamp(22px,1.8vw,28px)}
+.overview-budget .donut-center em{font-style:normal;font-size:13px;color:#e98228;font-weight:850}
+.budget-donut-hint{font-size:10px;color:#8a98a9}
+.overview-budget .legend{width:min(100%,430px);grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.overview-budget .budget-legend-item{
+ width:100%;display:flex;align-items:center;gap:9px;text-align:left;
+ border:1px solid #e5eaf0;border-radius:11px;padding:11px 12px;
+ background:rgba(255,255,255,.9);color:#526477;font:inherit;cursor:pointer;
+ transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease;
+}
+.overview-budget .budget-legend-item:hover{border-color:#e98228;transform:translateY(-2px);box-shadow:0 5px 14px rgba(20,43,73,.07)}
+.overview-budget .budget-legend-item>span:nth-child(2){display:grid;gap:2px;min-width:0}
+.overview-budget .budget-legend-item b{font-size:10px;color:#526477}
+.overview-budget .budget-legend-item strong{font-size:16px;color:#142b49;font-variant-numeric:tabular-nums}
+.overview-budget .budget-legend-item small{font-size:9px;color:#8491a1}
+.overview-budget .budget-legend-item .swatch{width:11px;height:11px;flex-basis:11px}
+.overview-budget .legend-arrow{margin-left:auto;color:#e98228;font-size:13px}
+.overview-budget .chart-explain{margin-top:auto}
+@media(max-width:1120px) and (min-width:701px){
+ .overview-budget .donut-wrap{min-height:370px}
+ .overview-budget .donut{width:230px;height:230px;flex-basis:230px}
+}
+@media(max-width:700px){
+ .overview-budget .donut-wrap{min-height:0;padding:20px 4px;gap:14px}
+ .overview-budget .donut{width:clamp(210px,58vw,250px);height:clamp(210px,58vw,250px);flex-basis:clamp(210px,58vw,250px)}
+ .overview-budget .legend{grid-template-columns:1fr 1fr}
+}
+@media(max-width:420px){
+ .overview-budget .legend{grid-template-columns:1fr}
+}
 </style></head><body><div class="shell">
 <aside><div class="brand"><div class="logo">⌁</div><div><b>FAMILY GATHERING MALANG 2027</b><small>Dashboard Transaksi Keuangan</small></div></div>
 <nav>
@@ -526,7 +584,7 @@ h1{letter-spacing:-.55px}
 <section class="section active" id="overview">
 <div class="share-note"><span><b>Dashboard keluarga</b><br>Data posisi 29 Desember 2026</span><span>Mode baca · Tanpa login</span></div>
 <div class="overview-dashboard">
- <div class="exec-panel overview-budget"><h2>Komposisi Anggaran</h2><div class="exec-sub">Pemisahan nominal yang sudah diketahui dan estimasi kebutuhan lainnya</div><div class="donut-wrap"><div class="donut certainty-donut" id="budgetDonut"><div class="donut-center" id="donutCenter">26,29 jt<small>Total anggaran</small></div></div><div class="legend" id="budgetLegend"></div></div><div class="chart-explain" id="budgetExplain"></div></div>
+ <div class="exec-panel overview-budget"><h2>Komposisi Anggaran</h2><div class="exec-sub">Pemisahan nominal yang sudah diketahui dan estimasi kebutuhan lainnya</div><div class="donut-wrap"><div class="budget-donut-stage"><div class="budget-donut-kicker">TOTAL RENCANA ANGGARAN</div><div class="donut certainty-donut" id="budgetDonut" role="button" tabindex="0" aria-label="Komposisi anggaran. Tekan untuk melihat rincian"><div class="donut-center" id="donutCenter">26,29 jt<small>Total anggaran</small></div></div><div class="budget-donut-hint">Ketuk chart untuk melihat rincian</div></div><div class="legend" id="budgetLegend"></div></div><div class="chart-explain" id="budgetExplain"></div></div>
  <div class="overview-right">
   <div class="overview-top-grid">
    <div class="exec-panel cash-position-panel"><h2>Posisi Kas Escrow</h2><div class="exec-sub">Saldo kas saat ini · klik untuk melihat rincian mutasi</div><div id="cashWaterfall"></div><div class="cash-position-note" id="cashPositionNote"></div></div>
@@ -564,12 +622,30 @@ const pctPaid=x=>x.bill?Math.min(100,x.paid/x.bill*100):0;
 const knownCost=vendorItems.reduce((a,x)=>a+(+x.bill||0),0)+groceryActual;
  const estimatedCost=Math.max(0,D.budget-knownCost);
  const knownPct=D.budget?Math.min(100,knownCost/D.budget*100):0;
- document.getElementById('donutCenter').innerHTML=`${short(D.budget).replace('Rp','')}<small>Total anggaran</small>`;
- document.getElementById('budgetDonut').style.background=`conic-gradient(#142b49 0 ${knownPct}%,#e98228 ${knownPct}% 100%)`;
- document.getElementById('budgetLegend').innerHTML=[
-  ['Nominal sudah diketahui',knownCost,'#142b49'],
-  ['Estimasi kebutuhan lainnya',estimatedCost,'#e98228']
- ].map(x=>`<div><span class="swatch" style="background:${x[2]}"></span><span><b>${x[0]}</b><br>${short(x[1])}</span></div>`).join('');
+ const donut=document.getElementById('budgetDonut');
+ const donutCenter=document.getElementById('donutCenter');
+ const budgetParts=[['Nominal sudah diketahui',knownCost,'#142b49',knownPct],['Estimasi kebutuhan lainnya',estimatedCost,'#e98228',100-knownPct]];
+ donut.style.background=`conic-gradient(#142b49 0 ${knownPct}%,#e98228 ${knownPct}% 100%)`;
+ donutCenter.innerHTML=`${short(D.budget).replace('Rp','')}<small>Total anggaran</small>`;
+ const showBudgetPart=index=>{
+  const part=budgetParts[index];
+  donutCenter.innerHTML=`<span class="donut-focus-value">${short(part[1]).replace('Rp','')}</span><small>${part[0]}</small><em>${part[3].toFixed(1).replace('.',',')}%</em>`;
+  donut.dataset.active=String(index);
+  donut.setAttribute('aria-label',part[0]+': '+rupiah(part[1])+', '+part[3].toFixed(1)+' persen. Tekan lagi untuk total.');
+ };
+ const resetBudgetPart=()=>{
+  donutCenter.innerHTML=`${short(D.budget).replace('Rp','')}<small>Total anggaran</small>`;
+  delete donut.dataset.active;
+  donut.setAttribute('aria-label','Total anggaran '+rupiah(D.budget)+'. Tekan untuk melihat rincian.');
+ };
+ const toggleBudgetPart=()=>{
+  const next=donut.dataset.active==='0'?1:donut.dataset.active==='1'?-1:0;
+  if(next<0)resetBudgetPart();else showBudgetPart(next);
+ };
+ donut.onclick=toggleBudgetPart;
+ donut.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleBudgetPart();}};
+ document.getElementById('budgetLegend').innerHTML=budgetParts.map((x,i)=>`<button type="button" class="budget-legend-item" data-budget-part="${i}"><span class="swatch" style="background:${x[2]}"></span><span><b>${x[0]}</b><strong>${short(x[1])}</strong><small>${x[3].toFixed(1).replace('.',',')}% dari anggaran</small></span><span class="legend-arrow">↗</span></button>`).join('');
+ document.querySelectorAll('[data-budget-part]').forEach(btn=>btn.onclick=()=>showBudgetPart(+btn.dataset.budgetPart));
  document.getElementById('budgetExplain').innerHTML=`<b>${knownPct.toFixed(1).replace('.',',')}% nominal sudah diketahui</b><span>Total anggaran terdiri dari biaya dengan nominal yang sudah memiliki dasar dan estimasi kebutuhan yang masih dapat berubah. Diketahui bukan berarti sudah dibayar.</span>`;
  const maxCash=Math.max(D.income,D.cashOut,D.escrow,1), base=132, chartH=106, scale=v=>v/maxCash*chartH;
  const inH=scale(D.income), outH=scale(D.cashOut), balH=scale(D.escrow);
