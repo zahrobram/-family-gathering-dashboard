@@ -425,6 +425,46 @@ h1{letter-spacing:-.55px}
 @media(max-width:650px){.advance-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.advance-stat{padding:11px}.advance-person>button{padding:12px}.advance-note,.receipt-card{padding:9px}}
 /* Compact two-panel finance summary; keep cash movement detail in Transactions */
 @media(min-width:701px){.overview-finance-grid{grid-template-columns:1fr 1fr}}
+
+/* Ringkasan dashboard: komposisi panel mengikuti sketsa, dengan ukuran proporsional */
+.overview-dashboard{display:grid;grid-template-columns:minmax(280px,.92fr) minmax(0,1.65fr);gap:14px;align-items:stretch;margin:0 0 14px}
+.overview-budget{min-width:0;display:flex;flex-direction:column}
+.overview-budget .donut-wrap{flex:1;align-items:center;justify-content:center;gap:clamp(10px,1.4vw,20px);min-height:190px}
+.overview-budget .donut{width:clamp(112px,10vw,142px);height:clamp(112px,10vw,142px);flex-basis:clamp(112px,10vw,142px)}
+.overview-budget .donut:after{inset:25px}
+.overview-right{display:grid;grid-template-rows:auto auto;gap:14px;min-width:0}
+.overview-top-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:stretch}
+.overview-lower-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch}
+.overview-dashboard .exec-panel{min-width:0;margin:0;padding:14px;border-radius:13px}
+.overview-dashboard .exec-panel h2{font-size:14px;line-height:1.3}
+.overview-dashboard .exec-sub{font-size:11px;line-height:1.4}
+.overview-dashboard .exec-kpi{font-size:11px;gap:6px;padding:7px 0}
+.overview-dashboard .exec-kpi b{font-size:11px;text-align:right}
+.overview-dashboard .vendor-line{font-size:11px}
+.overview-dashboard .cash-position-note{font-size:10.5px;padding:9px}
+.overview-dashboard .nearest-event{min-height:125px;padding:12px}
+.overview-dashboard .nearest-title{font-size:clamp(17px,1.45vw,22px)}
+.overview-dashboard .nearest-time{font-size:17px}
+@media(max-width:1120px) and (min-width:701px){
+ .overview-dashboard{grid-template-columns:minmax(250px,.8fr) minmax(0,1.5fr);gap:10px}
+ .overview-top-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .overview-top-grid .exec-panel:last-child{grid-column:1/-1}
+ .overview-lower-grid{gap:10px}
+ .overview-budget .donut-wrap{flex-direction:column;gap:10px;padding:8px 0}
+}
+@media(max-width:700px){
+ .overview-dashboard{grid-template-columns:1fr;gap:10px}
+ .overview-right{gap:10px}
+ .overview-top-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .overview-top-grid .exec-panel:last-child{grid-column:1/-1}
+ .overview-lower-grid{grid-template-columns:1fr;gap:9px}
+ .overview-budget .donut-wrap{flex-direction:row;min-height:150px}
+}
+@media(max-width:420px){
+ .overview-top-grid{grid-template-columns:1fr}
+ .overview-top-grid .exec-panel:last-child{grid-column:auto}
+ .overview-budget .donut-wrap{justify-content:flex-start}
+}
 </style></head><body><div class="shell">
 <aside><div class="brand"><div class="logo">⌁</div><div><b>FAMILY GATHERING MALANG 2027</b><small>Dashboard Transaksi Keuangan</small></div></div>
 <nav>
@@ -447,17 +487,19 @@ h1{letter-spacing:-.55px}
 </div>
 <section class="section active" id="overview">
 <div class="share-note"><span><b>Dashboard keluarga</b><br>Data posisi 29 Desember 2026</span><span>Mode baca · Tanpa login</span></div>
-<div class="exec-grid overview-finance-grid">
- <div class="exec-panel"><h2>Komposisi Anggaran</h2><div class="exec-sub">Pemisahan nominal yang sudah diketahui dan estimasi kebutuhan lainnya</div><div class="donut-wrap"><div class="donut certainty-donut" id="budgetDonut"><div class="donut-center" id="donutCenter">26,29 jt<small>Total anggaran</small></div></div><div class="legend" id="budgetLegend"></div></div><div class="chart-explain" id="budgetExplain"></div></div>
- <div class="exec-panel cash-position-panel"><h2>Posisi Kas Escrow</h2><div class="exec-sub">Saldo kas saat ini · klik untuk melihat rincian mutasi</div><div id="cashWaterfall"></div><div class="cash-position-note" id="cashPositionNote"></div></div>
-</div>
-<div class="overview-bottom">
- <div class="exec-panel" id="nextFundingPanel"><h2>Kebutuhan Dana Berikutnya</h2><div class="exec-sub">Perhitungan kebutuhan yang belum tertutup oleh kas escrow saat ini</div><div class="exec-kpi"><span>Tagihan vendor belum dibayar</span><b id="vendorDue"></b></div><div class="exec-kpi"><span>Rencana belanja belum terealisasi</span><b id="plannedUnspent"></b></div><div class="exec-kpi"><b>Total kebutuhan dana berikutnya</b><b id="futureNeedDisplay"></b></div><div class="exec-kpi"><span>Dikurangi saldo escrow</span><b id="escrowDeduction"></b></div><div class="exec-kpi"><b>Estimasi kekurangan dana</b><b id="shortfall2"></b></div><p class="hint">Rumus: tagihan vendor belum dibayar + rencana belanja belum terealisasi − saldo escrow. Rencana belanja masih berupa anggaran, bukan tagihan aktual.</p></div>
- <div class="exec-panel"><h2>Status tagihan vendor</h2><div class="exec-sub">Progress pembayaran invoice yang sudah diketahui</div><div id="vendorTracker" class="vendor-mini"></div></div>
-</div>
-<div class="overview-bottom">
- <div class="exec-panel"><h2>Talangan keluarga</h2><div class="exec-sub">Pembelian pribadi yang menunggu penggantian</div><div id="overviewAdvances"></div></div>
- <div class="exec-panel"><h2>Rundown terdekat</h2><div class="exec-sub">Agenda utama 3–5 Januari 2027</div><div id="overviewRundown"></div></div>
+<div class="overview-dashboard">
+ <div class="exec-panel overview-budget"><h2>Komposisi Anggaran</h2><div class="exec-sub">Pemisahan nominal yang sudah diketahui dan estimasi kebutuhan lainnya</div><div class="donut-wrap"><div class="donut certainty-donut" id="budgetDonut"><div class="donut-center" id="donutCenter">26,29 jt<small>Total anggaran</small></div></div><div class="legend" id="budgetLegend"></div></div><div class="chart-explain" id="budgetExplain"></div></div>
+ <div class="overview-right">
+  <div class="overview-top-grid">
+   <div class="exec-panel cash-position-panel"><h2>Posisi Kas Escrow</h2><div class="exec-sub">Saldo kas saat ini · klik untuk melihat rincian mutasi</div><div id="cashWaterfall"></div><div class="cash-position-note" id="cashPositionNote"></div></div>
+   <div class="exec-panel" id="nextFundingPanel"><h2>Kebutuhan Dana Berikutnya</h2><div class="exec-sub">Kebutuhan yang belum tertutup kas escrow</div><div class="exec-kpi"><span>Tagihan vendor belum dibayar</span><b id="vendorDue"></b></div><div class="exec-kpi"><span>Rencana belanja belum terealisasi</span><b id="plannedUnspent"></b></div><div class="exec-kpi"><b>Total kebutuhan dana berikutnya</b><b id="futureNeedDisplay"></b></div><div class="exec-kpi"><span>Dikurangi saldo escrow</span><b id="escrowDeduction"></b></div><div class="exec-kpi"><b>Estimasi kekurangan dana</b><b id="shortfall2"></b></div><p class="hint">Rencana belanja masih berupa anggaran, bukan tagihan aktual.</p></div>
+   <div class="exec-panel"><h2>Status tagihan vendor</h2><div class="exec-sub">Progress pembayaran invoice yang sudah diketahui</div><div id="vendorTracker" class="vendor-mini"></div></div>
+  </div>
+  <div class="overview-lower-grid">
+   <div class="exec-panel"><h2>Rundown terdekat</h2><div class="exec-sub">Agenda utama 3–5 Januari 2027</div><div id="overviewRundown"></div></div>
+   <div class="exec-panel"><h2>Talangan keluarga</h2><div class="exec-sub">Pembelian pribadi yang menunggu penggantian</div><div id="overviewAdvances"></div></div>
+  </div>
+ </div>
 </div>
 <div class="panel"><h2>Saldo dan proyeksi per keluarga</h2><div class="hint">Proyeksi sementara berdasarkan anggaran saat ini; bukan beban akhir keluarga.</div><div id="overviewFamilies" class="family-mini"></div></div>
 </section>
@@ -630,9 +672,9 @@ const titles={overview:'Ringkasan Keuangan',needs:'Kebutuhan Acara',groceries:'B
 const overviewTargets=[
  ['.budget-hero','needs'],
  ['.cards .income-card','transactions'],['.cards .expense-card','transactions'],['.cards .balance-card','transactions'],['.cards .shortfall-card','families'],
- ['#overview .exec-grid .exec-panel:nth-child(1)','needs'],['#overview .exec-grid .cash-position-panel','transactions'],
- ['#nextFundingPanel','needs'],['#overview .overview-bottom:nth-of-type(1) .exec-panel:nth-child(2)','needs'],
- ['#overview .overview-bottom:nth-of-type(4) .exec-panel:nth-child(1)','advances'],['#overview .overview-bottom:nth-of-type(4) .exec-panel:nth-child(2)','rundown'],
+ ['#overview .overview-budget','needs'],['#overview .cash-position-panel','transactions'],
+ ['#nextFundingPanel','needs'],['#vendorTracker','needs'],
+ ['#overviewRundown','rundown'],['#overviewAdvances','advances'],
  ['#overview > .panel','families']
 ];
 function openDashboardPage(page){const button=document.querySelector(`nav button[data-page="${page}"]`);if(button)button.click();}
