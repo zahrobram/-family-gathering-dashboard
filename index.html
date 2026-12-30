@@ -883,6 +883,49 @@ h1{letter-spacing:-.55px}
 #overview>.panel{background:#f5f7fa;border:1px solid #cbd6e2;border-radius:15px;overflow:hidden;box-shadow:0 5px 18px rgba(20,43,73,.06)}
 #overview>.panel>h2{margin:-16px -16px 10px;padding:13px 16px;background:linear-gradient(105deg,#244d70,#47749a);color:#fff;border-left:4px solid #e98228;font-size:14px}
 #overview>.panel>.hint{color:#617286}
+
+/* Simple visual refresh: Transaksi and Talangan */
+#transactions>.panel{
+ background:#f5f8fb;border:1px solid #cbd7e3;border-radius:15px;
+ box-shadow:0 5px 16px rgba(20,43,73,.06);overflow:hidden;
+}
+#transactions>.panel>h2{
+ margin:-16px -16px 12px;padding:14px 16px;
+ color:#fff;background:linear-gradient(105deg,#142b49,#3c5c7b);
+ border:0;border-left:5px solid #e98228;border-radius:0;
+}
+#transactions>.panel>.hint{color:#617286;line-height:1.55}
+#transactions table{border-collapse:separate;border-spacing:0}
+#transactions table th{background:#e4ebf3;color:#294767;font-weight:800}
+#transactions table td{background:#fff}
+#transactions table tbody tr:nth-child(even) td{background:#f1f5f9}
+#transactions table tbody tr:hover td{background:#e7eff7}
+#transactions .total td{background:#203d60!important;color:#fff;font-weight:800}
+#advances>.panel{
+ border:1px solid #d1dce5;border-radius:15px;overflow:hidden;
+ box-shadow:0 5px 16px rgba(20,43,73,.05);
+}
+#advances>.panel>h2{
+ margin:-16px -16px 12px;padding:14px 16px;
+ color:#fff;border:0;border-left:5px solid #e98228;border-radius:0;
+}
+#advances>.panel:nth-of-type(1){background:#f0f6f3;border-color:#c8ddd3}
+#advances>.panel:nth-of-type(1)>h2{background:linear-gradient(105deg,#244d43,#397461)}
+#advances>.panel:nth-of-type(2){background:#f2f6fa;border-color:#ccd9e5}
+#advances>.panel:nth-of-type(2)>h2{background:linear-gradient(105deg,#203d60,#426987)}
+#advances>.panel:nth-of-type(3){background:#f5f7f9;border-color:#d5dde5}
+#advances>.panel:nth-of-type(3)>h2{background:linear-gradient(105deg,#4b5d70,#718397)}
+#advances .advance-stat{background:#fff;border:1px solid #d5e1da;border-radius:11px;box-shadow:0 2px 8px rgba(30,60,50,.04)}
+#advances .advance-person{background:#fff;border:1px solid #d1dce6;border-radius:11px;margin:9px 0;overflow:hidden}
+#advances .advance-person>button{background:#e8f0f6;color:#244767}
+#advances .advance-person-detail{background:#f8fafc}
+#advances .advance-note{background:#fff;border:1px solid #dce4ec;border-radius:10px}
+#advances table th{background:#e5edf3;color:#40566e}
+#advances table tbody tr:nth-child(even) td{background:#f3f6f8}
+@media(max-width:600px){
+ #transactions>.panel,#advances>.panel{padding:13px;border-radius:12px}
+ #transactions>.panel>h2,#advances>.panel>h2{margin:-13px -13px 11px;padding:13px}
+}
 </style></head><body><div class="shell">
 <aside><div class="brand"><div class="logo">⌁</div><div><b>FAMILY GATHERING MALANG 2027</b><small>Dashboard Transaksi Keuangan</small></div></div>
 <nav>
