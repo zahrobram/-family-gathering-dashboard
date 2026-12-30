@@ -582,6 +582,80 @@ h1{letter-spacing:-.55px}
  .overview-budget .budget-legend-item{padding:11px 9px;gap:7px;min-height:82px}
  .overview-budget .budget-legend-item strong{font-size:15px}
 }
+
+/* Final layout polish: consistent rhythm, readable labels and balanced legend cards */
+.overview-dashboard{gap:14px;margin-bottom:14px}
+.overview-right{gap:14px}
+.overview-top-grid,.overview-lower-grid{gap:12px}
+.overview-dashboard .exec-panel{
+ padding:16px;border-radius:14px;
+}
+.overview-dashboard .exec-panel h2{
+ font-size:14px;line-height:1.35;margin-bottom:7px;
+ letter-spacing:.05px;
+}
+.overview-dashboard .exec-sub{
+ font-size:11px;line-height:1.5;margin-bottom:12px;
+}
+.overview-budget .donut-wrap{
+ gap:16px;padding:18px 10px 16px;
+}
+.overview-budget .legend{
+ display:grid;width:100%;max-width:none;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;align-items:stretch;
+}
+.overview-budget .budget-legend-item{
+ box-sizing:border-box;width:100%;min-width:0;min-height:94px;
+ padding:14px 16px;display:grid;
+ grid-template-columns:13px minmax(0,1fr) 12px;
+ align-items:center;column-gap:10px;
+}
+.overview-budget .budget-legend-item>span:nth-child(2){
+ min-width:0;display:grid;gap:4px;
+}
+.overview-budget .budget-legend-item b{
+ font-size:11px;line-height:1.35;overflow-wrap:normal;
+}
+.overview-budget .budget-legend-item strong{
+ font-size:clamp(15px,1.25vw,18px);line-height:1.2;
+ white-space:nowrap;letter-spacing:-.2px;
+}
+.overview-budget .budget-legend-item small{
+ font-size:10px;line-height:1.35;
+}
+.overview-budget .budget-legend-item .legend-arrow{
+ margin:0;align-self:center;
+}
+.overview-dashboard .chart-explain{
+ padding:13px 15px;border-radius:11px;
+ font-size:11px;line-height:1.5;
+}
+.overview-dashboard .cash-position-note{line-height:1.5}
+.overview-dashboard .exec-kpi{line-height:1.45}
+.overview-dashboard .vendor-mini{gap:12px}
+.overview-dashboard .nearest-event{border-radius:12px}
+@media(max-width:1120px) and (min-width:701px){
+ .overview-dashboard{gap:11px}
+ .overview-dashboard .exec-panel{padding:13px}
+ .overview-top-grid,.overview-lower-grid{gap:10px}
+ .overview-budget .legend{grid-template-columns:1fr}
+ .overview-budget .budget-legend-item{min-height:76px}
+}
+@media(max-width:700px){
+ .overview-dashboard,.overview-right{gap:10px}
+ .overview-dashboard .exec-panel{padding:13px;border-radius:12px}
+ .overview-top-grid,.overview-lower-grid{gap:9px}
+ .overview-budget .donut-wrap{padding:18px 4px 14px;gap:14px}
+ .overview-budget .legend{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .overview-budget .budget-legend-item{min-height:86px;padding:11px 10px;column-gap:7px}
+ .overview-budget .budget-legend-item strong{font-size:15px}
+}
+@media(max-width:420px){
+ .overview-budget .legend{grid-template-columns:1fr}
+ .overview-budget .budget-legend-item{min-height:72px;padding:11px 13px}
+ .overview-budget .budget-legend-item strong{font-size:16px}
+}
 </style></head><body><div class="shell">
 <aside><div class="brand"><div class="logo">⌁</div><div><b>FAMILY GATHERING MALANG 2027</b><small>Dashboard Transaksi Keuangan</small></div></div>
 <nav>
