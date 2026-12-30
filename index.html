@@ -561,6 +561,27 @@ h1{letter-spacing:-.55px}
 @media(max-width:420px){
  .overview-budget .legend{grid-template-columns:1fr}
 }
+
+/* Lebarkan dua kartu legenda agar memenuhi ruang panel, tanpa mengubah donut */
+.overview-budget .legend{
+ width:100%;max-width:none;align-self:stretch;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:14px;
+}
+.overview-budget .budget-legend-item{
+ min-width:0;min-height:88px;
+ padding:14px 18px;gap:12px;
+}
+.overview-budget .budget-legend-item>span:nth-child(2){flex:1}
+.overview-budget .budget-legend-item b{font-size:11px;line-height:1.35}
+.overview-budget .budget-legend-item strong{font-size:18px;line-height:1.25}
+.overview-budget .budget-legend-item small{font-size:10px}
+.overview-budget .budget-legend-item .swatch{width:13px;height:13px;flex-basis:13px}
+@media(max-width:420px){
+ .overview-budget .legend{grid-template-columns:1fr 1fr;gap:8px}
+ .overview-budget .budget-legend-item{padding:11px 9px;gap:7px;min-height:82px}
+ .overview-budget .budget-legend-item strong{font-size:15px}
+}
 </style></head><body><div class="shell">
 <aside><div class="brand"><div class="logo">⌁</div><div><b>FAMILY GATHERING MALANG 2027</b><small>Dashboard Transaksi Keuangan</small></div></div>
 <nav>
