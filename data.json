@@ -711,5 +711,6 @@
   "advances": [],
   "reimbursements": [],
   "groceryReceipts": [],
-  "updatedAt": "2026-12-31T23:59:00+07:00"
+  "updatedAt": "2026-12-31T23:59:00+07:00",
+  "operationalAdvanceSettlements": []
 }
