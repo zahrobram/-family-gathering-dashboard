@@ -1182,6 +1182,28 @@ h1{letter-spacing:-.55px}
   .table-wrap table{min-width:700px;width:700px}
 }
 
+
+/* Highlight the contribution-gap KPI in the global summary strip (visible on every tab) */
+.card.shortfall-card{
+  background:linear-gradient(135deg,#fff1df 0%,#ffe2bd 100%);
+  border:2px solid #e98228;
+  box-shadow:0 6px 18px #c96b1d24;
+  position:relative;
+  overflow:hidden;
+}
+.card.shortfall-card:before{
+  content:"";
+  position:absolute;
+  left:0;top:0;bottom:0;width:6px;
+  background:#e98228;
+}
+.card.shortfall-card .label{color:#9b4d12;font-weight:850}
+.card.shortfall-card strong{color:#713b12;font-weight:950}
+.card.shortfall-card small{color:#925522}
+@media(min-width:901px){
+  .card.shortfall-card{transform:translateY(-2px)}
+}
+
 </style></head><body><div class="shell">
 <aside><div class="brand"><div class="logo">⌁</div><div><b>FAMILY GATHERING MALANG 2027</b><small>Dashboard Transaksi Keuangan</small></div></div>
 <nav>
