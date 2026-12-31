@@ -64,7 +64,7 @@
   "families": [
     {
       "name": "Rei",
-      "income": 3610000,
+      "income": 5220000,
       "need": 5210666,
       "bromo": true
     },
@@ -76,7 +76,7 @@
     },
     {
       "name": "Rendra",
-      "income": 3610000,
+      "income": 2000000,
       "need": 5210667,
       "bromo": true
     },
@@ -477,14 +477,18 @@
       "date": "31 Dec 2026",
       "type": "Pemasukan",
       "category": "Kontribusi keluarga",
-      "description": "Top up kontribusi Rei dan Rendra (dibagi rata)",
-      "allocation": "Rei Rp1.610.000; Rendra Rp1.610.000",
+      "description": "Top up kontribusi Rei",
+      "allocation": "Rei",
       "in": 3220000,
       "out": 0,
       "correctionHistory": [
         {
           "date": "31 Dec 2026",
           "note": "Koreksi alokasi: setoran gabungan Rp3.220.000 dibagi rata kepada Rei dan Rendra, masing-masing Rp1.610.000."
+        },
+        {
+          "date": "31 Dec 2026",
+          "note": "Koreksi dibatalkan sesuai konfirmasi pengguna: seluruh setoran Rp3.220.000 merupakan kontribusi Rei; alokasi Rendra dikembalikan."
         }
       ]
     }
@@ -669,5 +673,5 @@
   "advances": [],
   "reimbursements": [],
   "groceryReceipts": [],
-  "updatedAt": "2026-12-31T08:45:00+07:00"
+  "updatedAt": "2026-12-31T08:52:00+07:00"
 }
