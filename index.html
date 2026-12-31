@@ -1590,53 +1590,53 @@ fetch('data.json?v='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw new 
 </script></body></html>
 
 
-/* Mobile fix: family budget cards must stack and wrap within narrow screens */
-@media(max-width:600px){
+/* Responsive family budget cards: stack before content becomes cramped */
+@media(max-width:1100px){
   #families .family-overview,
   #families .family-cost-strip{
+    display:grid!important;
     grid-template-columns:minmax(0,1fr)!important;
     width:100%;
   }
   #families .family-breakdown-card,
-  #families .family-cost-item{
-    width:100%;
-    min-width:0;
-  }
-  #families .family-breakdown-head{
-    align-items:flex-start;
-    flex-wrap:wrap;
-  }
+  #families .family-cost-item{width:100%;min-width:0;box-sizing:border-box}
+  #families .family-breakdown-head{align-items:center;flex-wrap:wrap}
   #families .family-cost-line,
   #families .family-cost-total{
+    display:flex;
+    flex-direction:row;
+    justify-content:space-between;
     align-items:flex-start;
-    gap:8px;
+    gap:10px;
   }
   #families .family-cost-line span,
   #families .family-cost-total span{
+    flex:1 1 48%;
     min-width:0;
-    flex:1 1 45%;
     overflow-wrap:anywhere;
   }
   #families .family-cost-line b,
   #families .family-cost-total b{
+    flex:0 1 48%;
     min-width:0;
-    max-width:58%;
+    max-width:48%;
     white-space:normal;
     overflow-wrap:anywhere;
     text-align:right;
   }
   #families .family-cost-total.per{
-    display:grid;
-    grid-template-columns:minmax(0,1fr);
-    gap:4px;
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    gap:5px;
   }
+  #families .family-cost-total.per span,
   #families .family-cost-total.per b{
+    flex:0 0 auto;
     max-width:100%;
+    width:100%;
     text-align:left;
-    font-size:15px;
   }
-  #families .family-cost-item b{
-    overflow-wrap:anywhere;
-  }
+  #families .family-cost-total.per b{font-size:16px}
+  #families .family-cost-item b{overflow-wrap:anywhere}
 }
-
