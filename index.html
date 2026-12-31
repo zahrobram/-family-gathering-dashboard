@@ -1204,6 +1204,27 @@ h1{letter-spacing:-.55px}
   .card.shortfall-card{transform:translateY(-2px)}
 }
 
+
+/* Contribution KPI: prominent, signed variance with clear status colors */
+.card.shortfall-card{
+  background:linear-gradient(125deg,#ffdfb8 0%,#ffc47f 100%);
+  border:2px solid #e98228;
+  box-shadow:0 8px 24px #b9572038, inset 0 0 0 1px #fff8;
+  position:relative;overflow:hidden;
+}
+.card.shortfall-card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:#c95c16}
+.card.shortfall-card .label{color:#713b12;font-weight:900;font-size:14px}
+.card.shortfall-card strong{font-size:clamp(23px,2.5vw,31px);font-weight:950;color:#142b49;letter-spacing:-.8px}
+.card.shortfall-card small{color:#713b12;font-weight:650}
+.card.shortfall-card strong.money-out{color:#a82027}
+.card.shortfall-card strong.money-in{color:#176b43}
+.card.shortfall-card.is-negative{background:linear-gradient(125deg,#ffe0d8 0%,#ffc0ad 100%);border-color:#d94b43}
+.card.shortfall-card.is-negative:before{background:#b52f35}
+.card.shortfall-card.is-positive{background:linear-gradient(125deg,#dff5e8 0%,#bce8ce 100%);border-color:#3a9a68}
+.card.shortfall-card.is-positive:before{background:#23845b}
+.card.shortfall-card.is-neutral{background:linear-gradient(125deg,#eaf1f8 0%,#d7e4f1 100%);border-color:#9bb5ce}
+@media(max-width:520px){.card.shortfall-card strong{font-size:clamp(18px,5vw,24px);overflow-wrap:anywhere}}
+
 </style></head><body><div class="shell">
 <aside><div class="brand"><div class="logo">⌁</div><div><b>FAMILY GATHERING MALANG 2027</b><small>Dashboard Transaksi Keuangan</small></div></div>
 <nav>
@@ -1237,7 +1258,7 @@ h1{letter-spacing:-.55px}
 <div class="card income-card"><div class="label">Total pemasukan</div><strong id="income"></strong><small>Kontribusi 6 keluarga</small></div>
 <div class="card expense-card"><div class="label">Pengeluaran kas</div><strong id="out"></strong><small>Pembayaran aktual</small></div>
 <div class="card balance-card"><div class="label">Saldo escrow</div><strong id="escrow"></strong><small>Kas tersedia</small></div>
-<div class="card shortfall-card"><div class="label">Kekurangan kontribusi keluarga</div><strong id="shortfall"></strong><small>Total anggaran dikurangi kontribusi masuk</small></div>
+<div class="card shortfall-card" id="contributionCard"><div class="label">Kontribusi Keluarga</div><strong id="shortfall"></strong><small>Realisasi pemasukan − anggaran belanja</small></div>
 </div>
 <section class="section active" id="overview">
 <div class="share-note"><span><b>Dashboard keluarga</b><br>Data diperbarui: 31 Desember 2026</span><span>Mode baca · Tanpa login</span></div>
@@ -1311,7 +1332,7 @@ const activeTransactions=(D.transactions||[]).filter(t=>t.type!=='Dibatalkan'&&t
  const initialBromoBudget=(D.expenses||[]).filter(x=>x.scope==='4 keluarga Bromo').reduce((s,x)=>s+(+x.budget||0),0);
  (D.families||[]).forEach(f=>{f.need=initialSharedBudget/Math.max(1,D.families.length)+(f.bromo?initialBromoBudget/Math.max(1,D.families.filter(x=>x.bromo).length):0);});
  const vendorItems=D.expenses.filter(x=>x.bill>0); const groceryActual=(D.groceries||[]).reduce((s,x)=>s+(+x.actual||0),0); const groceryPaid=(D.groceries||[]).reduce((s,x)=>s+(+x.paid||0),0); const vendorDue=vendorItems.reduce((s,x)=>s+Math.max(0,(+x.bill||0)-(+x.paid||0)),0); const plannedUnspent=Math.max(0,D.expenses.filter(x=>x.bill===0).reduce((s,x)=>s+(+x.budget||0),0)-groceryActual);
- document.getElementById('totalBudget').textContent=rupiah(D.budget);document.getElementById('income').textContent=short(D.income);document.getElementById('out').textContent=short(D.cashOut);document.getElementById('escrow').textContent=short(D.escrow);const futureNeedNow=vendorDue+plannedUnspent;const shortfallNow=Math.max(0,D.budget-D.income);document.getElementById('shortfall').textContent=short(shortfallNow);document.getElementById('shortfall2').textContent=rupiah(Math.max(0,futureNeedNow-(+D.escrow||0)));document.getElementById('vendorDue').textContent=rupiah(vendorDue);document.getElementById('plannedUnspent').textContent=rupiah(Math.max(0,plannedUnspent));document.getElementById('futureNeedDisplay').textContent=rupiah(futureNeedNow);document.getElementById('escrowDeduction').textContent='− '+rupiah(D.escrow);
+ document.getElementById('totalBudget').textContent=rupiah(D.budget);document.getElementById('income').textContent=short(D.income);document.getElementById('out').textContent=short(D.cashOut);document.getElementById('escrow').textContent=short(D.escrow);const futureNeedNow=vendorDue+plannedUnspent;const shortfallNow=(+D.income||0)-(+D.budget||0);const contributionCard=document.getElementById('contributionCard');const contributionValue=document.getElementById('shortfall');contributionValue.textContent=shortfallNow<0?`(${rupiah(Math.abs(shortfallNow))})`:shortfallNow>0?`+${rupiah(shortfallNow)}`:rupiah(0);contributionValue.classList.toggle('money-out',shortfallNow<0);contributionValue.classList.toggle('money-in',shortfallNow>0);contributionCard.classList.toggle('is-negative',shortfallNow<0);contributionCard.classList.toggle('is-positive',shortfallNow>0);contributionCard.classList.toggle('is-neutral',shortfallNow===0);document.getElementById('shortfall2').textContent=rupiah(Math.max(0,futureNeedNow-(+D.escrow||0)));document.getElementById('vendorDue').textContent=rupiah(vendorDue);document.getElementById('plannedUnspent').textContent=rupiah(Math.max(0,plannedUnspent));document.getElementById('futureNeedDisplay').textContent=rupiah(futureNeedNow);document.getElementById('escrowDeduction').textContent='− '+rupiah(D.escrow);
 const pctPaid=x=>x.bill?Math.min(100,x.paid/x.bill*100):0;
 const knownCost=vendorItems.reduce((a,x)=>a+(+x.bill||0),0)+groceryActual;
  const estimatedCost=Math.max(0,D.budget-knownCost);
@@ -1402,7 +1423,7 @@ document.getElementById('needsTable').innerHTML=expenseHTML;
 const nextFundingNeed=vendorDue+Math.max(0,plannedUnspent);
 document.getElementById('needsFundingSummary').innerHTML=`<div class="needs-funding-head"><div><strong>Ringkasan kebutuhan dana berikutnya</strong><small>Gabungan kewajiban yang sudah ada dan rencana belanja yang belum terealisasi</small></div><b>${rupiah(nextFundingNeed)}</b></div><div class="needs-funding-parts"><div><span>Tagihan vendor belum dibayar</span><b>${rupiah(vendorDue)}</b><small>Sudah menjadi kewajiban pembayaran</small></div><div><span>Rencana belanja tersisa</span><b>${rupiah(Math.max(0,plannedUnspent))}</b><small>Rencana; belum menjadi utang</small></div></div><p>Angka gabungan ini adalah proyeksi kebutuhan dana, bukan seluruhnya tagihan yang jatuh tempo.</p>`;
 function familyDifference(f){return (+f.income||0)-(+f.need||0)}
-function familyDifferenceLabel(value){return value<0?`<span class="money-out">−${rupiah(Math.abs(value))}</span>`:value>0?`<span class="money-in">+${rupiah(value)}</span>`:`<span>${rupiah(0)}</span>`}
+function familyDifferenceLabel(value){return value<0?`<span class="money-out">(${rupiah(Math.abs(value))})</span>`:value>0?`<span class="money-in">+${rupiah(value)}</span>`:`<span>${rupiah(0)}</span>`}
 function famRows(){return D.families.map(f=>`<tr><td>${f.name}</td><td class="num">${rupiah(f.income)}</td><td class="num">${rupiah(f.need)}</td><td class="num">${familyDifferenceLabel(familyDifference(f))}</td></tr>`)}
 let famTotal=['TOTAL',rupiah(sum(D.families,'income')),rupiah(sum(D.families,'need')),familyDifferenceLabel(D.families.reduce((a,f)=>a+familyDifference(f),0))];
 let famHTML=table(['Keluarga','Pemasukan','Kebutuhan','Kontribusi keluarga'],famRows(),famTotal,['left','right','right','right']);
@@ -1422,7 +1443,7 @@ document.getElementById('familyOverview').innerHTML=`
  <div class="family-stat"><span>Jumlah keluarga</span><b>6</b><small>Seluruh peserta gathering</small></div>
  <div class="family-stat"><span>Total kontribusi</span><b>${short(totalFamilyIncome)}</b><small>Sudah masuk ke escrow</small></div>
  <div class="family-stat"><span>Estimasi kebutuhan</span><b>${short(totalFamilyNeed)}</b><small>Proyeksi saat ini</small></div>
- <div class="family-stat family-stat-accent"><span>Selisih kebutuhan total</span><b>${familyDifferenceLabel(totalFamilyDifference)}</b><small>Minus: masih kurang · Plus: melebihi kebutuhan</small></div>`;
+ <div class="family-stat family-stat-accent"><span>Kontribusi Keluarga</span><b>${familyDifferenceLabel(totalFamilyDifference)}</b><small>Minus: masih kurang · Plus: melebihi kebutuhan</small></div>`;
 document.getElementById('familyCostBasis').innerHTML=`
  <div class="family-cost-item"><span>Biaya bersama · dibagi 6 keluarga</span><b>${rupiah(sharedBudget)}</b><small>Bagian per keluarga: ${rupiah(sharedPer)}</small></div>
  <div class="family-cost-item bromo"><span>Biaya Bromo · dibagi 4 peserta</span><b>${rupiah(bromoBudget)}</b><small>Bagian per peserta: ${rupiah(bromoPer)}</small></div>`;
