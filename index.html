@@ -1499,7 +1499,7 @@ document.getElementById('transactionTable').innerHTML=table(['Tanggal','Jenis','
 const allActivity=[
  ...visibleTransactions.map(t=>({...t,source:'Escrow'})),
  ...operationalTransfers.map(t=>({date:t.date,type:'Penerimaan uang muka operasional',description:t.description,source:'Kas di luar escrow · '+(t.allocation||'PIC operasional'),in:+t.out||0,out:0})),
- ...operationalSettlements.map(x=>({date:x.date,type:x.type==='returned'?'Pengembalian uang muka':'Realisasi biaya uang muka',description:x.note||'Pertanggungjawaban uang muka operasional',source:x.holder||'PIC operasional',in:x.type==='returned'?+x.amount||0:0,out:x.type==='spent'?+x.amount||0:0}))
+ ...operationalSettlements.map(x=>({date:x.date,type:x.type==='returned'?'Pengembalian uang muka':'Realisasi biaya uang muka',description:x.note||'Pertanggungjawaban uang muka operasional',source:x.holder||'PIC operasional',in:0,out:(x.type==='spent'||x.type==='returned')?(+x.amount||0):0}))
 ].sort((a,b)=>parseLedgerDate(a.date)-parseLedgerDate(b.date));
 const allRows=buildCashRows(allActivity,true);
 document.getElementById('allTransactionTable').innerHTML=table(['Tanggal','Jenis','Uraian','Sumber dana','Masuk','Keluar','Saldo kas acara'],allRows.rows,['TOTAL','','','',`<span class="money-in">${rupiah(allActivity.reduce((v,x)=>v+(+x.in||0),0))}</span>`,`<span class="money-out">${rupiah(allActivity.reduce((v,x)=>v+(+x.out||0),0))}</span>`,rupiah(totalCash)],['left','left','left','left','right','right','right']);
