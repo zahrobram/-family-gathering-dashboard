@@ -1242,6 +1242,67 @@ h1{letter-spacing:-.55px}
 .cash-summary-card span,.cash-summary-card small{display:block;color:#65778c;font-size:11px}.cash-summary-card b{display:block;color:#173451;font-size:clamp(17px,2vw,24px);margin:6px 0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.cash-summary-card.cash-total{background:linear-gradient(130deg,#142b49,#294767);border-color:#294767}.cash-summary-card.cash-total span,.cash-summary-card.cash-total small{color:#d8e4ef}.cash-summary-card.cash-total b{color:#fff}
 .cash-accordion{display:grid;gap:10px}.cash-ledger-panel{border:1px solid #dce5ee;border-radius:13px;background:#fff;overflow:hidden;box-shadow:0 4px 14px rgba(20,43,73,.04)}.cash-ledger-toggle{display:grid;grid-template-columns:minmax(0,1fr) auto 18px;align-items:center;gap:12px;width:100%;padding:15px 16px;border:0;background:#f6f8fb;color:#173451;text-align:left;font:inherit;cursor:pointer}.cash-ledger-toggle>span:first-child{min-width:0}.cash-ledger-toggle b,.cash-ledger-toggle small{display:block}.cash-ledger-toggle b{font-size:14px;color:#173451}.cash-ledger-toggle small{font-size:11px;color:#718096;margin-top:3px}.cash-ledger-toggle>strong{font-size:clamp(15px,1.8vw,20px);color:#173451;white-space:nowrap;font-variant-numeric:tabular-nums}.cash-chevron{font-size:20px;color:#e98228;transition:transform .2s}.cash-ledger-toggle[aria-expanded="true"]{background:#eaf0f6;border-bottom:1px solid #dce5ee}.cash-ledger-toggle[aria-expanded="true"] .cash-chevron{transform:rotate(180deg)}.cash-ledger-body{padding:13px}.cash-ledger-body[hidden]{display:none}.cash-ledger-body .hint{margin:0 0 10px}
 @media(max-width:700px){.cash-summary-grid{grid-template-columns:1fr;gap:8px}.cash-summary-card{padding:12px}.cash-summary-card b{font-size:21px}.cash-ledger-toggle{padding:13px 12px;gap:8px}.cash-ledger-toggle small{font-size:10px;line-height:1.35}.cash-ledger-toggle>strong{font-size:15px}.cash-ledger-body{padding:10px}}
+
+/* Mobile/tablet: keep family budget content inside its cards */
+@media screen and (max-width: 1100px) {
+  #families .family-overview,
+  #families .family-cost-strip {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100%;
+    min-width: 0;
+  }
+  #families .family-breakdown-card,
+  #families .family-cost-item {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  #families .family-cost-total.per {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+  #families .family-cost-total.per span,
+  #families .family-cost-total.per b {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    word-break: normal;
+    text-align: left;
+    box-sizing: border-box;
+  }
+  #families .family-cost-total.per b {
+    font-size: 16px;
+    line-height: 1.4;
+  }
+  #families .family-cost-line,
+  #families .family-cost-total:not(.per) {
+    align-items: flex-start;
+    gap: 8px;
+  }
+  #families .family-cost-line span,
+  #families .family-cost-total:not(.per) span {
+    min-width: 0;
+    flex: 1 1 45%;
+    overflow-wrap: anywhere;
+  }
+  #families .family-cost-line b,
+  #families .family-cost-total:not(.per) b {
+    min-width: 0;
+    max-width: 55%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: right;
+  }
+}
 </style></head><body><div class="shell">
 <aside><div class="brand"><div class="logo">⌁</div><div><b>FAMILY GATHERING MALANG 2027</b><small>Dashboard Transaksi Keuangan</small></div></div>
 <nav>
@@ -1588,55 +1649,3 @@ document.addEventListener('click',event=>{
 
 fetch('data.json?v='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('data.json unavailable');return r.json()}).then(data=>{D=data;renderDashboard()}).catch(err=>{console.error(err);renderDashboard()});
 </script></body></html>
-
-
-/* Responsive family budget cards: stack before content becomes cramped */
-@media(max-width:1100px){
-  #families .family-overview,
-  #families .family-cost-strip{
-    display:grid!important;
-    grid-template-columns:minmax(0,1fr)!important;
-    width:100%;
-  }
-  #families .family-breakdown-card,
-  #families .family-cost-item{width:100%;min-width:0;box-sizing:border-box}
-  #families .family-breakdown-head{align-items:center;flex-wrap:wrap}
-  #families .family-cost-line,
-  #families .family-cost-total{
-    display:flex;
-    flex-direction:row;
-    justify-content:space-between;
-    align-items:flex-start;
-    gap:10px;
-  }
-  #families .family-cost-line span,
-  #families .family-cost-total span{
-    flex:1 1 48%;
-    min-width:0;
-    overflow-wrap:anywhere;
-  }
-  #families .family-cost-line b,
-  #families .family-cost-total b{
-    flex:0 1 48%;
-    min-width:0;
-    max-width:48%;
-    white-space:normal;
-    overflow-wrap:anywhere;
-    text-align:right;
-  }
-  #families .family-cost-total.per{
-    display:flex;
-    flex-direction:column;
-    align-items:stretch;
-    gap:5px;
-  }
-  #families .family-cost-total.per span,
-  #families .family-cost-total.per b{
-    flex:0 0 auto;
-    max-width:100%;
-    width:100%;
-    text-align:left;
-  }
-  #families .family-cost-total.per b{font-size:16px}
-  #families .family-cost-item b{overflow-wrap:anywhere}
-}
