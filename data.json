@@ -1,10 +1,10 @@
 {
-  "income": 22220000,
+  "income": 25720000,
   "cashOut": 8050000,
-  "escrow": 14170000,
+  "escrow": 17670000,
   "budget": 26289000,
   "futureNeed": 19239000,
-  "shortfall": 4069000,
+  "shortfall": 569000,
   "expenses": [
     {
       "name": "Villa Royal Pinus",
@@ -70,7 +70,7 @@
     },
     {
       "name": "Koh Way",
-      "income": 2000000,
+      "income": 5500000,
       "need": 5210666,
       "bromo": true
     },
@@ -529,6 +529,16 @@
         }
       ],
       "status": "Dibatalkan"
+    },
+    {
+      "id": "TRX-20270101-001",
+      "date": "1 Jan 2027",
+      "type": "Pemasukan",
+      "category": "Kontribusi keluarga",
+      "description": "Tambahan kontribusi Koh Way",
+      "allocation": "Koh Way",
+      "in": 3500000,
+      "out": 0
     }
   ],
   "rundown": [
@@ -711,6 +721,6 @@
   "advances": [],
   "reimbursements": [],
   "groceryReceipts": [],
-  "updatedAt": "2026-12-31T23:59:00+07:00",
+  "updatedAt": "2027-01-01T05:43:00+07:00",
   "operationalAdvanceSettlements": []
 }
