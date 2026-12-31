@@ -1512,7 +1512,7 @@ document.getElementById('allCashBalance').textContent=rupiah(totalCash);
 document.getElementById('escrowCashBalance').textContent=rupiah(escrowBalance);
 document.getElementById('outsideCashBalance').textContent=rupiah(outsideCash);
 document.querySelectorAll('.cash-ledger-toggle').forEach(btn=>btn.addEventListener('click',()=>{const key=btn.dataset.cashPanel;const body=document.getElementById('cash-'+key);const opening=body.hidden;document.querySelectorAll('.cash-ledger-body').forEach(x=>x.hidden=true);document.querySelectorAll('.cash-ledger-toggle').forEach(x=>x.setAttribute('aria-expanded','false'));if(opening){body.hidden=false;btn.setAttribute('aria-expanded','true');}}));
-const advances=D.advances||[], reimbursements=D.reimbursements||[];
+const advances=D.advances||[];
 const totalAdvance=sum(advances,'amount'), totalReimbursed=sum(reimbursements,'amount'), totalOutstanding=Math.max(0,totalAdvance-totalReimbursed);
 document.getElementById('advanceSummary').innerHTML=[['Total talangan',totalAdvance,'Biaya aktual dibayar pribadi'],['Sudah diganti',totalReimbursed,'Kas escrow yang sudah keluar'],['Belum diganti',totalOutstanding,'Sisa kewajiban penggantian'],['Jumlah nota',advances.length,'Nota talangan tercatat']].map(x=>`<div class="advance-stat"><span>${x[0]}</span><b>${rupiah(x[1])}</b><small>${x[2]}</small></div>`).join('');
 const familyNames=(D.families||[]).map(f=>f.name);
