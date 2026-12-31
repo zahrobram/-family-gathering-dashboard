@@ -1,7 +1,7 @@
 {
-  "income": 22220000,
+  "income": 22970000,
   "cashOut": 8050000,
-  "escrow": 14170000,
+  "escrow": 14920000,
   "budget": 26289000,
   "futureNeed": 19239000,
   "shortfall": 5069000,
@@ -82,7 +82,7 @@
     },
     {
       "name": "Bram",
-      "income": 4500000,
+      "income": 5250000,
       "need": 5210667,
       "bromo": true
     },
@@ -512,6 +512,16 @@
       "in": 0,
       "out": 1000000,
       "note": "Uang muka escrow kepada Johan; menunggu nota dan pertanggungjawaban belanja. Belum dicatat sebagai realisasi groceries."
+    },
+    {
+      "id": "TRX-20261231-005",
+      "date": "31 Dec 2026",
+      "type": "Pemasukan",
+      "category": "Kontribusi keluarga",
+      "description": "Tambahan kontribusi Bram",
+      "allocation": "Bram",
+      "in": 750000,
+      "out": 0
     }
   ],
   "rundown": [
@@ -694,5 +704,5 @@
   "advances": [],
   "reimbursements": [],
   "groceryReceipts": [],
-  "updatedAt": "2026-12-31T09:47:00+07:00"
+  "updatedAt": "2026-12-31T23:59:00+07:00"
 }
