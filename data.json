@@ -1,10 +1,10 @@
 {
-  "income": 15500000,
+  "income": 18720000,
   "cashOut": 7050000,
-  "escrow": 8450000,
+  "escrow": 11670000,
   "budget": 26289000,
   "futureNeed": 19239000,
-  "shortfall": 10789000,
+  "shortfall": 7569000,
   "expenses": [
     {
       "name": "Villa Royal Pinus",
@@ -64,7 +64,7 @@
   "families": [
     {
       "name": "Rei",
-      "income": 2000000,
+      "income": 5220000,
       "need": 5210666,
       "bromo": true
     },
@@ -471,6 +471,16 @@
       "allocation": "Om Zul",
       "in": 1000000,
       "out": 0
+    },
+    {
+      "id": "TRX-20261231-002",
+      "date": "31 Dec 2026",
+      "type": "Pemasukan",
+      "category": "Kontribusi keluarga",
+      "description": "Top up kontribusi Rei",
+      "allocation": "Rei",
+      "in": 3220000,
+      "out": 0
     }
   ],
   "rundown": [
@@ -653,5 +663,5 @@
   "advances": [],
   "reimbursements": [],
   "groceryReceipts": [],
-  "updatedAt": "2026-12-31T08:11:31+07:00"
+  "updatedAt": "2026-12-31T08:38:00+07:00"
 }
