@@ -1035,6 +1035,66 @@ h1{letter-spacing:-.55px}
  .family-card-metrics b{font-size:12px}
 }
 
+
+/* Mobile legibility v2: prioritize readable type over fitting everything above the fold */
+@media(max-width:700px){
+  main{padding:18px 14px 44px}
+  body{font-size:16px;line-height:1.6}
+  h1{font-size:27px;line-height:1.25}
+  .eyebrow{font-size:11px}
+  .sub{font-size:15px;line-height:1.5}
+  .brand b{font-size:13px}
+  .brand small{font-size:11px}
+  nav button{font-size:14px;min-height:46px;padding:12px 15px}
+  .countdown-eyebrow{font-size:10px}
+  .countdown-title{font-size:18px}
+  .countdown-date{font-size:12px}
+  .countdown-unit{padding:10px 3px}
+  .countdown-unit strong{font-size:clamp(22px,6vw,30px)}
+  .countdown-unit span{font-size:9px}
+  .countdown-foot{font-size:11px}
+  .budget-hero{padding:22px 18px;margin:14px 0;border-radius:16px}
+  .budget-label{font-size:13px}
+  .budget-value{font-size:clamp(30px,8vw,38px);line-height:1.2}
+  .budget-note{font-size:14px}
+  .budget-tag{font-size:11px}
+  .cards{grid-template-columns:1fr;gap:11px;margin:14px 0 18px}
+  .card{min-height:0;padding:17px 16px;border-radius:14px}
+  .card .label{font-size:15px}
+  .card strong,.card.shortfall-card strong{font-size:27px;line-height:1.25;margin:8px 0}
+  .card small{font-size:13px;line-height:1.5}
+  .card:after{font-size:11px;margin-top:10px}
+  .panel,.exec-panel,.chart-panel{padding:17px;margin-bottom:16px}
+  .panel h2,.exec-panel h2,.chart-panel h2{font-size:18px}
+  .hint,.exec-sub,.chart-sub{font-size:14px;line-height:1.5}
+  table{font-size:14px}
+  th,td{font-size:14px;padding:12px 11px;line-height:1.45}
+  .detail td{font-size:14px}
+  .pill{font-size:12px}
+  .family-card-top{padding:15px 14px;min-height:64px}
+  .family-identity b{font-size:16px}
+  .family-identity small{font-size:13px}
+  .family-badge{font-size:11px}
+  .family-card-metrics{padding:15px 13px 12px;gap:10px}
+  .family-card-metrics small{font-size:12px}
+  .family-card-metrics b{font-size:15px}
+  .family-progress small{font-size:12px}
+  .family-tap-hint{font-size:13px}
+  .family-detail{padding:14px}
+  .family-detail>div{font-size:14px}
+  .advance-stat{padding:15px}
+  .advance-stat span{font-size:14px}
+  .advance-stat b{font-size:22px}
+  .advance-stat small{font-size:13px}
+}
+@media(max-width:520px){
+  .cards{grid-template-columns:1fr}
+  .card strong,.card.shortfall-card strong{font-size:28px}
+  .gathering-countdown{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:7px;padding:11px}
+  .countdown-unit strong{font-size:clamp(21px,6vw,27px)}
+  .countdown-unit span{font-size:8px}
+}
+
 </style></head><body><div class="shell">
 <aside><div class="brand"><div class="logo">⌁</div><div><b>FAMILY GATHERING MALANG 2027</b><small>Dashboard Transaksi Keuangan</small></div></div>
 <nav>
