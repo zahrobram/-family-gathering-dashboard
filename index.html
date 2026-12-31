@@ -928,19 +928,20 @@ h1{letter-spacing:-.55px}
 }
 
 /* Family Gathering countdown — Ringkasan tab only */
-.gathering-countdown{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;gap:7px 16px;align-items:center;position:relative;overflow:hidden;margin:0 0 12px;padding:10px 16px;min-height:0;border:1px solid #294767;border-radius:13px;background:linear-gradient(115deg,#10243a 0%,#183653 62%,#244667 100%);box-shadow:0 8px 22px #142b4918;color:#fff}
+.gathering-countdown{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);grid-template-rows:auto auto;gap:6px 18px;align-items:center;position:relative;overflow:hidden;margin:0 0 12px;padding:12px 17px;min-height:0;border:1px solid #294767;border-radius:13px;background:linear-gradient(115deg,#10243a 0%,#183653 62%,#244667 100%);box-shadow:0 8px 22px #142b4918;color:#fff}
 .gathering-countdown:after{content:"";position:absolute;width:190px;height:190px;right:8%;top:-130px;border:22px solid #ffffff0d;border-radius:50%;pointer-events:none}
 .countdown-copy,.countdown-icon,.countdown-units,.countdown-foot{position:relative;z-index:1}
+.countdown-copy{grid-column:1;grid-row:1}
 .countdown-eyebrow{font-size:10px;letter-spacing:1.15px;font-weight:850;color:#f5a64a}
-.countdown-title{font-size:clamp(16px,1.7vw,20px);line-height:1.15;font-weight:850;margin:2px 0;color:#fff}
+.countdown-title{font-size:clamp(17px,1.8vw,22px);line-height:1.15;font-weight:850;margin:3px 0;color:#fff}
 .countdown-date{font-size:12px;color:#c5d2df}
-.countdown-icon{font-size:23px;justify-self:end;grid-column:2;grid-row:1}
-.countdown-units{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;grid-column:1/-1}
-.countdown-unit{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:5px 5px;border:1px solid #ffffff12;border-radius:10px;background:#ffffff0d}
-.countdown-unit strong{font-size:clamp(19px,2.4vw,25px);line-height:1.1;font-weight:900;letter-spacing:-.5px;font-variant-numeric:tabular-nums;color:#fff}
-.countdown-unit span{font-size:9px;letter-spacing:.8px;font-weight:800;color:#bdcddd}
-.countdown-foot{grid-column:1/-1;font-size:10px;color:#d5e0ea}
-@media(max-width:520px){.gathering-countdown{padding:9px 11px;gap:5px 9px;margin-bottom:9px;border-radius:12px}.countdown-title{font-size:16px}.countdown-icon{font-size:21px}.countdown-units{gap:5px}.countdown-unit{padding:4px 2px}.countdown-unit strong{font-size:19px}.countdown-unit span{font-size:8px}.countdown-foot{font-size:9px}}
+.countdown-icon{position:absolute;right:12px;top:7px;font-size:19px;opacity:.9}
+.countdown-units{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;grid-column:2;grid-row:1/3;align-self:stretch;align-items:stretch}
+.countdown-unit{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 3px;border:1px solid #ffffff18;border-radius:10px;background:#ffffff10;min-width:0}
+.countdown-unit strong{font-size:clamp(24px,3vw,34px);line-height:1.05;font-weight:900;letter-spacing:-.7px;font-variant-numeric:tabular-nums;color:#fff}
+.countdown-unit span{font-size:9px;letter-spacing:.7px;font-weight:800;color:#bdcddd}
+.countdown-foot{grid-column:1;grid-row:2;font-size:10px;color:#d5e0ea}
+@media(max-width:520px){.gathering-countdown{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);padding:10px 10px;gap:5px 8px;margin-bottom:9px;border-radius:12px}.countdown-eyebrow{font-size:8px;letter-spacing:.7px}.countdown-title{font-size:15px}.countdown-date{font-size:10px}.countdown-icon{font-size:17px;right:7px;top:5px}.countdown-units{gap:4px}.countdown-unit{padding:7px 1px;border-radius:8px}.countdown-unit strong{font-size:clamp(17px,5vw,23px)}.countdown-unit span{font-size:7px;letter-spacing:.2px}.countdown-foot{font-size:9px;line-height:1.3}}
 </style></head><body><div class="shell">
 <aside><div class="brand"><div class="logo">⌁</div><div><b>FAMILY GATHERING MALANG 2027</b><small>Dashboard Transaksi Keuangan</small></div></div>
 <nav>
