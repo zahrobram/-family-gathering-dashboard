@@ -928,19 +928,19 @@ h1{letter-spacing:-.55px}
 }
 
 /* Family Gathering countdown — Ringkasan tab only */
-.gathering-countdown{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 18px;align-items:center;position:relative;overflow:hidden;margin:0 0 16px;padding:18px 21px;border:1px solid #294767;border-radius:16px;background:linear-gradient(115deg,#10243a 0%,#183653 62%,#244667 100%);box-shadow:0 8px 22px #142b4918;color:#fff}
+.gathering-countdown{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;gap:7px 16px;align-items:center;position:relative;overflow:hidden;margin:0 0 12px;padding:10px 16px;min-height:0;border:1px solid #294767;border-radius:13px;background:linear-gradient(115deg,#10243a 0%,#183653 62%,#244667 100%);box-shadow:0 8px 22px #142b4918;color:#fff}
 .gathering-countdown:after{content:"";position:absolute;width:190px;height:190px;right:8%;top:-130px;border:22px solid #ffffff0d;border-radius:50%;pointer-events:none}
 .countdown-copy,.countdown-icon,.countdown-units,.countdown-foot{position:relative;z-index:1}
 .countdown-eyebrow{font-size:10px;letter-spacing:1.15px;font-weight:850;color:#f5a64a}
-.countdown-title{font-size:clamp(19px,2vw,25px);line-height:1.2;font-weight:850;margin:4px 0;color:#fff}
+.countdown-title{font-size:clamp(16px,1.7vw,20px);line-height:1.15;font-weight:850;margin:2px 0;color:#fff}
 .countdown-date{font-size:12px;color:#c5d2df}
-.countdown-icon{font-size:30px;justify-self:end;grid-column:2;grid-row:1}
-.countdown-units{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;grid-column:1/-1}
-.countdown-unit{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:9px 6px;border:1px solid #ffffff12;border-radius:10px;background:#ffffff0d}
-.countdown-unit strong{font-size:clamp(23px,3vw,31px);line-height:1.1;font-weight:900;letter-spacing:-.5px;font-variant-numeric:tabular-nums;color:#fff}
+.countdown-icon{font-size:23px;justify-self:end;grid-column:2;grid-row:1}
+.countdown-units{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;grid-column:1/-1}
+.countdown-unit{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:5px 5px;border:1px solid #ffffff12;border-radius:10px;background:#ffffff0d}
+.countdown-unit strong{font-size:clamp(19px,2.4vw,25px);line-height:1.1;font-weight:900;letter-spacing:-.5px;font-variant-numeric:tabular-nums;color:#fff}
 .countdown-unit span{font-size:9px;letter-spacing:.8px;font-weight:800;color:#bdcddd}
-.countdown-foot{grid-column:1/-1;font-size:11px;color:#d5e0ea}
-@media(max-width:520px){.gathering-countdown{padding:15px;gap:10px 12px;margin-bottom:13px;border-radius:13px}.countdown-title{font-size:20px}.countdown-icon{font-size:25px}.countdown-units{gap:6px}.countdown-unit{padding:9px 3px}.countdown-unit strong{font-size:23px}.countdown-unit span{font-size:8px}}
+.countdown-foot{grid-column:1/-1;font-size:10px;color:#d5e0ea}
+@media(max-width:520px){.gathering-countdown{padding:9px 11px;gap:5px 9px;margin-bottom:9px;border-radius:12px}.countdown-title{font-size:16px}.countdown-icon{font-size:21px}.countdown-units{gap:5px}.countdown-unit{padding:4px 2px}.countdown-unit strong{font-size:19px}.countdown-unit span{font-size:8px}.countdown-foot{font-size:9px}}
 </style></head><body><div class="shell">
 <aside><div class="brand"><div class="logo">⌁</div><div><b>FAMILY GATHERING MALANG 2027</b><small>Dashboard Transaksi Keuangan</small></div></div>
 <nav>
@@ -954,15 +954,6 @@ h1{letter-spacing:-.55px}
 </nav><div class="side-note">MASTER LEDGER<br><span id="ledgerUpdatedAt">Pembaruan terakhir dimuat…</span></div></aside>
 <main>
 <div class="top"><div><div class="eyebrow">Family Gathering Malang · 3–5 Januari 2027</div><h1 id="pageTitle">Ringkasan Keuangan</h1><div class="sub">Pantau kebutuhan, pembayaran, dan saldo acara dalam satu tempat.</div></div><div class="stamp">● Dashboard keluarga</div></div>
-<div class="budget-hero"><div class="budget-copy"><div class="budget-label">Total Kebutuhan Anggaran</div><div class="budget-value" id="totalBudget">Rp26.289.000</div><div class="budget-note">Total rencana kebutuhan Family Gathering Malang 2027</div></div><div class="budget-tag">TOTAL RENCANA</div></div>
-<div class="cards">
-<div class="card income-card"><div class="label">Total pemasukan</div><strong id="income"></strong><small>Kontribusi 6 keluarga</small></div>
-<div class="card expense-card"><div class="label">Pengeluaran kas</div><strong id="out"></strong><small>Pembayaran aktual</small></div>
-<div class="card balance-card"><div class="label">Saldo escrow</div><strong id="escrow"></strong><small>Kas tersedia</small></div>
-<div class="card shortfall-card"><div class="label">Estimasi kekurangan dana</div><strong id="shortfall"></strong><small>Proyeksi, bukan tagihan aktual</small></div>
-</div>
-<section class="section active" id="overview">
-<div class="share-note"><span><b>Dashboard keluarga</b><br>Data diperbarui: 31 Desember 2026</span><span>Mode baca · Tanpa login</span></div>
 <div class="gathering-countdown" id="gatheringCountdown" aria-label="Hitung mundur Family Gathering">
  <div class="countdown-copy">
   <div class="countdown-eyebrow">FAMILY GATHERING MALANG 2027</div>
@@ -978,6 +969,15 @@ h1{letter-spacing:-.55px}
  </div>
  <div class="countdown-foot" id="countdownMessage">Persiapan menuju momen bersama keluarga ❤️</div>
 </div>
+<div class="budget-hero"><div class="budget-copy"><div class="budget-label">Total Kebutuhan Anggaran</div><div class="budget-value" id="totalBudget">Rp26.289.000</div><div class="budget-note">Total rencana kebutuhan Family Gathering Malang 2027</div></div><div class="budget-tag">TOTAL RENCANA</div></div>
+<div class="cards">
+<div class="card income-card"><div class="label">Total pemasukan</div><strong id="income"></strong><small>Kontribusi 6 keluarga</small></div>
+<div class="card expense-card"><div class="label">Pengeluaran kas</div><strong id="out"></strong><small>Pembayaran aktual</small></div>
+<div class="card balance-card"><div class="label">Saldo escrow</div><strong id="escrow"></strong><small>Kas tersedia</small></div>
+<div class="card shortfall-card"><div class="label">Estimasi kekurangan dana</div><strong id="shortfall"></strong><small>Proyeksi, bukan tagihan aktual</small></div>
+</div>
+<section class="section active" id="overview">
+<div class="share-note"><span><b>Dashboard keluarga</b><br>Data diperbarui: 31 Desember 2026</span><span>Mode baca · Tanpa login</span></div>
 <div class="overview-dashboard">
  <div class="exec-panel overview-budget"><h2>Komposisi Anggaran</h2><div class="exec-sub">Pemisahan nominal yang sudah diketahui dan estimasi kebutuhan lainnya</div><div class="donut-wrap"><div class="budget-donut-stage"><div class="budget-donut-kicker">TOTAL RENCANA ANGGARAN</div><div class="donut certainty-donut" id="budgetDonut" role="button" tabindex="0" aria-label="Komposisi anggaran. Tekan untuk melihat rincian"><div class="donut-center" id="donutCenter">26,29 jt<small>Total anggaran</small></div></div><div class="budget-donut-hint">Ketuk chart untuk melihat rincian</div></div><div class="legend" id="budgetLegend"></div></div><div class="chart-explain" id="budgetExplain"></div></div>
  <div class="overview-right">
@@ -1227,6 +1227,8 @@ document.addEventListener('click',event=>{
  const page=b.dataset.page;
  const titles={overview:'Ringkasan Keuangan',needs:'Kebutuhan Acara',groceries:'Rincian Groceries',families:'Rincian Per Keluarga',transactions:'Riwayat Transaksi',advances:'Talangan Keluarga',rundown:'Rundown Kegiatan'};
  const target=document.getElementById(page);
+ const countdown=document.getElementById('gatheringCountdown');
+ if(countdown)countdown.hidden=page!=='overview';
  if(!target)return;
  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));
  document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x===target));
