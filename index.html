@@ -1303,7 +1303,7 @@ h1{letter-spacing:-.55px}
     text-align: right;
   }
 }
-</style></head><body><div class="shell">
+\n/* Grouped family reconciliation header: centered merged Kebutuhan over two components */\n.family-recon-table th.need-group,.family-recon-table th.need-subhead{text-align:center!important;vertical-align:middle}.family-recon-table th.need-group{background:#e8eef5;color:#142b49;font-weight:850;border-bottom:1px solid #d7e0e9}.family-recon-table th.need-subhead{background:#f3f6fa;color:#52677f}\n</style></head><body><div class="shell">
 <aside><div class="brand"><div class="logo">⌁</div><div><b>FAMILY GATHERING MALANG 2027</b><small>Dashboard Transaksi Keuangan</small></div></div>
 <nav>
 <button class="active" data-page="overview"><span class="ico">▦</span>Ringkasan</button>
@@ -1530,19 +1530,23 @@ const personalSharedPaidFor=(person)=>{
 const familyPositionRows=D.families.map(f=>{
  const contribution=(D.transactions||[]).filter(t=>t.type==='Pemasukan'&&t.status!=='Dibatalkan'&&t.category==='Kontribusi keluarga'&&t.allocation===f.name).reduce((v,t)=>v+(+t.in||0),0);
  const personal=personalSharedPaidFor(f.name);
- const need=+f.need||0;
- return {family:f.name,contribution,need,personal,position:contribution+personal-need};
+ const sharedNeed=sharedPer;
+ const bromoNeed=f.bromo?bromoPer:0;
+ const need=sharedNeed+bromoNeed;
+ return {family:f.name,contribution,sharedNeed,bromoNeed,need,personal,position:contribution+personal-need};
 });
 const totalFamilyIncome=familyPositionRows.reduce((v,x)=>v+x.contribution,0);
-const totalFamilyNeed=familyPositionRows.reduce((v,x)=>v+x.need,0);
+const totalSharedNeed=familyPositionRows.reduce((v,x)=>v+x.sharedNeed,0);
+const totalBromoNeed=familyPositionRows.reduce((v,x)=>v+x.bromoNeed,0);
+const totalFamilyNeed=totalSharedNeed+totalBromoNeed;
 const totalPersonal=familyPositionRows.reduce((v,x)=>v+x.personal,0);
 const totalFamilyPosition=familyPositionRows.reduce((v,x)=>v+x.position,0);
-document.getElementById('familyContributionReconciliation').innerHTML=table(
- ['Keluarga','Kontribusi masuk escrow','Kebutuhan keluarga','Bayar pribadi kebutuhan bersama','Posisi berjalan'],
- familyPositionRows.map(x=>'<tr><td><b>'+x.family+'</b></td><td class="num">'+rupiah(x.contribution)+'</td><td class="num">'+rupiah(x.need)+'</td><td class="num">'+rupiah(x.personal)+'</td><td class="num"><b>'+familyDifferenceLabel(x.position)+'</b></td></tr>'),
- ['TOTAL',rupiah(totalFamilyIncome),rupiah(totalFamilyNeed),rupiah(totalPersonal),familyDifferenceLabel(totalFamilyPosition)],
- ['left','right','right','right','right']
-);
+document.getElementById('familyContributionReconciliation').innerHTML=`<div class="table-wrap"><table class="family-recon-table"><thead><tr>
+ <th rowspan="2">Keluarga</th><th rowspan="2" class="num">Kontribusi masuk escrow</th><th colspan="2" class="need-group">Kebutuhan</th><th rowspan="2" class="num">Bayar pribadi kebutuhan bersama</th><th rowspan="2" class="num">Posisi berjalan</th>
+ </tr><tr><th class="num need-subhead">Bersama (6)</th><th class="num need-subhead">Bromo (4)</th></tr></thead><tbody>
+ ${familyPositionRows.map(x=>'<tr><td><b>'+x.family+'</b></td><td class="num">'+rupiah(x.contribution)+'</td><td class="num">'+rupiah(x.sharedNeed)+'</td><td class="num">'+rupiah(x.bromoNeed)+'</td><td class="num">'+rupiah(x.personal)+'</td><td class="num"><b>'+familyDifferenceLabel(x.position)+'</b></td></tr>').join('')}
+ <tr class="total"><td>TOTAL</td><td class="num">${rupiah(totalFamilyIncome)}</td><td class="num">${rupiah(totalSharedNeed)}</td><td class="num">${rupiah(totalBromoNeed)}</td><td class="num">${rupiah(totalPersonal)}</td><td class="num">${familyDifferenceLabel(totalFamilyPosition)}</td></tr>
+ </tbody></table></div>`;
 let gRows=D.groceries.map(x=>{const a=+x.actual||0,p=+x.paid||0;return `<tr><td>${x.name}</td><td class="num">${x.qty}</td><td class="num">${rupiah(x.budget)}</td><td class="num">${a?rupiah(a):'–'}</td><td class="num">${a?rupiah(p):'–'}</td><td class="num">${a?rupiah(Math.max(0,a-p)):'–'}</td><td class="num">${rupiah(Math.max(0,x.budget-a))}</td><td>${x.pic}</td></tr>`});
 document.getElementById('groceryTable').innerHTML=table(['Barang','Qty rencana','Anggaran','Harga aktual','Dibayar','Belum dibayar','Sisa anggaran','PIC'],gRows,['TOTAL','',rupiah(sum(D.groceries,'budget')),rupiah(sum(D.groceries,'actual')),rupiah(sum(D.groceries,'paid')),rupiah(Math.max(0,groceryActual-groceryPaid)),rupiah(sum(D.groceries,'budget')-groceryActual),''],['left','right','right','right','right','right','right','left']);
 const parseLedgerDate=v=>{if(!v)return 0;const p=String(v).split(' ');return p.length===3?new Date(p[1]+' '+p[0]+' '+p[2]).getTime():new Date(v).getTime()||0};
