@@ -386,7 +386,7 @@ h1{letter-spacing:-.55px}
 .family-card-metrics small{display:block;color:#77869a;font-size:10px;line-height:1.3;min-height:26px}
 .family-card-metrics b{display:block;color:#1a3554;font-size:clamp(12px,1.2vw,15px);font-weight:850;line-height:1.35;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .family-card-metrics .family-income{color:#25805a}
-.family-card-metrics .family-topup b{color:#c56a1c}
+.family-card-metrics .family-topup b{color:#c43d43}.family-card-metrics .family-topup .money-in{color:#23845b}.family-card-metrics .family-topup .money-out{color:#c43d43}
 .family-progress{display:flex;align-items:center;gap:9px;padding:2px 13px 10px}
 .family-progress>span{display:block;height:6px;flex:1;background:#e8edf3;border-radius:10px;overflow:hidden}
 .family-progress i{display:block;height:100%;background:linear-gradient(90deg,#e98228,#f3b36f);border-radius:10px}
@@ -1069,32 +1069,34 @@ let expenseHTML=table(['Kebutuhan','Anggaran','Biaya aktual / tagihan','Dibayar'
 document.getElementById('needsTable').innerHTML=expenseHTML;
 const nextFundingNeed=vendorDue+Math.max(0,plannedUnspent);
 document.getElementById('needsFundingSummary').innerHTML=`<div class="needs-funding-head"><div><strong>Ringkasan kebutuhan dana berikutnya</strong><small>Gabungan kewajiban yang sudah ada dan rencana belanja yang belum terealisasi</small></div><b>${rupiah(nextFundingNeed)}</b></div><div class="needs-funding-parts"><div><span>Tagihan vendor belum dibayar</span><b>${rupiah(vendorDue)}</b><small>Sudah menjadi kewajiban pembayaran</small></div><div><span>Rencana belanja tersisa</span><b>${rupiah(Math.max(0,plannedUnspent))}</b><small>Rencana; belum menjadi utang</small></div></div><p>Angka gabungan ini adalah proyeksi kebutuhan dana, bukan seluruhnya tagihan yang jatuh tempo.</p>`;
-function famRows(){return D.families.map(f=>`<tr><td>${f.name}</td><td class="num">${rupiah(f.income)}</td><td class="num">${rupiah(f.need)}</td><td class="num">${rupiah(f.topup)}</td></tr>`)}
-let famTotal=['TOTAL',rupiah(sum(D.families,'income')),rupiah(sum(D.families,'need')),rupiah(sum(D.families,'topup'))];
-let famHTML=table(['Keluarga','Pemasukan','Kebutuhan','Estimasi top-up'],famRows(),famTotal,['left','right','right','right']);
+function familyDifference(f){return (+f.income||0)-(+f.need||0)}
+function familyDifferenceLabel(value){return value<0?`<span class="money-out">(${rupiah(Math.abs(value))})</span>`:`<span class="money-in">+${rupiah(value)}</span>`}
+function famRows(){return D.families.map(f=>`<tr><td>${f.name}</td><td class="num">${rupiah(f.income)}</td><td class="num">${rupiah(f.need)}</td><td class="num">${familyDifferenceLabel(familyDifference(f))}</td></tr>`)}
+let famTotal=['TOTAL',rupiah(sum(D.families,'income')),rupiah(sum(D.families,'need')),familyDifferenceLabel(D.families.reduce((a,f)=>a+familyDifference(f),0))];
+let famHTML=table(['Keluarga','Pemasukan','Kebutuhan','Selisih kebutuhan'],famRows(),famTotal,['left','right','right','right']);
 document.getElementById('overviewFamilies').innerHTML=famHTML;const familyTableHost=document.getElementById('familyTable');if(familyTableHost)familyTableHost.innerHTML=famHTML;
 const sharedItems=D.expenses.filter(x=>x.scope==='6 keluarga');
 const bromoItems=D.expenses.filter(x=>x.scope==='4 keluarga Bromo');
 const sharedBudget=sum(sharedItems,'budget'), bromoBudget=sum(bromoItems,'budget');
 const sharedPer=sharedBudget/6, bromoPer=bromoBudget/4;
-const totalFamilyIncome=sum(D.families,'income'), totalFamilyNeed=sum(D.families,'need'), totalFamilyTopup=sum(D.families,'topup');
-const familyCompareRows=D.families.map(f=>{const sharedAlloc=Math.round(sharedPer),bromoAlloc=f.bromo?Math.round(bromoPer):0;return `<tr><td><b>${f.name}</b></td><td>${f.bromo?'Peserta Bromo':'Tidak ikut'}</td><td class="num">${rupiah(f.income)}</td><td class="num">${rupiah(sharedAlloc)}</td><td class="num">${rupiah(bromoAlloc)}</td><td class="num"><b>${rupiah(f.need)}</b></td><td class="num">${rupiah(Math.max(0,f.topup))}</td></tr>`});document.getElementById('familyComparisonTable').innerHTML=table(['Keluarga','Bromo','Kontribusi masuk','Biaya bersama','Alokasi Bromo','Estimasi kebutuhan','Estimasi top-up'],familyCompareRows,['TOTAL','',rupiah(totalFamilyIncome),rupiah(Math.round(sharedPer*6)),rupiah(Math.round(bromoPer*4)),rupiah(totalFamilyNeed),rupiah(totalFamilyTopup)],['left','left','right','right','right','right','right']);
+const totalFamilyIncome=sum(D.families,'income'), totalFamilyNeed=sum(D.families,'need'), totalFamilyDifference=D.families.reduce((a,f)=>a+familyDifference(f),0);
+const familyCompareRows=D.families.map(f=>{const sharedAlloc=Math.round(sharedPer),bromoAlloc=f.bromo?Math.round(bromoPer):0;return `<tr><td><b>${f.name}</b></td><td>${f.bromo?'Peserta Bromo':'Tidak ikut'}</td><td class="num">${rupiah(f.income)}</td><td class="num">${rupiah(sharedAlloc)}</td><td class="num">${rupiah(bromoAlloc)}</td><td class="num"><b>${rupiah(f.need)}</b></td><td class="num">${familyDifferenceLabel(familyDifference(f))}</td></tr>`});document.getElementById('familyComparisonTable').innerHTML=table(['Keluarga','Bromo','Kontribusi masuk','Biaya bersama','Alokasi Bromo','Estimasi kebutuhan','Selisih kebutuhan'],familyCompareRows,['TOTAL','',rupiah(totalFamilyIncome),rupiah(Math.round(sharedPer*6)),rupiah(Math.round(bromoPer*4)),rupiah(totalFamilyNeed),familyDifferenceLabel(totalFamilyDifference)],['left','left','right','right','right','right','right']);
 document.getElementById('familyOverview').innerHTML=`
  <div class="family-stat"><span>Jumlah keluarga</span><b>6</b><small>Seluruh peserta gathering</small></div>
  <div class="family-stat"><span>Total kontribusi</span><b>${short(totalFamilyIncome)}</b><small>Sudah masuk ke escrow</small></div>
  <div class="family-stat"><span>Estimasi kebutuhan</span><b>${short(totalFamilyNeed)}</b><small>Proyeksi saat ini</small></div>
- <div class="family-stat family-stat-accent"><span>Total estimasi top-up</span><b>${short(totalFamilyTopup)}</b><small>Belum merupakan tagihan final</small></div>`;
+ <div class="family-stat family-stat-accent"><span>Selisih kebutuhan total</span><b>${familyDifferenceLabel(totalFamilyDifference)}</b><small>Negatif: masih kurang · Positif: lebih dari kebutuhan</small></div>`;
 document.getElementById('familyCostBasis').innerHTML=`
  <div class="family-cost-item"><span>Biaya bersama · dibagi 6 keluarga</span><b>${rupiah(sharedBudget)}</b><small>Bagian per keluarga: ${rupiah(sharedPer)}</small></div>
  <div class="family-cost-item bromo"><span>Biaya Bromo · dibagi 4 peserta</span><b>${rupiah(bromoBudget)}</b><small>Bagian per peserta: ${rupiah(bromoPer)}</small></div>`;
-document.getElementById('familyCards').innerHTML=D.families.map((f,i)=>{const shared=Math.round(sharedPer), bromo=f.bromo?Math.round(bromoPer):0;const pct=f.need>0?Math.min(100,Math.round(f.income/f.need*100)):0;const topup=Math.max(0,f.topup);return `
+document.getElementById('familyCards').innerHTML=D.families.map((f,i)=>{const shared=Math.round(sharedPer), bromo=f.bromo?Math.round(bromoPer):0;const pct=f.need>0?Math.min(100,Math.round(f.income/f.need*100)):0;const difference=familyDifference(f);return `
  <article class="family-card">
   <button class="family-toggle" type="button" aria-expanded="false" aria-controls="family-detail-${i}">
    <span class="family-card-top"><span class="family-avatar">${f.name.split(' ').map(x=>x[0]).join('').slice(0,2)}</span><span class="family-identity"><b>${f.name}</b><small>${f.bromo?'Peserta Bromo':'Tidak ikut Bromo'}</small></span><span class="family-badge ${f.bromo?'bromo-badge':'shared-badge'}">${f.bromo?'BROMO':'BERSAMA'}</span><span class="family-chevron">⌄</span></span>
    <span class="family-card-metrics">
     <span><small>Kontribusi masuk</small><b class="family-income">${rupiah(f.income)}</b></span>
     <span><small>Estimasi kebutuhan</small><b>${rupiah(f.need)}</b></span>
-    <span class="family-topup"><small>Estimasi top-up</small><b>${rupiah(topup)}</b></span>
+    <span class="family-topup"><small>Selisih kebutuhan</small><b>${familyDifferenceLabel(difference)}</b></span>
    </span>
    <span class="family-progress"><span><i style="width:${pct}%"></i></span><small>${pct}% kebutuhan tertutup</small></span>
    <span class="family-tap-hint">Lihat rincian alokasi <span>＋</span></span>
