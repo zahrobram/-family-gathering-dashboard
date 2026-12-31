@@ -942,6 +942,99 @@ h1{letter-spacing:-.55px}
 .countdown-unit span{font-size:9px;letter-spacing:.7px;font-weight:800;color:#bdcddd}
 .countdown-foot{grid-column:1;grid-row:2;font-size:10px;color:#d5e0ea}
 @media(max-width:520px){.gathering-countdown{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);padding:10px 10px;gap:5px 8px;margin-bottom:9px;border-radius:12px}.countdown-eyebrow{font-size:8px;letter-spacing:.7px}.countdown-title{font-size:15px}.countdown-date{font-size:10px}.countdown-icon{font-size:17px;right:7px;top:5px}.countdown-units{gap:4px}.countdown-unit{padding:7px 1px;border-radius:8px}.countdown-unit strong{font-size:clamp(17px,5vw,23px)}.countdown-unit span{font-size:7px;letter-spacing:.2px}.countdown-foot{font-size:9px;line-height:1.3}}
+
+/* Mobile readability pass: scoped to phones/tablets; desktop remains unchanged */
+@media(max-width:700px){
+ body{font-size:15px;line-height:1.55}
+ aside{padding:13px 12px 12px}
+ .brand{gap:10px;padding:0 4px 12px}
+ .logo{width:36px;height:36px;font-size:19px}
+ .brand b{font-size:12px;line-height:1.3}
+ .brand small{font-size:10px}
+ nav{gap:6px;padding-bottom:3px}
+ nav button{font-size:13px;padding:11px 13px;min-height:42px;border-radius:10px}
+ main{padding:20px 14px 38px}
+ .top{align-items:flex-start;gap:8px;margin-bottom:16px}
+ .eyebrow{font-size:10px;letter-spacing:.9px}
+ h1{font-size:25px;line-height:1.2;margin:5px 0}
+ .sub{font-size:13px;line-height:1.45}
+ .gathering-countdown{padding:12px;gap:7px 9px;margin-bottom:12px}
+ .countdown-eyebrow{font-size:9px;letter-spacing:.7px}
+ .countdown-title{font-size:17px;line-height:1.2}
+ .countdown-date{font-size:11px}
+ .countdown-unit{padding:9px 2px}
+ .countdown-unit strong{font-size:clamp(20px,5.6vw,27px)}
+ .countdown-unit span{font-size:8px}
+ .countdown-foot{font-size:10px}
+ .budget-hero{padding:19px 17px;margin:12px 0 13px;gap:12px;border-radius:15px}
+ .budget-label{font-size:12px;letter-spacing:.8px}
+ .budget-value{font-size:clamp(27px,7vw,34px);line-height:1.15;margin:6px 0}
+ .budget-note{font-size:12px;line-height:1.45}
+ .budget-tag{font-size:10px;padding:7px 10px}
+ .cards{gap:10px;margin-bottom:14px}
+ .card{padding:15px 13px;border-radius:13px;min-height:125px}
+ .card .label{font-size:13px;line-height:1.35}
+ .card strong{font-size:clamp(20px,5.4vw,25px);line-height:1.2;margin:9px 0 5px;overflow-wrap:anywhere}
+ .card small{font-size:11px;line-height:1.4}
+ .card.shortfall-card strong{font-size:clamp(20px,5vw,24px)}
+ .card:after{font-size:9px;margin-top:9px}
+ .panel,.exec-panel,.chart-panel{padding:15px;border-radius:13px;margin-bottom:13px}
+ .panel h2,.exec-panel h2,.chart-panel h2{font-size:16px;line-height:1.35;padding:11px 13px;margin:-13px -13px 12px}
+ .hint,.exec-sub,.chart-sub{font-size:12px;line-height:1.45;margin-bottom:11px}
+ #families .family-stat{padding:13px;min-height:82px}
+ #families .family-stat span{font-size:12px}
+ #families .family-stat b{font-size:19px}
+ #families .family-stat small{font-size:11px}
+ #families .family-cost-strip{padding:11px}
+ #families .family-cost-item{padding:13px}
+ #families .family-cost-item span{font-size:12px}
+ #families .family-cost-item b{font-size:19px}
+ #families .family-cost-item small{font-size:11px}
+ .family-card-top{padding:13px 12px;min-height:58px}
+ .family-identity b{font-size:14px}
+ .family-identity small{font-size:11px}
+ .family-badge{font-size:9px;padding:5px 8px}
+ .family-card-metrics{padding:13px 11px 10px;gap:8px}
+ .family-card-metrics small{font-size:10px;min-height:0;line-height:1.35}
+ .family-card-metrics b{font-size:13px;line-height:1.35}
+ .family-progress{padding:5px 11px 12px}
+ .family-progress small{font-size:10px}
+ .family-tap-hint{font-size:11px;padding:10px 11px}
+ .family-detail{padding:12px}
+ .family-detail>div{font-size:12px;padding:7px 0}
+ .advance-stat{padding:13px}
+ .advance-stat span{font-size:12px}
+ .advance-stat b{font-size:19px}
+ .advance-stat small{font-size:11px}
+ #advances .advance-person>button{padding:13px;font-size:13px}
+ #advances .advance-person>button small{font-size:11px}
+ .share-note{padding:12px 13px;font-size:12px;line-height:1.45}
+ .exec-row{font-size:12px;gap:8px;padding:8px 0}
+ .exec-row b{font-size:12px}
+ .exec-kpi{font-size:12px;padding:8px 0}
+ .vendor-line{font-size:12px}
+ .vendor-line small{font-size:11px}
+ .nearest-title{font-size:22px}
+ .nearest-subtitle{font-size:13px}
+ .nearest-time{font-size:19px}
+ th,td{font-size:12px;padding:10px 9px}
+ .rundown-group-head{padding:13px}
+ #rundown .rundown-group-head h3{font-size:15px}
+ #rundown .rundown-group-head p{font-size:11px}
+}
+@media(max-width:390px){
+ main{padding-left:11px;padding-right:11px}
+ .cards{gap:8px}
+ .card{padding:13px 10px;min-height:120px}
+ .card strong{font-size:19px}
+ .gathering-countdown{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);padding:10px 9px}
+ .countdown-title{font-size:15px}
+ .countdown-unit strong{font-size:18px}
+ .countdown-unit span{font-size:7px}
+ .family-card-metrics{gap:6px}
+ .family-card-metrics b{font-size:12px}
+}
+
 </style></head><body><div class="shell">
 <aside><div class="brand"><div class="logo">⌁</div><div><b>FAMILY GATHERING MALANG 2027</b><small>Dashboard Transaksi Keuangan</small></div></div>
 <nav>
