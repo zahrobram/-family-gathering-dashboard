@@ -457,7 +457,7 @@
       "date": "29 Dec 2026",
       "type": "Pemasukan",
       "category": "Kontribusi keluarga",
-      "description": "Tambahan kontribusi Bram",
+      "description": "Top up Bram",
       "allocation": "Bram",
       "in": 2500000,
       "out": 0
@@ -518,7 +518,7 @@
       "date": "31 Dec 2026",
       "type": "Dibatalkan",
       "category": "Kontribusi keluarga",
-      "description": "PEMBATALAN — Tambahan kontribusi Bram Rp750.000",
+      "description": "PEMBATALAN — Top up Bram Rp750.000",
       "allocation": "Bram",
       "in": 0,
       "out": 0,
@@ -535,7 +535,7 @@
       "date": "1 Jan 2027",
       "type": "Pemasukan",
       "category": "Kontribusi keluarga",
-      "description": "Tambahan kontribusi Koh Way",
+      "description": "Top up Koh Way",
       "allocation": "Koh Way",
       "in": 3500000,
       "out": 0
