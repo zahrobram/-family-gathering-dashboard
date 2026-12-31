@@ -1,7 +1,7 @@
 {
-  "income": 22970000,
+  "income": 22220000,
   "cashOut": 8050000,
-  "escrow": 14920000,
+  "escrow": 14170000,
   "budget": 26289000,
   "futureNeed": 19239000,
   "shortfall": 5069000,
@@ -82,7 +82,7 @@
     },
     {
       "name": "Bram",
-      "income": 5250000,
+      "income": 4500000,
       "need": 5210667,
       "bromo": true
     },
@@ -516,12 +516,19 @@
     {
       "id": "TRX-20261231-005",
       "date": "31 Dec 2026",
-      "type": "Pemasukan",
+      "type": "Dibatalkan",
       "category": "Kontribusi keluarga",
-      "description": "Tambahan kontribusi Bram",
+      "description": "PEMBATALAN — Tambahan kontribusi Bram Rp750.000",
       "allocation": "Bram",
-      "in": 750000,
-      "out": 0
+      "in": 0,
+      "out": 0,
+      "correctionHistory": [
+        {
+          "date": "31 Dec 2026",
+          "note": "Transaksi dibatalkan atas instruksi pengguna. Nilai kontribusi Rp750.000 tidak dihitung sebagai pemasukan maupun saldo Bram."
+        }
+      ],
+      "status": "Dibatalkan"
     }
   ],
   "rundown": [
