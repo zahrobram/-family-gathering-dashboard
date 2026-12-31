@@ -1488,13 +1488,15 @@ const parseLedgerDate=v=>{if(!v)return 0;const p=String(v).split(' ');return p.l
 const visibleTransactions=(D.transactions||[]).filter(t=>t.type!=='Dibatalkan'&&t.status!=='Dibatalkan').sort((a,b)=>parseLedgerDate(a.date)-parseLedgerDate(b.date));
 const personalNotes=(D.advances||[]).filter(a=>a.fundingSource==='personal');
 const reimbursements=(D.reimbursements||[]);
+const reimbursementCashRows=reimbursements.map(r=>({id:'REIMBURSE-'+(r.id||r.advanceId||r.date||'record'),date:r.date||'–',type:'Penggantian talangan',category:'Penggantian talangan',description:'Penggantian talangan '+(r.person||'keluarga')+(r.advanceId?' · '+r.advanceId:''),allocation:r.person||'Keluarga',in:0,out:+r.amount||0,source:'Escrow'}));
+const escrowTransactions=[...visibleTransactions,...reimbursementCashRows].sort((a,b)=>parseLedgerDate(a.date)-parseLedgerDate(b.date));
 const operationalTransfers=visibleTransactions.filter(t=>t.category==='Uang muka operasional');
 const operationalSettlements=(D.operationalAdvanceSettlements||[]);
 const operationalIssued=operationalTransfers.reduce((v,t)=>v+(+t.out||0),0);
 const operationalSpent=operationalSettlements.filter(x=>x.type==='spent').reduce((v,x)=>v+(+x.amount||0),0);
 const operationalReturned=operationalSettlements.filter(x=>x.type==='returned').reduce((v,x)=>v+(+x.amount||0),0);
 const outsideCash=Math.max(0,operationalIssued-operationalSpent-operationalReturned);
-const escrowBalance=visibleTransactions.reduce((v,t)=>v+(+t.in||0)-(+t.out||0),0);
+const escrowBalance=escrowTransactions.reduce((v,t)=>v+(+t.in||0)-(+t.out||0),0);
 const totalCash=escrowBalance+outsideCash;
 const signedCashBalance=value=>value>0?`<span class="money-in">+${rupiah(value)}</span>`:value<0?`<span class="money-out">(${rupiah(Math.abs(value))})</span>`:rupiah(0);
 const buildCashRows=(items,withBalance=true)=>{
@@ -1502,10 +1504,10 @@ const buildCashRows=(items,withBalance=true)=>{
  const rows=items.map(x=>{balance+=(+x.in||0)-(+x.out||0);return `<tr><td>${x.date||'–'}</td><td>${x.type||'–'}</td><td>${x.description||'–'}</td><td>${x.source||'–'}</td><td class="num">${x.in?'<span class="money-in">'+rupiah(x.in)+'</span>':'–'}</td><td class="num">${x.out?'<span class="money-out">'+rupiah(x.out)+'</span>':'–'}</td>${withBalance?'<td class="num"><b>'+signedCashBalance(balance)+'</b></td>':''}</tr>`});
  return {rows,balance};
 };
-const escrowRows=buildCashRows(visibleTransactions);
-document.getElementById('transactionTable').innerHTML=table(['Tanggal','Jenis','Uraian','Sumber','Masuk','Keluar','Saldo escrow'],escrowRows.rows,['TOTAL','','','',`<span class="money-in">${rupiah(sum(visibleTransactions,'in'))}</span>`,`<span class="money-out">${rupiah(sum(visibleTransactions,'out'))}</span>`,signedCashBalance(escrowBalance)],['left','left','left','left','right','right','right']);
+const escrowRows=buildCashRows(escrowTransactions);
+document.getElementById('transactionTable').innerHTML=table(['Tanggal','Jenis','Uraian','Sumber','Masuk','Keluar','Saldo escrow'],escrowRows.rows,['TOTAL','','','',`<span class="money-in">${rupiah(sum(escrowTransactions,'in'))}</span>`,`<span class="money-out">${rupiah(sum(escrowTransactions,'out'))}</span>`,signedCashBalance(escrowBalance)],['left','left','left','left','right','right','right']);
 const allActivity=[
- ...visibleTransactions.map(t=>({...t,source:'Escrow'})),
+ ...escrowTransactions.map(t=>({...t,source:'Escrow'})),
  ...operationalTransfers.map(t=>({date:t.date,type:'Penerimaan uang muka operasional',description:t.description,source:'Kas di luar escrow · '+(t.allocation||'PIC operasional'),in:+t.out||0,out:0})),
  ...operationalSettlements.map(x=>({date:x.date,type:x.type==='returned'?'Pengembalian uang muka':'Realisasi biaya uang muka',description:x.note||'Pertanggungjawaban uang muka operasional',source:x.holder||'PIC operasional',in:0,out:(x.type==='spent'||x.type==='returned')?(+x.amount||0):0}))
 ].sort((a,b)=>parseLedgerDate(a.date)-parseLedgerDate(b.date));
