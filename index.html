@@ -1303,7 +1303,16 @@ h1{letter-spacing:-.55px}
     text-align: right;
   }
 }
-\n/* Grouped family reconciliation header: centered merged Kebutuhan over two components */\n.family-recon-table th.need-group,.family-recon-table th.need-subhead{text-align:center!important;vertical-align:middle}.family-recon-table th.need-group{background:#e8eef5;color:#142b49;font-weight:850;border-bottom:1px solid #d7e0e9}.family-recon-table th.need-subhead{background:#f3f6fa;color:#52677f}\n</style></head><body><div class="shell">
+\n/* Grouped family reconciliation header: centered merged Kebutuhan over two components */\n.family-recon-table th.need-group,.family-recon-table th.need-subhead{text-align:center!important;vertical-align:middle}.family-recon-table th.need-group{background:#e8eef5;color:#142b49;font-weight:850;border-bottom:1px solid #d7e0e9}.family-recon-table th.need-subhead{background:#f3f6fa;color:#52677f}\n
+/* Family reconciliation: consistent, centered two-level header */
+.family-recon-table{border-collapse:separate;border-spacing:0;min-width:760px;width:100%}
+.family-recon-table thead th{ text-align:center!important; vertical-align:middle; white-space:normal; line-height:1.3; padding:12px 10px; }
+.family-recon-table thead th[rowspan="2"]{background:#e8eef5;color:#142b49;font-weight:800}
+.family-recon-table thead th.need-group{background:#dce6f0;color:#142b49;font-size:13px;font-weight:850;border-bottom:1px solid #cbd7e3}
+.family-recon-table thead th.need-subhead{background:#f3f6fa;color:#52677f;font-size:12px;font-weight:750}
+.family-recon-table thead th.num{ text-align:center!important }
+.family-recon-table tbody td.num{ text-align:right }
+</style></head><body><div class="shell">
 <aside><div class="brand"><div class="logo">⌁</div><div><b>FAMILY GATHERING MALANG 2027</b><small>Dashboard Transaksi Keuangan</small></div></div>
 <nav>
 <button class="active" data-page="overview"><span class="ico">▦</span>Ringkasan</button>
@@ -1542,7 +1551,7 @@ const totalFamilyNeed=totalSharedNeed+totalBromoNeed;
 const totalPersonal=familyPositionRows.reduce((v,x)=>v+x.personal,0);
 const totalFamilyPosition=familyPositionRows.reduce((v,x)=>v+x.position,0);
 document.getElementById('familyContributionReconciliation').innerHTML=`<div class="table-wrap"><table class="family-recon-table"><thead><tr>
- <th rowspan="2">Keluarga</th><th rowspan="2" class="num">Kontribusi masuk escrow</th><th colspan="2" class="need-group">Kebutuhan</th><th rowspan="2" class="num">Bayar pribadi kebutuhan bersama</th><th rowspan="2" class="num">Posisi berjalan</th>
+ <th rowspan="2">Keluarga</th><th rowspan="2" class="num">Kontribusi masuk escrow</th><th colspan="2" class="need-group">Kebutuhan</th><th rowspan="2" class="num">Talangan pribadi</th><th rowspan="2" class="num">Posisi berjalan</th>
  </tr><tr><th class="num need-subhead">Bersama (6)</th><th class="num need-subhead">Bromo (4)</th></tr></thead><tbody>
  ${familyPositionRows.map(x=>'<tr><td><b>'+x.family+'</b></td><td class="num">'+rupiah(x.contribution)+'</td><td class="num">'+rupiah(x.sharedNeed)+'</td><td class="num">'+rupiah(x.bromoNeed)+'</td><td class="num">'+rupiah(x.personal)+'</td><td class="num"><b>'+familyDifferenceLabel(x.position)+'</b></td></tr>').join('')}
  <tr class="total"><td>TOTAL</td><td class="num">${rupiah(totalFamilyIncome)}</td><td class="num">${rupiah(totalSharedNeed)}</td><td class="num">${rupiah(totalBromoNeed)}</td><td class="num">${rupiah(totalPersonal)}</td><td class="num">${familyDifferenceLabel(totalFamilyPosition)}</td></tr>
