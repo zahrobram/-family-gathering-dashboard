@@ -1,10 +1,10 @@
 {
   "income": 22220000,
-  "cashOut": 7050000,
-  "escrow": 15170000,
+  "cashOut": 8050000,
+  "escrow": 14170000,
   "budget": 26289000,
   "futureNeed": 19239000,
-  "shortfall": 4069000,
+  "shortfall": 5069000,
   "expenses": [
     {
       "name": "Villa Royal Pinus",
@@ -501,6 +501,17 @@
       "allocation": "Rendra",
       "in": 3500000,
       "out": 0
+    },
+    {
+      "id": "TRX-20261231-004",
+      "date": "31 Dec 2026",
+      "type": "Pengeluaran",
+      "category": "Uang muka operasional",
+      "description": "DP operasional dan belanja bahan melalui Johan",
+      "allocation": "Kebutuhan bersama 6 keluarga",
+      "in": 0,
+      "out": 1000000,
+      "note": "Uang muka escrow kepada Johan; menunggu nota dan pertanggungjawaban belanja. Belum dicatat sebagai realisasi groceries."
     }
   ],
   "rundown": [
@@ -683,5 +694,5 @@
   "advances": [],
   "reimbursements": [],
   "groceryReceipts": [],
-  "updatedAt": "2026-12-31T09:40:00+07:00"
+  "updatedAt": "2026-12-31T09:47:00+07:00"
 }
