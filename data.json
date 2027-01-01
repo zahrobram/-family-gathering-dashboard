@@ -37,10 +37,10 @@
       "name": "Groceries",
       "scope": "6 keluarga",
       "budget": 3739000,
-      "bill": 0,
-      "paid": 0,
-      "remaining": 3739000,
-      "detail": "26 item; belum ada realisasi pembelian"
+      "bill": 701405,
+      "paid": 701405,
+      "remaining": 0,
+      "detail": "Realisasi sementara: nota Johan Rp662.405 untuk item dalam daftar + Kopi Liong dibeli Bram Rp39.000 secara pribadi. Pembelian di luar 26 item dicatat terpisah."
     },
     {
       "name": "Merchandise anak-anak",
@@ -146,9 +146,9 @@
       "unit": 50000,
       "budget": 250000,
       "pic": "Beli di Lokasi",
-      "actualQty": 0,
-      "actual": 0,
-      "paid": 0
+      "actualQty": 5,
+      "actual": 231900,
+      "paid": 231900
     },
     {
       "name": "Daging Slice (250 gr)",
@@ -166,9 +166,9 @@
       "unit": 3000,
       "budget": 300000,
       "pic": "Johan",
-      "actualQty": 0,
-      "actual": 0,
-      "paid": 0
+      "actualQty": 100,
+      "actual": 130440,
+      "paid": 130440
     },
     {
       "name": "Roti Tawar (pcs) + Mesis + Margarin",
@@ -186,9 +186,10 @@
       "unit": 150000,
       "budget": 150000,
       "pic": "Beli di Lokasi",
-      "actualQty": 0,
-      "actual": 0,
-      "paid": 0
+      "actualQty": 1,
+      "actual": 3020,
+      "paid": 3020,
+      "note": "Nota: 1 pcs Ultra Milk 125 ml; tidak setara 1 dus rencana."
     },
     {
       "name": "Tahu (box)",
@@ -246,9 +247,9 @@
       "unit": 50000,
       "budget": 50000,
       "pic": "Johan",
-      "actualQty": 0,
-      "actual": 0,
-      "paid": 0
+      "actualQty": 2,
+      "actual": 30765,
+      "paid": 30765
     },
     {
       "name": "Kaldu Jamur",
@@ -256,9 +257,9 @@
       "unit": 50000,
       "budget": 50000,
       "pic": "Johan",
-      "actualQty": 0,
-      "actual": 0,
-      "paid": 0
+      "actualQty": 4,
+      "actual": 27300,
+      "paid": 27300
     },
     {
       "name": "Tusukan Sate",
@@ -266,9 +267,9 @@
       "unit": 50000,
       "budget": 50000,
       "pic": "Johan",
-      "actualQty": 0,
-      "actual": 0,
-      "paid": 0
+      "actualQty": 2,
+      "actual": 20000,
+      "paid": 20000
     },
     {
       "name": "Bumbu Lainnya",
@@ -306,9 +307,9 @@
       "unit": 55000,
       "budget": 110000,
       "pic": "Beli di Lokasi",
-      "actualQty": 0,
-      "actual": 0,
-      "paid": 0
+      "actualQty": 2,
+      "actual": 98480,
+      "paid": 98480
     },
     {
       "name": "Kopi Liong Hitam Tanpa Gula",
@@ -316,9 +317,10 @@
       "unit": 18000,
       "budget": 54000,
       "pic": "Bram",
-      "actualQty": 0,
-      "actual": 0,
-      "paid": 0
+      "actualQty": 30,
+      "actual": 39000,
+      "paid": 39000,
+      "note": "1 bungkus besar isi 30 sachet; dibeli Bram dengan dana pribadi."
     },
     {
       "name": "Gula Sachet",
@@ -346,9 +348,9 @@
       "unit": 4000,
       "budget": 160000,
       "pic": "Beli di Lokasi",
-      "actualQty": 0,
-      "actual": 0,
-      "paid": 0
+      "actualQty": 40,
+      "actual": 120500,
+      "paid": 120500
     },
     {
       "name": "Air Mineral (Le Minerale)",
@@ -718,9 +720,139 @@
       "Foto bersama keluarga dan menyerahkan kunci kepada pengelola villa."
     ]
   ],
-  "advances": [],
+  "advances": [
+    {
+      "id": "ADV-20270101-001",
+      "date": "1 Jan 2027",
+      "person": "Bram",
+      "fundingSource": "personal",
+      "amount": 39000,
+      "description": "Kopi Liong Hitam Tanpa Gula — 1 bungkus besar isi 30 sachet",
+      "items": [
+        {
+          "name": "Kopi Liong Hitam Tanpa Gula",
+          "qty": 30,
+          "unitPrice": 1300,
+          "subtotal": 39000
+        }
+      ]
+    }
+  ],
   "reimbursements": [],
-  "groceryReceipts": [],
-  "updatedAt": "2027-01-01T05:43:00+07:00",
-  "operationalAdvanceSettlements": []
+  "groceryReceipts": [
+    {
+      "id": "GR-20270101-001",
+      "date": "1 Jan 2027",
+      "vendor": "Bengawan Retail Mandiri",
+      "payer": "Johan",
+      "total": 894300,
+      "category": "Groceries",
+      "proofType": "Nota Vendor",
+      "note": "Belanja dibebankan sementara pada DP operasional Johan Rp1.000.000. Total baris item terbaca Rp894.980, berbeda Rp680 dari total nota Rp894.300; menunggu verifikasi nota. Item yang belum teridentifikasi terhadap 26 item masuk pembelian di luar daftar.",
+      "items": [
+        {
+          "name": "Nugget Kanzler",
+          "qty": 5,
+          "unitPrice": 46380,
+          "subtotal": 231900,
+          "withinBudget": true
+        },
+        {
+          "name": "Bakso (Sumber Selera)",
+          "qty": 100,
+          "unitPrice": 1304.4,
+          "subtotal": 130440,
+          "withinBudget": true
+        },
+        {
+          "name": "Susu UHT Ultra Milk 125 ml",
+          "qty": 1,
+          "unitPrice": 3020,
+          "subtotal": 3020,
+          "withinBudget": true
+        },
+        {
+          "name": "Saos Belibis (2 item)",
+          "qty": 2,
+          "unitPrice": 15382.5,
+          "subtotal": 30765,
+          "withinBudget": true
+        },
+        {
+          "name": "Totole Kaldu Jamur",
+          "qty": 4,
+          "unitPrice": 6825,
+          "subtotal": 27300,
+          "withinBudget": true
+        },
+        {
+          "name": "Tusukan sate",
+          "qty": 2,
+          "unitPrice": 10000,
+          "subtotal": 20000,
+          "withinBudget": true
+        },
+        {
+          "name": "Kentang FF Shoestring",
+          "qty": 2,
+          "unitPrice": 49240,
+          "subtotal": 98480,
+          "withinBudget": true
+        },
+        {
+          "name": "Indomie campur (goreng 20, ayam 10, soto 10)",
+          "qty": 40,
+          "unitPrice": 3012.5,
+          "subtotal": 120500,
+          "withinBudget": true
+        },
+        {
+          "name": "P36 Sumpit Pack",
+          "qty": 1,
+          "unitPrice": 11500,
+          "subtotal": 11500,
+          "withinBudget": false
+        },
+        {
+          "name": "W22520 BGS KTG",
+          "qty": 1,
+          "unitPrice": 24500,
+          "subtotal": 24500,
+          "withinBudget": false
+        },
+        {
+          "name": "Ikan DRG MAS MG",
+          "qty": 2,
+          "unitPrice": 27365,
+          "subtotal": 54730,
+          "withinBudget": false
+        },
+        {
+          "name": "BDR SCM SCH 40/",
+          "qty": 3,
+          "unitPrice": 8435,
+          "subtotal": 25305,
+          "withinBudget": false
+        },
+        {
+          "name": "Cedea suki (Chikuwa, Fish Roll, Dumpling)",
+          "qty": 4,
+          "unitPrice": 29135,
+          "subtotal": 116540,
+          "withinBudget": false
+        }
+      ]
+    }
+  ],
+  "updatedAt": "2027-01-02T00:00:00+07:00",
+  "operationalAdvanceSettlements": [
+    {
+      "id": "SET-20270101-001",
+      "date": "1 Jan 2027",
+      "type": "spent",
+      "amount": 894300,
+      "holder": "Johan",
+      "note": "Pertanggungjawaban sementara DP operasional Johan untuk nota Bengawan Retail Mandiri GR-20270101-001; termasuk item dalam daftar dan pembelian di luar daftar."
+    }
+  ]
 }
