@@ -1405,6 +1405,31 @@ function startGatheringCountdown(){
 }
 function renderDashboard(){
  startGatheringCountdown();
+ // Render the family obligation KPI first, so a later optional widget cannot leave the headline amount blank.
+ try {
+  const families=D.families||[], expenses=D.expenses||[], advances=D.advances||[], reimbursements=D.reimbursements||[];
+  const sharedTotal=expenses.filter(x=>x.scope==='6 keluarga').reduce((v,x)=>v+(+x.budget||0),0);
+  const bromoTotal=expenses.filter(x=>x.scope==='4 keluarga Bromo').reduce((v,x)=>v+(+x.budget||0),0);
+  const sharedPerFamily=sharedTotal/Math.max(1,families.length);
+  const bromoCount=Math.max(1,families.filter(x=>x.bromo).length);
+  const outstandingPersonalFor=person=>advances.filter(a=>a.fundingSource==='personal'&&['6 keluarga','4 keluarga Bromo'].includes(a.allocationScope)).reduce((total,a)=>{
+   const allocations=a.allocations||[];
+   const paid=allocations.length?allocations.filter(x=>x.person===person).reduce((v,x)=>v+(+x.amount||0),0):(a.person===person?(+a.amount||0):0);
+   const repaid=reimbursements.filter(r=>r.advanceId===a.id&&r.person===person).reduce((v,r)=>v+(+r.amount||0),0);
+   return total+Math.max(0,paid-repaid);
+  },0);
+  const positions=families.map(f=>{
+   const contribution=(D.transactions||[]).filter(t=>t.type==='Pemasukan'&&t.status!=='Dibatalkan'&&t.category==='Kontribusi keluarga'&&t.allocation===f.name).reduce((v,t)=>v+(+t.in||0),0);
+   const need=sharedPerFamily+(f.bromo?bromoTotal/bromoCount:0);
+   return {contribution,personal:outstandingPersonalFor(f.name),need};
+  });
+  const net=positions.reduce((v,x)=>v+x.contribution+x.personal-x.need,0);
+  const shortfall=Math.max(0,-net),surplus=Math.max(0,net);
+  const card=document.getElementById('contributionCard'),value=document.getElementById('shortfall'),label=document.getElementById('contributionLabel');
+  if(label)label.textContent=shortfall?'Sisa kewajiban kontribusi keluarga':surplus?'Posisi lebih bayar keluarga':'Kontribusi keluarga terpenuhi';
+  if(value){value.textContent=new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(shortfall||surplus);value.classList.toggle('money-out',shortfall>0);value.classList.toggle('money-in',surplus>0);}
+  if(card){card.classList.toggle('is-negative',shortfall>0);card.classList.toggle('is-positive',surplus>0);card.classList.toggle('is-neutral',net===0);}
+ } catch(kpiError) { console.error('Family obligation KPI render failed:',kpiError); }
  const updatedAt=D.updatedAt?new Date(D.updatedAt):null;
  const updatedLabel=updatedAt&&!Number.isNaN(updatedAt.getTime())?new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Jakarta',day:'2-digit',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(updatedAt)+' WIB':'Belum tersedia';
  const updatedNode=document.getElementById('ledgerUpdatedAt');if(updatedNode)updatedNode.textContent='Diperbarui: '+updatedLabel;
