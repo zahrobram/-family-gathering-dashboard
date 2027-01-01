@@ -1572,7 +1572,7 @@ const operationalReturned=operationalSettlements.filter(x=>x.type==='returned').
 const outsideCash=Math.max(0,operationalIssued-operationalSpent-operationalReturned);
 const escrowBalance=escrowTransactions.reduce((v,t)=>v+(+t.in||0)-(+t.out||0),0);
 const totalCash=escrowBalance+outsideCash;
-const signedCashBalance=value=>value>0?`<span class="money-in">+${rupiah(value)}</span>`:value<0?`<span class="money-out">(${rupiah(Math.abs(value))})</span>`:rupiah(0);
+const signedCashBalance=value=>value>0?`<span class="money-in">${rupiah(value)}</span>`:value<0?`<span class="money-out">(${rupiah(Math.abs(value))})</span>`:rupiah(0);
 const buildCashRows=(items,withBalance=true)=>{
  let balance=0;
  const rows=items.map(x=>{balance+=(+x.in||0)-(+x.out||0);return `<tr><td>${x.date||'–'}</td><td>${x.type||'–'}</td><td>${x.description||'–'}</td><td>${x.source||'–'}</td><td class="num">${x.in?'<span class="money-in">'+rupiah(x.in)+'</span>':'–'}</td><td class="num">${x.out?'<span class="money-out">'+rupiah(x.out)+'</span>':'–'}</td>${withBalance?'<td class="num"><b>'+signedCashBalance(balance)+'</b></td>':''}</tr>`});
