@@ -1345,7 +1345,7 @@ h1{letter-spacing:-.55px}
 <div class="card income-card"><div class="label">Total pemasukan</div><strong id="income"></strong><small>Kontribusi 6 keluarga</small></div>
 <div class="card expense-card"><div class="label">Pengeluaran kas</div><strong id="out"></strong><small>Pembayaran aktual</small></div>
 <div class="card balance-card"><div class="label">Saldo escrow</div><strong id="escrow"></strong><small>Kas tersedia</small></div>
-<div class="card shortfall-card" id="contributionCard"><div class="label">Kontribusi Keluarga</div><strong id="shortfall"></strong><small>Realisasi pemasukan − anggaran belanja</small></div>
+<div class="card shortfall-card" id="contributionCard"><div class="label" id="contributionLabel">Sisa kewajiban kontribusi keluarga</div><strong id="shortfall"></strong><small id="contributionNote">Setelah memperhitungkan kontribusi escrow dan talangan pribadi</small></div>
 </div>
 <section class="section active" id="overview">
 <div class="share-note"><span><b>Dashboard keluarga</b><br>Data diperbarui: 31 Desember 2026</span><span>Mode baca · Tanpa login</span></div>
@@ -1354,7 +1354,7 @@ h1{letter-spacing:-.55px}
  <div class="overview-right">
   <div class="overview-top-grid">
    <div class="exec-panel cash-position-panel"><h2>Posisi Kas Escrow</h2><div class="exec-sub">Saldo kas saat ini · klik untuk melihat rincian mutasi</div><div id="cashWaterfall"></div><div class="cash-position-note" id="cashPositionNote"></div></div>
-   <div class="exec-panel" id="nextFundingPanel"><h2>Kebutuhan Dana Berikutnya</h2><div class="exec-sub">Kebutuhan yang belum tertutup kas escrow</div><div class="exec-kpi"><span>Tagihan vendor belum dibayar</span><b id="vendorDue"></b></div><div class="exec-kpi"><span>Rencana belanja belum terealisasi</span><b id="plannedUnspent"></b></div><div class="exec-kpi"><b>Total kebutuhan dana berikutnya</b><b id="futureNeedDisplay"></b></div><div class="exec-kpi"><span>Dikurangi saldo escrow</span><b id="escrowDeduction"></b></div><div class="exec-kpi"><b>Estimasi kekurangan kas</b><b id="shortfall2"></b></div><p class="hint">DP operasional Johan Rp1.000.000 masih menunggu nota. Setelah dipertanggungjawabkan, nilai belanja aktual mengurangi rencana belanja tersisa; saldo escrow tidak berubah kecuali ada pengembalian uang.</p></div>
+   
    <div class="exec-panel"><h2>Status tagihan vendor</h2><div class="exec-sub">Progress pembayaran invoice yang sudah diketahui</div><div id="vendorTracker" class="vendor-mini"></div></div>
   </div>
   <div class="overview-lower-grid">
@@ -1423,7 +1423,7 @@ const activeTransactions=(D.transactions||[]).filter(t=>t.type!=='Dibatalkan'&&t
  const initialBromoBudget=(D.expenses||[]).filter(x=>x.scope==='4 keluarga Bromo').reduce((s,x)=>s+(+x.budget||0),0);
  (D.families||[]).forEach(f=>{f.need=initialSharedBudget/Math.max(1,D.families.length)+(f.bromo?initialBromoBudget/Math.max(1,D.families.filter(x=>x.bromo).length):0);});
  const vendorItems=D.expenses.filter(x=>x.bill>0); const groceryBaseActual=(D.groceries||[]).reduce((s,x)=>s+(+x.actual||0),0); const groceryBasePaid=(D.groceries||[]).reduce((s,x)=>s+(+x.paid||0),0); const receiptAdditionalActual=(D.groceryReceipts||[]).reduce((s,r)=>{const matched=(r.items||[]).filter(it=>it.withinBudget!==false).reduce((v,it)=>v+(+it.subtotal||((+it.qty||0)*(+it.unitPrice||0))),0);return s+Math.max(0,(+r.total||0)-matched);},0); const groceryActual=groceryBaseActual+receiptAdditionalActual; const groceryPaid=groceryBasePaid+receiptAdditionalActual; const vendorDue=vendorItems.reduce((s,x)=>s+Math.max(0,(+x.bill||0)-(+x.paid||0)),0); const plannedUnspent=Math.max(0,D.expenses.filter(x=>x.bill===0).reduce((s,x)=>s+(+x.budget||0),0)-groceryActual);
- document.getElementById('totalBudget').textContent=rupiah(D.budget);document.getElementById('income').textContent=short(D.income);document.getElementById('out').textContent=short(D.cashOut);document.getElementById('escrow').textContent=short(D.escrow);const futureNeedNow=vendorDue+plannedUnspent;const shortfallNow=(+D.income||0)-(+D.budget||0);const contributionCard=document.getElementById('contributionCard');const contributionValue=document.getElementById('shortfall');contributionValue.textContent=shortfallNow<0?`(${rupiah(Math.abs(shortfallNow))})`:shortfallNow>0?`+${rupiah(shortfallNow)}`:rupiah(0);contributionValue.classList.toggle('money-out',shortfallNow<0);contributionValue.classList.toggle('money-in',shortfallNow>0);contributionCard.classList.toggle('is-negative',shortfallNow<0);contributionCard.classList.toggle('is-positive',shortfallNow>0);contributionCard.classList.toggle('is-neutral',shortfallNow===0);document.getElementById('shortfall2').textContent=rupiah(Math.max(0,futureNeedNow-(+D.escrow||0)));document.getElementById('vendorDue').textContent=rupiah(vendorDue);document.getElementById('plannedUnspent').textContent=rupiah(Math.max(0,plannedUnspent));document.getElementById('futureNeedDisplay').textContent=rupiah(futureNeedNow);document.getElementById('escrowDeduction').textContent='− '+rupiah(D.escrow);
+ document.getElementById('totalBudget').textContent=rupiah(D.budget);document.getElementById('income').textContent=short(D.income);document.getElementById('out').textContent=short(D.cashOut);document.getElementById('escrow').textContent=short(D.escrow);const contributionCard=document.getElementById('contributionCard');const contributionValue=document.getElementById('shortfall');
 const pctPaid=x=>x.bill?Math.min(100,x.paid/x.bill*100):0;
 const knownCost=vendorItems.reduce((a,x)=>a+(+x.bill||0),0)+groceryActual;
  const estimatedCost=Math.max(0,D.budget-knownCost);
@@ -1550,6 +1550,16 @@ const totalBromoNeed=familyPositionRows.reduce((v,x)=>v+x.bromoNeed,0);
 const totalFamilyNeed=totalSharedNeed+totalBromoNeed;
 const totalPersonal=familyPositionRows.reduce((v,x)=>v+x.personal,0);
 const totalFamilyPosition=familyPositionRows.reduce((v,x)=>v+x.position,0);
+const contributionShortfall=Math.max(0,-totalFamilyPosition), contributionSurplus=Math.max(0,totalFamilyPosition);
+document.getElementById('contributionLabel').textContent=contributionShortfall?'Sisa kewajiban kontribusi keluarga':contributionSurplus?'Posisi lebih bayar keluarga':'Kontribusi keluarga terpenuhi';
+contributionValue.textContent=contributionShortfall?rupiah(contributionShortfall):contributionSurplus?'+'+rupiah(contributionSurplus):rupiah(0);
+contributionValue.classList.toggle('money-out',contributionShortfall>0);contributionValue.classList.toggle('money-in',contributionSurplus>0);
+contributionCard.classList.toggle('is-negative',contributionShortfall>0);contributionCard.classList.toggle('is-positive',contributionSurplus>0);contributionCard.classList.toggle('is-neutral',totalFamilyPosition===0);
+const overviewFamilyRows=familyPositionRows.map(x=>'<tr><td>'+x.family+'</td><td class="num">'+rupiah(x.contribution)+'</td><td class="num">'+rupiah(x.personal)+'</td><td class="num">'+rupiah(x.need)+'</td><td class="num">'+familyDifferenceLabel(x.position)+'</td></tr>');
+const overviewFamilyTotal=['TOTAL',rupiah(totalFamilyIncome),rupiah(totalPersonal),rupiah(totalFamilyNeed),familyDifferenceLabel(totalFamilyPosition)];
+const overviewFamilyHTML=table(['Keluarga','Kontribusi escrow','Talangan pribadi','Kebutuhan','Posisi berjalan'],overviewFamilyRows,overviewFamilyTotal,['left','right','right','right','right']);
+document.getElementById('overviewFamilies').innerHTML=overviewFamilyHTML;
+const familyTableHost=document.getElementById('familyTable');if(familyTableHost)familyTableHost.innerHTML=overviewFamilyHTML;
 document.getElementById('familyContributionReconciliation').innerHTML=`<div class="table-wrap"><table class="family-recon-table"><thead><tr>
  <th rowspan="2">Keluarga</th><th rowspan="2" class="num">Kontribusi masuk escrow</th><th colspan="2" class="need-group">Kebutuhan</th><th rowspan="2" class="num">Talangan pribadi</th><th rowspan="2" class="num">Posisi berjalan</th>
  </tr><tr><th class="num need-subhead">Bersama (6)</th><th class="num need-subhead">Bromo (4)</th></tr></thead><tbody>
