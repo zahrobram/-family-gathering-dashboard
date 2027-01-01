@@ -40,7 +40,7 @@
       "bill": 701405,
       "paid": 701405,
       "remaining": 0,
-      "detail": "Realisasi sementara: nota Johan Rp662.405 untuk item dalam daftar + Kopi Liong dibeli Bram Rp39.000 secara pribadi. Pembelian di luar 26 item dicatat terpisah."
+      "detail": "Realisasi dihitung dari seluruh nota groceries (termasuk pembelian di luar 26 item) dan talangan pribadi yang terkait. Nota Johan Rp894.300; rincian item terbaca Rp894.980 (selisih Rp680 menunggu verifikasi). Kopi Liong Bram Rp39.000 dibayar pribadi."
     },
     {
       "name": "Merchandise anak-anak",
@@ -734,6 +734,13 @@
           "qty": 30,
           "unitPrice": 1300,
           "subtotal": 39000
+        }
+      ],
+      "allocationScope": "6 keluarga",
+      "correctionHistory": [
+        {
+          "date": "2 Jan 2027",
+          "note": "Koreksi integrasi: talangan pribadi Bram untuk kebutuhan bersama 6 keluarga; dimasukkan ke rekonsiliasi posisi Bram. Nilai dan transaksi tidak berubah."
         }
       ]
     }
