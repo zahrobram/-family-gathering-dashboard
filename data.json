@@ -37,10 +37,10 @@
       "name": "Groceries",
       "scope": "6 keluarga",
       "budget": 3739000,
-      "bill": 701405,
-      "paid": 701405,
-      "remaining": 0,
-      "detail": "Realisasi groceries dihitung dari daftar 26 item dan pembelian yang benar-benar di luar daftar. Item yang sudah masuk 26 item tidak ditambahkan lagi dari daftar nota. Nota Johan Rp894.300; rincian item terbaca Rp894.980 (selisih Rp680 menunggu verifikasi). Kopi Liong Rp39.000 tercatat pada item Kopi Liong di daftar 26 dan talangan Bram hanya sebagai sumber pembayaran."
+      "bill": 1083980,
+      "paid": 1083980,
+      "remaining": 2655020,
+      "detail": "Realisasi dihitung dari rincian item: 26 list Rp756.135 dan di luar 26 list Rp327.845. Tidak memakai total nota sebagai dasar penjumlahan item. Nota Johan: rincian Rp894.980; angka pembayaran/nota Rp894.300 (selisih Rp680 ditampilkan terpisah). Kopi Liong dan Ayam Pak RT masing-masing tercatat sekali dalam klasifikasi barang; catatan talangan hanya sumber pembayaran."
     },
     {
       "name": "Merchandise anak-anak",
@@ -779,7 +779,7 @@
       "total": 894300,
       "category": "Groceries",
       "proofType": "Nota Vendor",
-      "note": "Belanja Johan Rp894.300. Kode barang yang telah dikonfirmasi Johan: W22520 BGS KTG = kantong sampah; Ikan DRG MAS MG = minyak goreng; BDR SCM SCH = jamur enoki. Minyak goreng dicocokkan ke daftar 26 item groceries. Total baris item terbaca Rp894.980, berbeda Rp680 dari total nota; menunggu verifikasi. Hanya item yang tidak tercantum dalam daftar 26 dicatat sebagai pembelian di luar daftar.",
+      "note": "Rincian barang menjadi dasar realisasi: total rincian Rp894.980. Total pembayaran/angka nota tercatat Rp894.300; selisih Rp680 ditampilkan sebagai selisih pembayaran vs rincian, bukan mengubah subtotal barang. Item withinBudget=true masuk 26 list; withinBudget=false masuk pembelian di luar 26 list.",
       "items": [
         {
           "name": "Nugget Kanzler",
