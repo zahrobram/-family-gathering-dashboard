@@ -1580,32 +1580,34 @@ const personalSharedPaidFor=(person)=>{
 const familyPositionRows=D.families.map(f=>{
  const contribution=(D.transactions||[]).filter(t=>t.type==='Pemasukan'&&t.status!=='Dibatalkan'&&t.category==='Kontribusi keluarga'&&t.allocation===f.name).reduce((v,t)=>v+(+t.in||0),0);
  const personal=personalSharedPaidFor(f.name);
+ const dpOutstanding=f.name==='Johan'?operationalOutstanding:0;
  const sharedNeed=sharedPer;
  const bromoNeed=f.bromo?bromoPer:0;
  const need=sharedNeed+bromoNeed;
- return {family:f.name,contribution,sharedNeed,bromoNeed,need,personal,position:contribution+personal-need};
+ return {family:f.name,contribution,sharedNeed,bromoNeed,need,personal,dpOutstanding,position:contribution+personal-need-dpOutstanding};
 });
 const totalFamilyIncome=familyPositionRows.reduce((v,x)=>v+x.contribution,0);
 const totalSharedNeed=familyPositionRows.reduce((v,x)=>v+x.sharedNeed,0);
 const totalBromoNeed=familyPositionRows.reduce((v,x)=>v+x.bromoNeed,0);
 const totalFamilyNeed=totalSharedNeed+totalBromoNeed;
 const totalPersonal=familyPositionRows.reduce((v,x)=>v+x.personal,0);
+const totalDpOutstanding=familyPositionRows.reduce((v,x)=>v+x.dpOutstanding,0);
 const totalFamilyPosition=familyPositionRows.reduce((v,x)=>v+x.position,0);
 const contributionShortfall=Math.max(0,-totalFamilyPosition), contributionSurplus=Math.max(0,totalFamilyPosition);
 document.getElementById('contributionLabel').textContent=contributionShortfall?'Sisa kewajiban kontribusi keluarga':contributionSurplus?'Posisi lebih bayar keluarga':'Kontribusi keluarga terpenuhi';
 contributionValue.textContent=contributionShortfall?rupiah(contributionShortfall):contributionSurplus?'+'+rupiah(contributionSurplus):rupiah(0);
 contributionValue.classList.toggle('money-out',contributionShortfall>0);contributionValue.classList.toggle('money-in',contributionSurplus>0);
 contributionCard.classList.toggle('is-negative',contributionShortfall>0);contributionCard.classList.toggle('is-positive',contributionSurplus>0);contributionCard.classList.toggle('is-neutral',totalFamilyPosition===0);
-const overviewFamilyRows=familyPositionRows.map(x=>'<tr><td>'+x.family+'</td><td class="num">'+rupiah(x.contribution)+'</td><td class="num">'+rupiah(x.personal)+'</td><td class="num">'+rupiah(x.need)+'</td><td class="num">'+familyDifferenceLabel(x.position)+'</td></tr>');
-const overviewFamilyTotal=['TOTAL',rupiah(totalFamilyIncome),rupiah(totalPersonal),rupiah(totalFamilyNeed),familyDifferenceLabel(totalFamilyPosition)];
-const overviewFamilyHTML=table(['Keluarga','Kontribusi escrow','Talangan pribadi','Kebutuhan','Posisi berjalan'],overviewFamilyRows,overviewFamilyTotal,['left','right','right','right','right']);
+const overviewFamilyRows=familyPositionRows.map(x=>'<tr><td>'+x.family+'</td><td class="num">'+rupiah(x.contribution)+'</td><td class="num">'+rupiah(x.personal)+'</td><td class="num">'+rupiah(x.dpOutstanding)+'</td><td class="num">'+rupiah(x.need)+'</td><td class="num">'+familyDifferenceLabel(x.position)+'</td></tr>');
+const overviewFamilyTotal=['TOTAL',rupiah(totalFamilyIncome),rupiah(totalPersonal),rupiah(totalDpOutstanding),rupiah(totalFamilyNeed),familyDifferenceLabel(totalFamilyPosition)];
+const overviewFamilyHTML=table(['Keluarga','Kontribusi escrow','Talangan pribadi','DP belum SPJ','Kebutuhan','Posisi berjalan'],overviewFamilyRows,overviewFamilyTotal,['left','right','right','right','right']);
 document.getElementById('overviewFamilies').innerHTML=overviewFamilyHTML;
 const familyTableHost=document.getElementById('familyTable');if(familyTableHost)familyTableHost.innerHTML=overviewFamilyHTML;
 document.getElementById('familyContributionReconciliation').innerHTML=`<div class="table-wrap"><table class="family-recon-table"><thead><tr>
- <th rowspan="2">Keluarga</th><th rowspan="2" class="num">Kontribusi masuk escrow</th><th colspan="2" class="need-group">Kebutuhan</th><th rowspan="2" class="num">Talangan pribadi</th><th rowspan="2" class="num">Posisi berjalan</th>
+ <th rowspan="2">Keluarga</th><th rowspan="2" class="num">Kontribusi masuk escrow</th><th colspan="2" class="need-group">Kebutuhan</th><th rowspan="2" class="num">Talangan pribadi</th><th rowspan="2" class="num">DP belum SPJ</th><th rowspan="2" class="num">Posisi berjalan</th>
  </tr><tr><th class="num need-subhead">Bersama (6)</th><th class="num need-subhead">Bromo (4)</th></tr></thead><tbody>
- ${familyPositionRows.map(x=>'<tr><td><b>'+x.family+'</b></td><td class="num">'+rupiah(x.contribution)+'</td><td class="num">'+rupiah(x.sharedNeed)+'</td><td class="num">'+rupiah(x.bromoNeed)+'</td><td class="num">'+rupiah(x.personal)+'</td><td class="num"><b>'+familyDifferenceLabel(x.position)+'</b></td></tr>').join('')}
- <tr class="total"><td>TOTAL</td><td class="num">${rupiah(totalFamilyIncome)}</td><td class="num">${rupiah(totalSharedNeed)}</td><td class="num">${rupiah(totalBromoNeed)}</td><td class="num">${rupiah(totalPersonal)}</td><td class="num">${familyDifferenceLabel(totalFamilyPosition)}</td></tr>
+ ${familyPositionRows.map(x=>'<tr><td><b>'+x.family+'</b></td><td class="num">'+rupiah(x.contribution)+'</td><td class="num">'+rupiah(x.sharedNeed)+'</td><td class="num">'+rupiah(x.bromoNeed)+'</td><td class="num">'+rupiah(x.personal)+'</td><td class="num">'+rupiah(x.dpOutstanding)+'</td><td class="num"><b>'+familyDifferenceLabel(x.position)+'</b></td></tr>').join('')}
+ <tr class="total"><td>TOTAL</td><td class="num">${rupiah(totalFamilyIncome)}</td><td class="num">${rupiah(totalSharedNeed)}</td><td class="num">${rupiah(totalBromoNeed)}</td><td class="num">${rupiah(totalPersonal)}</td><td class="num">${rupiah(totalDpOutstanding)}</td><td class="num">${familyDifferenceLabel(totalFamilyPosition)}</td></tr>
  </tbody></table></div>`;
 let gRows=D.groceries.map(x=>{const a=+x.actual||0,p=+x.paid||0;return `<tr><td>${x.name}</td><td class="num">${x.qty}</td><td class="num">${rupiah(x.budget)}</td><td class="num">${a?rupiah(a):'–'}</td><td class="num">${a?rupiah(p):'–'}</td><td class="num">${a?rupiah(Math.max(0,a-p)):'–'}</td><td class="num">${rupiah(Math.max(0,x.budget-a))}</td><td>${x.pic}</td></tr>`});
 document.getElementById('groceryTable').innerHTML=table(['Barang','Qty rencana','Anggaran','Harga aktual','Dibayar','Belum dibayar','Sisa anggaran','PIC'],gRows,['TOTAL','',rupiah(sum(D.groceries,'budget')),rupiah(sum(D.groceries,'actual')),rupiah(sum(D.groceries,'paid')),rupiah(Math.max(0,groceryActual-groceryPaid)),rupiah(sum(D.groceries,'budget')-groceryActual),''],['left','right','right','right','right','right','right','left']);
@@ -1620,6 +1622,7 @@ const operationalSettlements=(D.operationalAdvanceSettlements||[]);
 const operationalIssued=operationalTransfers.reduce((v,t)=>v+(+t.out||0),0);
 const operationalSpent=operationalSettlements.filter(x=>x.type==='spent').reduce((v,x)=>v+(+x.amount||0),0);
 const operationalReturned=operationalSettlements.filter(x=>x.type==='returned').reduce((v,x)=>v+(+x.amount||0),0);
+const operationalOutstanding=Math.max(0,operationalIssued-operationalSpent-operationalReturned);
 const personalAdvanceTotal=personalNotes.reduce((v,a)=>v+(+a.amount||0),0);
 const outsideCash=operationalIssued-operationalSpent-operationalReturned-personalAdvanceTotal;
 const escrowBalance=escrowTransactions.reduce((v,t)=>v+(+t.in||0)-(+t.out||0),0);
