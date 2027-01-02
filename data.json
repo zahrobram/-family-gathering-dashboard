@@ -778,7 +778,7 @@
       "total": 894300,
       "category": "Groceries",
       "proofType": "Nota Vendor",
-      "note": "Belanja dibebankan sementara pada DP operasional Johan Rp1.000.000. Total baris item terbaca Rp894.980, berbeda Rp680 dari total nota Rp894.300; menunggu verifikasi nota. Item yang belum teridentifikasi terhadap 26 item masuk pembelian di luar daftar.",
+      "note": "Belanja Johan Rp894.300. Kode barang yang telah dikonfirmasi Johan: W22520 BGS KTG = kantong sampah; Ikan DRG MAS MG = minyak goreng; BDR SCM SCH = jamur enoki. Total baris item terbaca Rp894.980, berbeda Rp680 dari total nota; menunggu verifikasi. Item di luar daftar groceries tetap dicatat terpisah.",
       "items": [
         {
           "name": "Nugget Kanzler",
@@ -844,21 +844,21 @@
           "withinBudget": false
         },
         {
-          "name": "W22520 BGS KTG",
+          "name": "Kantong sampah",
           "qty": 1,
           "unitPrice": 24500,
           "subtotal": 24500,
           "withinBudget": false
         },
         {
-          "name": "Ikan DRG MAS MG",
+          "name": "Minyak goreng",
           "qty": 2,
           "unitPrice": 27365,
           "subtotal": 54730,
           "withinBudget": false
         },
         {
-          "name": "BDR SCM SCH 40/",
+          "name": "Jamur enoki",
           "qty": 3,
           "unitPrice": 8435,
           "subtotal": 25305,
@@ -872,6 +872,46 @@
           "withinBudget": false
         }
       ]
+    },
+    {
+      "id": "GR-20270101-002",
+      "date": "1 Jan 2027",
+      "vendor": "Pembelian pribadi",
+      "payer": "Johan",
+      "total": 150000,
+      "category": "Belanja kebutuhan bersama",
+      "proofType": "Catatan belanja pribadi",
+      "note": "Entri daftar nota dibuat dari transaksi talangan pribadi yang sudah tercatat. Nota fisik belum dilampirkan/ diverifikasi.",
+      "items": [
+        {
+          "name": "Ayam Pak RT",
+          "qty": 15,
+          "unitPrice": 10000,
+          "subtotal": 150000,
+          "withinBudget": false
+        }
+      ],
+      "sourceAdvanceId": "ADV-20270101-002"
+    },
+    {
+      "id": "GR-20270101-003",
+      "date": "1 Jan 2027",
+      "vendor": "Pembelian pribadi",
+      "payer": "Bram",
+      "total": 39000,
+      "category": "Belanja kebutuhan bersama",
+      "proofType": "Catatan belanja pribadi",
+      "note": "Entri daftar nota dibuat dari transaksi talangan pribadi yang sudah tercatat. Nota fisik belum dilampirkan/ diverifikasi.",
+      "items": [
+        {
+          "name": "Kopi Liong Hitam Tanpa Gula",
+          "qty": 30,
+          "unitPrice": 1300,
+          "subtotal": 39000,
+          "withinBudget": false
+        }
+      ],
+      "sourceAdvanceId": "ADV-20270101-001"
     }
   ],
   "updatedAt": "2027-01-02T00:00:00+07:00",
