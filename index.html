@@ -1312,6 +1312,21 @@ h1{letter-spacing:-.55px}
 .family-recon-table thead th.need-subhead{background:#f3f6fa;color:#52677f;font-size:12px;font-weight:750}
 .family-recon-table thead th.num{ text-align:center!important }
 .family-recon-table tbody td.num{ text-align:right }
+
+/* High-contrast totals: never pair a pale total-row background with white text. */
+.table-wrap table tr.total>td,
+table tr.total>td,
+#needsTable .total td,
+#transactions .total td{
+ background:#142b49!important;
+ color:#fff!important;
+ font-weight:850!important;
+ border-top:2px solid #e98228!important;
+}
+.table-wrap table tr.total>td .money-in,
+table tr.total>td .money-in{color:#9ce8bf!important}
+.table-wrap table tr.total>td .money-out,
+table tr.total>td .money-out{color:#ffb3b3!important}
 </style></head><body><div class="shell">
 <aside><div class="brand"><div class="logo">⌁</div><div><b>FAMILY GATHERING MALANG 2027</b><small>Dashboard Transaksi Keuangan</small></div></div>
 <nav>
