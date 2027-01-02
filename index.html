@@ -1568,6 +1568,9 @@ const sharedPer=sharedBudget/6, bromoPer=bromoBudget/4;
 const expenseBreakdown=(items)=>items.map(x=>`<div class="family-cost-line"><span>${x.name}</span><b>${rupiah(x.budget)}</b></div>`).join('');
 document.getElementById('familyOverview').innerHTML=`<div class="family-breakdown-card"><div class="family-breakdown-head"><b>Rincian biaya bersama</b><span>6 keluarga</span></div>${expenseBreakdown(sharedItems)}<div class="family-cost-total"><span>Total anggaran bersama</span><b>${rupiah(sharedBudget)}</b></div><div class="family-cost-total per"><span>${rupiah(sharedBudget)} ÷ 6 keluarga</span><b>${rupiah(sharedPer)} / keluarga</b></div></div><div class="family-breakdown-card bromo"><div class="family-breakdown-head"><b>Rincian biaya Bromo</b><span>4 keluarga peserta</span></div>${expenseBreakdown(bromoItems)}<div class="family-cost-total"><span>Total anggaran Bromo</span><b>${rupiah(bromoBudget)}</b></div><div class="family-cost-total per"><span>${rupiah(bromoBudget)} ÷ 4 keluarga peserta</span><b>${rupiah(bromoPer)} / keluarga</b></div></div>`;
 document.getElementById('familyCostBasis').innerHTML=`<div class="family-cost-item"><span>Biaya bersama · dibagi 6 keluarga</span><b>${rupiah(sharedPer)} / keluarga</b><small>Anggaran bersama: ${rupiah(sharedBudget)}</small></div><div class="family-cost-item bromo"><span>Biaya Bromo · dibagi 4 keluarga peserta</span><b>${rupiah(bromoPer)} / keluarga</b><small>Anggaran Bromo: ${rupiah(bromoBudget)}</small></div>`;
+const dpIssuedForFamilies=(D.transactions||[]).filter(t=>t.type!=='Dibatalkan'&&t.status!=='Dibatalkan'&&t.category==='Uang muka operasional').reduce((v,t)=>v+(+t.out||0),0);
+const dpSettledForFamilies=(D.operationalAdvanceSettlements||[]).filter(x=>x.type==='spent'||x.type==='returned').reduce((v,x)=>v+(+x.amount||0),0);
+const dpOutstandingForFamilies=Math.max(0,dpIssuedForFamilies-dpSettledForFamilies);
 const personalSharedPaidFor=(person)=>{
  const notes=(D.advances||[]).filter(n=>n.fundingSource==='personal'&&n.allocationScope==='6 keluarga');
  return notes.reduce((total,n)=>{
@@ -1580,7 +1583,7 @@ const personalSharedPaidFor=(person)=>{
 const familyPositionRows=D.families.map(f=>{
  const contribution=(D.transactions||[]).filter(t=>t.type==='Pemasukan'&&t.status!=='Dibatalkan'&&t.category==='Kontribusi keluarga'&&t.allocation===f.name).reduce((v,t)=>v+(+t.in||0),0);
  const personal=personalSharedPaidFor(f.name);
- const dpOutstanding=f.name==='Johan'?operationalOutstanding:0;
+ const dpOutstanding=f.name==='Johan'?dpOutstandingForFamilies:0;
  const sharedNeed=sharedPer;
  const bromoNeed=f.bromo?bromoPer:0;
  const need=sharedNeed+bromoNeed;
@@ -1600,7 +1603,7 @@ contributionValue.classList.toggle('money-out',contributionShortfall>0);contribu
 contributionCard.classList.toggle('is-negative',contributionShortfall>0);contributionCard.classList.toggle('is-positive',contributionSurplus>0);contributionCard.classList.toggle('is-neutral',totalFamilyPosition===0);
 const overviewFamilyRows=familyPositionRows.map(x=>'<tr><td>'+x.family+'</td><td class="num">'+rupiah(x.contribution)+'</td><td class="num">'+rupiah(x.personal)+'</td><td class="num">'+rupiah(x.dpOutstanding)+'</td><td class="num">'+rupiah(x.need)+'</td><td class="num">'+familyDifferenceLabel(x.position)+'</td></tr>');
 const overviewFamilyTotal=['TOTAL',rupiah(totalFamilyIncome),rupiah(totalPersonal),rupiah(totalDpOutstanding),rupiah(totalFamilyNeed),familyDifferenceLabel(totalFamilyPosition)];
-const overviewFamilyHTML=table(['Keluarga','Kontribusi escrow','Talangan pribadi','DP belum SPJ','Kebutuhan','Posisi berjalan'],overviewFamilyRows,overviewFamilyTotal,['left','right','right','right','right']);
+const overviewFamilyHTML=table(['Keluarga','Kontribusi escrow','Talangan pribadi','DP belum SPJ','Kebutuhan','Posisi berjalan'],overviewFamilyRows,overviewFamilyTotal,['left','right','right','right','right','right']);
 document.getElementById('overviewFamilies').innerHTML=overviewFamilyHTML;
 const familyTableHost=document.getElementById('familyTable');if(familyTableHost)familyTableHost.innerHTML=overviewFamilyHTML;
 document.getElementById('familyContributionReconciliation').innerHTML=`<div class="table-wrap"><table class="family-recon-table"><thead><tr>
