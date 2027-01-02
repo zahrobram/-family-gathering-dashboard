@@ -361,17 +361,6 @@
       "actualQty": 0,
       "actual": 0,
       "paid": 0
-    },
-    {
-      "name": "Ayam Pak RT",
-      "qty": 0,
-      "unit": 0,
-      "budget": 0,
-      "pic": "Johan",
-      "actualQty": 15,
-      "actual": 150000,
-      "paid": 150000,
-      "note": "Pembelian 15 ekor × Rp10.000; dibayar Johan dengan uang pribadi pada 1 Jan 2027. Kebutuhan bersama 6 keluarga."
     }
   ],
   "transactions": [
@@ -770,7 +759,13 @@
           "subtotal": 150000
         }
       ],
-      "allocationScope": "6 keluarga"
+      "allocationScope": "6 keluarga",
+      "correctionHistory": [
+        {
+          "date": "2 Jan 2027",
+          "note": "Koreksi klasifikasi sesuai konfirmasi pengguna: pembelian Ayam Pak RT 15 ekor × Rp10.000 (Rp150.000) adalah pembelian di luar daftar groceries. Dihapus dari tabel/list item groceries; tetap dicatat sebagai talangan pribadi Johan untuk kebutuhan bersama 6 keluarga. Tidak mengurangi rencana Ayam Ungkep (ekor bagi 4), karena ayam ekoran akan dibeli terpisah."
+        }
+      ]
     }
   ],
   "reimbursements": [],
