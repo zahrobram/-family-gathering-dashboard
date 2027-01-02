@@ -40,7 +40,7 @@
       "bill": 701405,
       "paid": 701405,
       "remaining": 0,
-      "detail": "Realisasi dihitung dari seluruh nota groceries (termasuk pembelian di luar 26 item) dan talangan pribadi yang terkait. Nota Johan Rp894.300; rincian item terbaca Rp894.980 (selisih Rp680 menunggu verifikasi). Kopi Liong Bram Rp39.000 dibayar pribadi."
+      "detail": "Realisasi groceries dihitung dari daftar 26 item dan pembelian yang benar-benar di luar daftar. Item yang sudah masuk 26 item tidak ditambahkan lagi dari daftar nota. Nota Johan Rp894.300; rincian item terbaca Rp894.980 (selisih Rp680 menunggu verifikasi). Kopi Liong Rp39.000 tercatat pada item Kopi Liong di daftar 26 dan talangan Bram hanya sebagai sumber pembayaran."
     },
     {
       "name": "Merchandise anak-anak",
@@ -856,7 +856,7 @@
           "qty": 2,
           "unitPrice": 27365,
           "subtotal": 54730,
-          "withinBudget": false
+          "withinBudget": true
         },
         {
           "name": "Jamur enoki",
@@ -902,14 +902,14 @@
       "total": 39000,
       "category": "Belanja kebutuhan bersama",
       "proofType": "Catatan belanja pribadi",
-      "note": "Entri daftar nota dibuat dari transaksi talangan pribadi yang sudah tercatat. Nota fisik belum dilampirkan/ diverifikasi.",
+      "note": "Kopi Liong sudah dipetakan ke item Kopi Liong Hitam Tanpa Gula dalam daftar 26 groceries. Catatan nota ini hanya bukti sumber pembayaran talangan Bram; tidak dihitung sebagai pembelian di luar daftar atau realisasi tambahan.",
       "items": [
         {
           "name": "Kopi Liong Hitam Tanpa Gula",
           "qty": 30,
           "unitPrice": 1300,
           "subtotal": 39000,
-          "withinBudget": false
+          "withinBudget": true
         }
       ],
       "sourceAdvanceId": "ADV-20270101-001"
