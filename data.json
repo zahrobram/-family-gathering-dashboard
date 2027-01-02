@@ -38,9 +38,9 @@
       "scope": "6 keluarga",
       "budget": 3739000,
       "bill": 1083980,
-      "paid": 1083300,
+      "paid": 1083980,
       "remaining": 2655020,
-      "detail": "Realisasi dihitung dari rincian item: 26 list Rp756.135 dan di luar 26 list Rp327.845. Tidak memakai total nota sebagai dasar penjumlahan item. Nota Johan: rincian Rp894.980; angka pembayaran/nota Rp894.300 (selisih Rp680 ditampilkan terpisah). Kopi Liong dan Ayam Pak RT masing-masing tercatat sekali dalam klasifikasi barang; catatan talangan hanya sumber pembayaran. Pembayaran yang tercatat Rp1.083.300; selisih terhadap rincian Rp680 masih perlu rekonsiliasi pembayaran."
+      "detail": "Realisasi berdasarkan rincian item: 26 list Rp756.135 dan di luar 26 list Rp327.845. Total Rp1.083.980. Nota Johan dicatat berdasarkan jumlah rincian barang."
     },
     {
       "name": "Merchandise anak-anak",
@@ -776,10 +776,10 @@
       "date": "1 Jan 2027",
       "vendor": "Bengawan Retail Mandiri",
       "payer": "Johan",
-      "total": 894300,
+      "total": 894980,
       "category": "Groceries",
       "proofType": "Nota Vendor",
-      "note": "Rincian barang menjadi dasar realisasi: total rincian Rp894.980. Total pembayaran/angka nota tercatat Rp894.300; selisih Rp680 ditampilkan sebagai selisih pembayaran vs rincian, bukan mengubah subtotal barang. Item withinBudget=true masuk 26 list; withinBudget=false masuk pembelian di luar 26 list.",
+      "note": "Rincian barang menjadi dasar realisasi dan nilai nota yang dicatat: Rp894.980. Item withinBudget=true masuk 26 list; withinBudget=false masuk pembelian di luar 26 list.",
       "items": [
         {
           "name": "Nugget Kanzler",
@@ -921,9 +921,9 @@
       "id": "SET-20270101-001",
       "date": "1 Jan 2027",
       "type": "spent",
-      "amount": 894300,
+      "amount": 894980,
       "holder": "Johan",
-      "note": "Pertanggungjawaban sementara DP operasional Johan untuk nota Bengawan Retail Mandiri GR-20270101-001; termasuk item dalam daftar dan pembelian di luar daftar."
+      "note": "Pertanggungjawaban DP operasional Johan untuk nota Bengawan Retail Mandiri GR-20270101-001 berdasarkan jumlah rincian barang; termasuk item dalam daftar dan pembelian di luar daftar."
     }
   ]
 }
