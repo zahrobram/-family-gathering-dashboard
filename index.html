@@ -1545,7 +1545,7 @@ function familyDifferenceLabel(value){return value<0?`<span class="money-out">($
 function famRows(){return D.families.map(f=>`<tr><td>${f.name}</td><td class="num">${rupiah(familyContributionReceived(f))}</td><td class="num">${rupiah(f.need)}</td><td class="num">${familyDifferenceLabel(familyDifference(f))}</td></tr>`)}
 let famTotal=['TOTAL',rupiah(D.families.reduce((v,f)=>v+familyContributionReceived(f),0)),rupiah(sum(D.families,'need')),familyDifferenceLabel(D.families.reduce((a,f)=>a+familyDifference(f),0))];
 let famHTML=table(['Keluarga','Kontribusi masuk escrow','Kebutuhan','Posisi awal'],famRows(),famTotal,['left','right','right','right']);
-document.getElementById('overviewFamilies').innerHTML=famHTML;const familyTableHost=document.getElementById('familyTable');if(familyTableHost)familyTableHost.innerHTML=famHTML;
+document.getElementById('overviewFamilies').innerHTML=famHTML;const initialFamilyTableHost=document.getElementById('familyTable');if(initialFamilyTableHost)initialFamilyTableHost.innerHTML=famHTML;
 const sharedItems=D.expenses.filter(x=>x.scope==='6 keluarga');
 const bromoItems=D.expenses.filter(x=>x.scope==='4 keluarga Bromo');
 const sharedBudget=sum(sharedItems,'budget'), bromoBudget=sum(bromoItems,'budget');
