@@ -361,6 +361,17 @@
       "actualQty": 0,
       "actual": 0,
       "paid": 0
+    },
+    {
+      "name": "Ayam Pak RT",
+      "qty": 0,
+      "unit": 0,
+      "budget": 0,
+      "pic": "Johan",
+      "actualQty": 15,
+      "actual": 150000,
+      "paid": 150000,
+      "note": "Pembelian 15 ekor × Rp10.000; dibayar Johan dengan uang pribadi pada 1 Jan 2027. Kebutuhan bersama 6 keluarga."
     }
   ],
   "transactions": [
@@ -743,6 +754,23 @@
           "note": "Koreksi integrasi: talangan pribadi Bram untuk kebutuhan bersama 6 keluarga; dimasukkan ke rekonsiliasi posisi Bram. Nilai dan transaksi tidak berubah."
         }
       ]
+    },
+    {
+      "id": "ADV-20270101-002",
+      "date": "1 Jan 2027",
+      "person": "Johan",
+      "fundingSource": "personal",
+      "amount": 150000,
+      "description": "Ayam Pak RT — 15 ekor × Rp10.000",
+      "items": [
+        {
+          "name": "Ayam Pak RT",
+          "qty": 15,
+          "unitPrice": 10000,
+          "subtotal": 150000
+        }
+      ],
+      "allocationScope": "6 keluarga"
     }
   ],
   "reimbursements": [],
