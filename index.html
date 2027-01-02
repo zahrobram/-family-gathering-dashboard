@@ -1334,7 +1334,7 @@ table tr.total>td .money-out{color:#ffb3b3!important}
 <button data-page="needs"><span class="ico">▤</span>Kebutuhan Acara</button>
 <button data-page="groceries"><span class="ico">🛒</span>Belanja &amp; Kebutuhan</button>
 <button data-page="families"><span class="ico">♧</span>Per Keluarga</button>
-<button data-page="transactions"><span class="ico">↕</span>Arus Kas</button>
+<button data-page="transactions"><span class="ico">↕</span>Transaksi</button>
 <button data-page="advances"><span class="ico">↗</span>Talangan Pribadi</button>
 <button data-page="rundown"><span class="ico">▣</span>Rundown</button>
 </nav><div class="side-note">MASTER LEDGER<br><span id="ledgerUpdatedAt">Pembaruan terakhir dimuat…</span></div></aside>
@@ -1679,7 +1679,7 @@ const rundownGroups=[
 ];
 document.getElementById('rundownTable').innerHTML=rundownGroups.map(g=>`<section class="rundown-group"><div class="rundown-group-head"><div><div class="rundown-kicker">${g.date}</div><h3>${g.title}</h3><p>${g.subtitle}</p></div><span class="rundown-count">${g.rows.length} agenda</span></div>${table(['Waktu','Kegiatan','Lokasi','Keterangan'],g.rows.map(x=>`<tr><td>${x[1]}</td><td>${x[2]}</td><td>${x[3]||'–'}</td><td>${x[4]||'–'}</td></tr>`),null,['left','left','left','left'])}</section>`).join('');
 window.toggleDetail=function(id){document.getElementById(id).classList.toggle('open')};
-const titles={overview:'Ringkasan Keuangan',needs:'Kebutuhan Acara',groceries:'Belanja & Kebutuhan',families:'Rincian Per Keluarga',transactions:'Arus Kas & Mutasi Escrow',advances:'Talangan Pribadi',rundown:'Rundown Kegiatan'};
+const titles={overview:'Ringkasan Keuangan',needs:'Kebutuhan Acara',groceries:'Belanja & Kebutuhan',families:'Rincian Per Keluarga',transactions:'Transaksi & Arus Kas',advances:'Talangan Pribadi',rundown:'Rundown Kegiatan'};
 
 const overviewTargets=[
  ['.budget-hero','needs'],
@@ -1704,7 +1704,7 @@ document.addEventListener('click',event=>{
  const b=event.target.closest('nav button[data-page]');
  if(!b)return;
  const page=b.dataset.page;
- const titles={overview:'Ringkasan Keuangan',needs:'Kebutuhan Acara',groceries:'Rincian Groceries',families:'Rincian Per Keluarga',transactions:'Arus Kas & Mutasi Escrow',advances:'Talangan Pribadi',rundown:'Rundown Kegiatan'};
+ const titles={overview:'Ringkasan Keuangan',needs:'Kebutuhan Acara',groceries:'Rincian Groceries',families:'Rincian Per Keluarga',transactions:'Transaksi & Arus Kas',advances:'Talangan Pribadi',rundown:'Rundown Kegiatan'};
  const target=document.getElementById(page);
  const countdown=document.getElementById('gatheringCountdown');
  if(countdown)countdown.hidden=page!=='overview';
