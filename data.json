@@ -37,10 +37,10 @@
       "name": "Groceries",
       "scope": "6 keluarga",
       "budget": 3739000,
-      "bill": 1083980,
-      "paid": 1083980,
-      "remaining": 2655020,
-      "detail": "Realisasi berdasarkan rincian item: 26 list Rp756.135 dan di luar 26 list Rp327.845. Total Rp1.083.980. Nota Johan dicatat berdasarkan jumlah rincian barang."
+      "bill": 1389300,
+      "paid": 1389300,
+      "remaining": 2349700,
+      "detail": "Realisasi berdasarkan rincian item: 26 list Rp1.061.455 dan di luar 26 list Rp327.845. Total Rp1.389.300. Nota Johan dicatat berdasarkan rincian barang dan split sumber dana DP/pribadi."
     },
     {
       "name": "Merchandise anak-anak",
@@ -137,8 +137,8 @@
       "budget": 325000,
       "pic": "Beli di Lokasi",
       "actualQty": 0,
-      "actual": 0,
-      "paid": 0
+      "actual": 230000,
+      "paid": 230000
     },
     {
       "name": "Nugget Kanzler (450 gr)",
@@ -238,8 +238,8 @@
       "budget": 50000,
       "pic": "Johan",
       "actualQty": 0,
-      "actual": 0,
-      "paid": 0
+      "actual": 19200,
+      "paid": 19200
     },
     {
       "name": "Saos Sambal Belibis",
@@ -278,8 +278,8 @@
       "budget": 100000,
       "pic": "Johan",
       "actualQty": 0,
-      "actual": 0,
-      "paid": 0
+      "actual": 56120,
+      "paid": 56120
     },
     {
       "name": "Minyak Goreng (Liter)",
@@ -767,6 +767,25 @@
           "note": "Koreksi klasifikasi sesuai konfirmasi pengguna: pembelian Ayam Pak RT 15 ekor × Rp10.000 (Rp150.000) adalah pembelian di luar daftar groceries. Dihapus dari tabel/list item groceries; tetap dicatat sebagai talangan pribadi Johan untuk kebutuhan bersama 6 keluarga. Tidak mengurangi rencana Ayam Ungkep (ekor bagi 4), karena ayam ekoran akan dibeli terpisah."
         }
       ]
+    },
+    {
+      "id": "ADV-20270102-001",
+      "date": "2 Jan 2027",
+      "person": "Johan",
+      "fundingSource": "personal",
+      "amount": 230000,
+      "description": "Kanzler Garlic Frank 300g — 5 pack",
+      "items": [
+        {
+          "name": "Kanzler Garlic Frank 300g",
+          "qty": 5,
+          "unitPrice": 46000,
+          "subtotal": 230000
+        }
+      ],
+      "allocationScope": "6 keluarga",
+      "sourceReceiptId": "GR-20270102-002",
+      "correctionHistory": []
     }
   ],
   "reimbursements": [],
@@ -913,6 +932,86 @@
         }
       ],
       "sourceAdvanceId": "ADV-20270101-001"
+    },
+    {
+      "id": "GR-20270102-001",
+      "date": "2 Jan 2027",
+      "vendor": "SSS Frozen Food",
+      "payer": "Johan",
+      "total": 31000,
+      "category": "Groceries",
+      "proofType": "Nota Vendor",
+      "note": "Nota dibayar Johan dengan dana pribadi; Lobak Tom Yum dan Garam Refina dialokasikan sebagai SPJ DP operasional Rp31.000.",
+      "items": [
+        {
+          "name": "Lobak Tom Yum",
+          "qty": 3,
+          "unitPrice": 9000,
+          "subtotal": 27000,
+          "withinBudget": true,
+          "category": "Bumbu Lainnya"
+        },
+        {
+          "name": "Garam Refina",
+          "qty": 1,
+          "unitPrice": 4000,
+          "subtotal": 4000,
+          "withinBudget": true,
+          "category": "Bumbu Lainnya"
+        }
+      ],
+      "sourceAdvanceId": "DP-JOHAN"
+    },
+    {
+      "id": "GR-20270102-002",
+      "date": "2 Jan 2027",
+      "vendor": "Bel's Mart Rajawali",
+      "payer": "Johan",
+      "total": 274320,
+      "category": "Groceries",
+      "proofType": "Nota Vendor",
+      "note": "Nota dibayar Johan dengan dana pribadi. Kanzler Garlic Frank Rp230.000 dicatat sebagai talangan pribadi; barang lain Rp44.320 dialokasikan sebagai SPJ DP operasional.",
+      "items": [
+        {
+          "name": "Kanzler Garlic Frank 300g",
+          "qty": 5,
+          "unitPrice": 46000,
+          "subtotal": 230000,
+          "withinBudget": true
+        },
+        {
+          "name": "Bawang Bombay",
+          "qty": 0.29,
+          "unitPrice": 28000,
+          "subtotal": 8120,
+          "withinBudget": true,
+          "category": "Bumbu Lainnya"
+        },
+        {
+          "name": "Euro Gourmet Saus BBQ 250gr",
+          "qty": 2,
+          "unitPrice": 9600,
+          "subtotal": 19200,
+          "withinBudget": true,
+          "category": "Bumbu Barbeque"
+        },
+        {
+          "name": "Trixie Bumbu Bawang Merah 40gr",
+          "qty": 1,
+          "unitPrice": 9000,
+          "subtotal": 9000,
+          "withinBudget": true,
+          "category": "Bumbu Lainnya"
+        },
+        {
+          "name": "Trixie Bumbu Cabai Flakes 30gr",
+          "qty": 1,
+          "unitPrice": 8000,
+          "subtotal": 8000,
+          "withinBudget": true,
+          "category": "Bumbu Lainnya"
+        }
+      ]
     }
   ],
   "updatedAt": "2027-01-02T00:00:00+07:00",
@@ -924,6 +1023,14 @@
       "amount": 894980,
       "holder": "Johan",
       "note": "Pertanggungjawaban DP operasional Johan untuk nota Bengawan Retail Mandiri GR-20270101-001 berdasarkan jumlah rincian barang; termasuk item dalam daftar dan pembelian di luar daftar."
+    },
+    {
+      "id": "SET-20270102-001",
+      "date": "2 Jan 2027",
+      "type": "spent",
+      "amount": 75320,
+      "holder": "Johan",
+      "note": "SPJ tambahan DP Johan dari nota SSS Frozen Food GR-20270102-001 (Rp31.000) dan Bel's Mart Rajawali GR-20270102-002 (Rp44.320); item dialokasikan ke Bumbu Lainnya dan Bumbu Barbeque."
     }
   ]
 }
