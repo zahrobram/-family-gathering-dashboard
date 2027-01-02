@@ -228,8 +228,8 @@
       "budget": 50000,
       "pic": "Johan",
       "actualQty": 0,
-      "actual": 0,
-      "paid": 0
+      "actual": 44000,
+      "paid": 44000
     },
     {
       "name": "Bumbu Barbeque",
@@ -278,8 +278,8 @@
       "budget": 100000,
       "pic": "Johan",
       "actualQty": 0,
-      "actual": 56120,
-      "paid": 56120
+      "actual": 12120,
+      "paid": 12120
     },
     {
       "name": "Minyak Goreng (Liter)",
@@ -941,7 +941,7 @@
       "total": 31000,
       "category": "Groceries",
       "proofType": "Nota Vendor",
-      "note": "Nota dibayar Johan dengan dana pribadi; Lobak Tom Yum dan Garam Refina dialokasikan sebagai SPJ DP operasional Rp31.000.",
+      "note": "Nota dibayar Johan dengan dana pribadi; Lobak Tom Yum Rp27.000 diklasifikasikan ke Bumbu Suki dan Garam Refina Rp4.000 ke Bumbu Lainnya. Keduanya dialokasikan sebagai SPJ DP operasional.",
       "items": [
         {
           "name": "Lobak Tom Yum",
@@ -949,7 +949,7 @@
           "unitPrice": 9000,
           "subtotal": 27000,
           "withinBudget": true,
-          "category": "Bumbu Lainnya"
+          "category": "Bumbu Suki"
         },
         {
           "name": "Garam Refina",
@@ -970,7 +970,7 @@
       "total": 274320,
       "category": "Groceries",
       "proofType": "Nota Vendor",
-      "note": "Nota dibayar Johan dengan dana pribadi. Kanzler Garlic Frank Rp230.000 dicatat sebagai talangan pribadi; barang lain Rp44.320 dialokasikan sebagai SPJ DP operasional.",
+      "note": "Nota dibayar Johan dengan dana pribadi. Kanzler Garlic Frank Rp230.000 dicatat sebagai talangan pribadi; barang lain Rp44.320 dialokasikan sebagai SPJ DP operasional. Bumbu Bawang Merah dan Cabai Flakes masuk kategori Bumbu Suki.",
       "items": [
         {
           "name": "Kanzler Garlic Frank 300g",
@@ -1001,7 +1001,7 @@
           "unitPrice": 9000,
           "subtotal": 9000,
           "withinBudget": true,
-          "category": "Bumbu Lainnya"
+          "category": "Bumbu Suki"
         },
         {
           "name": "Trixie Bumbu Cabai Flakes 30gr",
@@ -1009,7 +1009,7 @@
           "unitPrice": 8000,
           "subtotal": 8000,
           "withinBudget": true,
-          "category": "Bumbu Lainnya"
+          "category": "Bumbu Suki"
         }
       ]
     }
